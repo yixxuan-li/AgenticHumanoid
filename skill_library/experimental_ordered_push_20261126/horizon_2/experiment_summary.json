@@ -1,0 +1,941 @@
+{
+  "status": "completed",
+  "api_calls": 2,
+  "tokens": 126802,
+  "api_request_attempts": 2,
+  "replayed_proposals": 0,
+  "usage_status": "known",
+  "episodes": 24,
+  "current_snapshot": "6eaac9a23bc58a3b4c3da53a38ff6816776d60eb33e78413dc06d2b3245f5e66",
+  "accepted_skill_version": 1,
+  "rules_status": [],
+  "history": [
+    {
+      "round": 0,
+      "candidate_version": 2,
+      "hypothesis": "The transferred second push is failing because the unvalidated root advance increases right-hand tracking error and changes viewing geometry without clear benefit, while the contact/push offsets stop too far behind the object for a lagging wrist. In the successful first-goal runs, the object reaches waypoint_1 by ~14-18s, but the second push still ends 5-10 cm short of target and hand tracking error grows to 0.12-0.15 m during p1_g0_push. This suggests insufficient sustained contact on the second segment rather than instability or forbidden contact.",
+      "candidate_skill": {
+        "name": "push_ordered_active_2",
+        "version": 2,
+        "max_transitions": 20,
+        "stages": [
+          {
+            "id": "p0_settle",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 2.0
+            },
+            "next": "p0_observe"
+          },
+          {
+            "id": "p0_observe",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,waypoint_1)",
+            "timeout": 1.0,
+            "on_timeout": "abort",
+            "next": "p0_g0_capture"
+          },
+          {
+            "id": "p0_g0_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "waypoint_1"
+              ],
+              "duration": 0.1
+            },
+            "next": "p0_g0_above"
+          },
+          {
+            "id": "p0_g0_above",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.16,
+                0.0,
+                0.11
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.4,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_waypoint_1"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p0_g0_contact"
+          },
+          {
+            "id": "p0_g0_contact",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.12,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_waypoint_1"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p0_g0_push"
+          },
+          {
+            "id": "p0_g0_push",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_waypoint_1",
+              "offset": [
+                -0.03,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 4.2,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_waypoint_1"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p0_g0_pause"
+          },
+          {
+            "id": "p0_g0_pause",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.2
+            },
+            "next": "p0_g0_lift"
+          },
+          {
+            "id": "p0_g0_lift",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                0,
+                0,
+                0.12
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "p0_g0_retreat"
+          },
+          {
+            "id": "p0_g0_retreat",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                -0.14,
+                0,
+                0
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "p1_settle"
+          },
+          {
+            "id": "p1_settle",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.8
+            },
+            "next": "p1_observe"
+          },
+          {
+            "id": "p1_observe",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 1.0,
+            "on_timeout": "abort",
+            "next": "p1_g0_capture"
+          },
+          {
+            "id": "p1_g0_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "target"
+              ],
+              "duration": 0.1
+            },
+            "next": "p1_g0_above"
+          },
+          {
+            "id": "p1_g0_above",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.15,
+                0.0,
+                0.11
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.4,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p1_g0_contact"
+          },
+          {
+            "id": "p1_g0_contact",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.1,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p1_g0_push"
+          },
+          {
+            "id": "p1_g0_push",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_target",
+              "offset": [
+                -0.01,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 4.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p1_g0_pause"
+          },
+          {
+            "id": "p1_g0_pause",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.2
+            },
+            "next": "p1_g0_lift"
+          },
+          {
+            "id": "p1_g0_lift",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                0,
+                0,
+                0.12
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "p1_g0_retreat"
+          },
+          {
+            "id": "p1_g0_retreat",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                -0.14,
+                0,
+                0
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": null
+          },
+          {
+            "id": "abort",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.1
+            }
+          }
+        ],
+        "frame": "episode"
+      },
+      "candidate_rule": {
+        "skill": "push_ordered_active_2",
+        "skill_version": 2,
+        "preconditions": [
+          "visible(?object)"
+        ],
+        "add_effects": [
+          "object_in_region(?object,?target)"
+        ],
+        "delete_effects": [],
+        "status": "candidate",
+        "evidence": {}
+      },
+      "proposed_distinguishing_experiment": "Run the revised program with the root advance removed and deeper/longer goal-frame pushes, then compare whether second-segment hand tracking error drops and whether the object crosses from waypoint_1 into the target region instead of stopping 5-10 cm short.",
+      "development": [
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.1715856646545546,
+          "object_displacement_m": 0.10064444285127291,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.06615124361926483,
+          "root_tracking_mean_m": 0.046013811878468286,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 2
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.21596524423202232,
+          "object_displacement_m": 0.03996254695911668,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05898284044943926,
+          "root_tracking_mean_m": 0.042123378077681545,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 2
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.16880404532487325,
+          "object_displacement_m": 0.07538999753737033,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.058735133868598945,
+          "root_tracking_mean_m": 0.041298228126462354,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 2
+        }
+      ],
+      "validation_summary": {
+        "successes": 0,
+        "episodes": 4
+      },
+      "decision": {
+        "accepted": false,
+        "reason": "no_success_improvement",
+        "baseline_successes": 0,
+        "candidate_successes": 0,
+        "episodes": 4
+      }
+    },
+    {
+      "round": 1,
+      "candidate_version": 2,
+      "hypothesis": "The current single-snapshot, long push segments are losing effective contact as the object yaws and the wrist lags 7-15 cm behind the reference, especially on the second segment. Physics evidence supports this: waypoint_1 is sometimes reached, but the object then stops short of target while right-hand tracking error grows during p1_g0_push. The failed prior variant also showed that simply removing the root advance and pushing deeper from one stale snapshot reduced displacement, suggesting the main issue is not just the root move but insufficient reobservation and re-aiming during contact-rich pushing.",
+      "candidate_skill": {
+        "name": "push_ordered_active_2",
+        "version": 2,
+        "max_transitions": 28,
+        "stages": [
+          {
+            "id": "p0_settle",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 1.5
+            },
+            "next": "p0_observe"
+          },
+          {
+            "id": "p0_observe",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,waypoint_1)",
+            "timeout": 1.0,
+            "on_timeout": "abort",
+            "next": "p0_capture"
+          },
+          {
+            "id": "p0_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "waypoint_1"
+              ],
+              "duration": 0.1
+            },
+            "next": "p0_above"
+          },
+          {
+            "id": "p0_above",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.14,
+                0.0,
+                0.1
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.2,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_waypoint_1"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p0_reobserve"
+          },
+          {
+            "id": "p0_reobserve",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,waypoint_1)",
+            "timeout": 1.0,
+            "on_timeout": "abort",
+            "next": "p0_recap"
+          },
+          {
+            "id": "p0_recap",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "waypoint_1"
+              ],
+              "duration": 0.1
+            },
+            "next": "p0_contact"
+          },
+          {
+            "id": "p0_contact",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.1,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.6,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_waypoint_1"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p0_push1"
+          },
+          {
+            "id": "p0_push1",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_waypoint_1",
+              "offset": [
+                -0.05,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.2,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_waypoint_1"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p0_mid_wait"
+          },
+          {
+            "id": "p0_mid_wait",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.2
+            },
+            "next": "p0_mid_observe"
+          },
+          {
+            "id": "p0_mid_observe",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,waypoint_1)",
+            "timeout": 1.0,
+            "on_timeout": "abort",
+            "next": "p0_mid_capture"
+          },
+          {
+            "id": "p0_mid_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "waypoint_1"
+              ],
+              "duration": 0.1
+            },
+            "next": "p0_push2"
+          },
+          {
+            "id": "p0_push2",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_waypoint_1",
+              "offset": [
+                -0.01,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_waypoint_1"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p0_lift"
+          },
+          {
+            "id": "p0_lift",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                0,
+                0,
+                0.12
+              ],
+              "duration": 1.0,
+              "hand": "right"
+            },
+            "next": "p0_retreat"
+          },
+          {
+            "id": "p0_retreat",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                -0.12,
+                0,
+                0
+              ],
+              "duration": 1.0,
+              "hand": "right"
+            },
+            "next": "p1_observe"
+          },
+          {
+            "id": "p1_observe",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 1.0,
+            "on_timeout": "abort",
+            "next": "p1_capture"
+          },
+          {
+            "id": "p1_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "target"
+              ],
+              "duration": 0.1
+            },
+            "next": "p1_above"
+          },
+          {
+            "id": "p1_above",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.14,
+                0.0,
+                0.1
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.2,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p1_reobserve"
+          },
+          {
+            "id": "p1_reobserve",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 1.0,
+            "on_timeout": "abort",
+            "next": "p1_recap"
+          },
+          {
+            "id": "p1_recap",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "target"
+              ],
+              "duration": 0.1
+            },
+            "next": "p1_contact"
+          },
+          {
+            "id": "p1_contact",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.1,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.6,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p1_push1"
+          },
+          {
+            "id": "p1_push1",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_target",
+              "offset": [
+                -0.05,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.4,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p1_mid_wait"
+          },
+          {
+            "id": "p1_mid_wait",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.2
+            },
+            "next": "p1_mid_observe"
+          },
+          {
+            "id": "p1_mid_observe",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 1.0,
+            "on_timeout": "abort",
+            "next": "p1_mid_capture"
+          },
+          {
+            "id": "p1_mid_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "target"
+              ],
+              "duration": 0.1
+            },
+            "next": "p1_push2"
+          },
+          {
+            "id": "p1_push2",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_target",
+              "offset": [
+                -0.01,
+                0.0,
+                0.05
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.0,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "p1_lift"
+          },
+          {
+            "id": "p1_lift",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                0,
+                0,
+                0.12
+              ],
+              "duration": 1.0,
+              "hand": "right"
+            },
+            "next": "p1_retreat"
+          },
+          {
+            "id": "p1_retreat",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                -0.12,
+                0,
+                0
+              ],
+              "duration": 1.0,
+              "hand": "right"
+            },
+            "next": null
+          },
+          {
+            "id": "abort",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.1
+            }
+          }
+        ],
+        "frame": "episode"
+      },
+      "candidate_rule": {
+        "skill": "push_ordered_active_2",
+        "skill_version": 2,
+        "preconditions": [
+          "visible(?object)"
+        ],
+        "add_effects": [
+          "object_in_region(?object,?target)"
+        ],
+        "delete_effects": [],
+        "status": "candidate",
+        "evidence": {}
+      },
+      "proposed_distinguishing_experiment": "Run version 2 with the same evaluator and scene, specifically testing whether splitting each leg into two shorter pushes with mandatory reobservation improves ordered completion compared with the prior single long pushes and the failed no-root/deeper-push variant.",
+      "development": [
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": false,
+          "final_target_distance_m": 0.18122575182930284,
+          "object_displacement_m": 0.08989986078477037,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05870343694261664,
+          "root_tracking_mean_m": 0.03869233332148271,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 2
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": false,
+          "final_target_distance_m": 0.23803488637080897,
+          "object_displacement_m": 0.012947075171297713,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.06505467918118814,
+          "root_tracking_mean_m": 0.0431564729600068,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 2
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": false,
+          "final_target_distance_m": 0.18023847366854104,
+          "object_displacement_m": 0.06355177192296331,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05080898387218304,
+          "root_tracking_mean_m": 0.035332267138414114,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 2
+        }
+      ],
+      "validation_summary": {
+        "successes": 0,
+        "episodes": 4
+      },
+      "decision": {
+        "accepted": false,
+        "reason": "no_success_improvement",
+        "baseline_successes": 0,
+        "candidate_successes": 0,
+        "episodes": 4
+      }
+    }
+  ],
+  "test_feedback_used": false
+}

@@ -1,0 +1,65 @@
+{
+  "status": "validation_selected",
+  "observation_mode": "onboard_vision",
+  "task": "Push the known red upright box/cylinder wholly into the green region, retract hand >=10cm and hold 1s; no falls, table contacts or >2cm distractor disturbance. Initial robot pose is independent of workcell. A tested small root-yaw command is now available for camera scanning; poses_available(object,target) is a fresh-estimate gate. Do not move the hand blindly if initial poses are absent. This is a fresh seeded experiment; do not use any previous frozen-test results.",
+  "simulator": "MuJoCo / ScaleBridge / frozen ScaleBFM",
+  "reconstruction_scene": false,
+  "perception_assumptions": "Known authored upright box/cylinder geometry and colored markers; simulated RGB-D camera",
+  "episode_seconds": 35,
+  "selected_snapshot": "b4d84f5520d4d8339290dfb53d76a0e675bc01f74167e8812a109bb357e243f9",
+  "skill_sha256": "24475d09137ea33a01277c3f3bfa8cbdaf97c6a9dc62a279660be752c725a44b",
+  "initial_skill_sha256": "3b201a68fc978e72a1e0926198fc80e76877e816ff7251306c634480a2563afd",
+  "acquisition_type": "stage_program_revision",
+  "experiment_directory": "outputs/robustness_20261125/active_perception/exploration",
+  "episodes": 62,
+  "new_skill_selected": true,
+  "api_calls": 4,
+  "tokens": 160201,
+  "uses_online_pose_targets": true,
+  "frozen_test": {
+    "frozen_snapshot": "b4d84f5520d4d8339290dfb53d76a0e675bc01f74167e8812a109bb357e243f9",
+    "successes": 3,
+    "episodes": 12,
+    "used_for_tuning": false
+  },
+  "candidates": [
+    {
+      "proposal": "proposal_00",
+      "program_sha256": "24475d09137ea33a01277c3f3bfa8cbdaf97c6a9dc62a279660be752c725a44b",
+      "decision": {
+        "accepted": true,
+        "reason": "strict_success_improvement",
+        "baseline_successes": 0,
+        "candidate_successes": 2,
+        "episodes": 6
+      }
+    },
+    {
+      "proposal": "proposal_01",
+      "program_sha256": "2fb8e6070ce726a1a558acb2f2b344db2fff55e47840f1b153dc3ebaae86adbc",
+      "decision": {
+        "accepted": false,
+        "reason": "validation_regression"
+      }
+    },
+    {
+      "proposal": "proposal_02",
+      "program_sha256": "c0de3437044caaaff23068d6dc7d92086355719d80a627e695079d6630ee4186",
+      "decision": {
+        "accepted": false,
+        "reason": "validation_regression"
+      }
+    },
+    {
+      "proposal": "proposal_03",
+      "program_sha256": "39fba07adf36de53c38337954acd8cf497d686d0926705e9814785d0a5b4895d",
+      "decision": {
+        "accepted": false,
+        "reason": "validation_regression"
+      }
+    }
+  ],
+  "symbolic_rules_validated": false,
+  "current_stack_validation_report_sha256": "8ecedc780feea2e3cec197fe19e5fc52b8293d99bf2d03eb07d094150115640b",
+  "current_stack_validation_episodes": 12
+}

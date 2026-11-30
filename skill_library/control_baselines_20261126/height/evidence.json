@@ -1,0 +1,1192 @@
+[
+  {
+    "id": "height_00",
+    "configuration": {
+      "seed": 8100,
+      "split": "control_test",
+      "observation_mode": "onboard_vision",
+      "seconds": 14,
+      "mode": 2,
+      "task_scene": {
+        "robot_position": [
+          0.5102509268484203,
+          -0.43556421225684444,
+          0.76
+        ],
+        "yaw": -0.05641302435556052,
+        "workcell_position": [
+          0.5232647662775154,
+          -0.42873583620624567,
+          0.0
+        ],
+        "workcell_yaw": -0.12327632669021726,
+        "support": "added_table",
+        "support_height": 0.575,
+        "object_xy": [
+          0.4343277597785848,
+          -0.19821658543199586
+        ],
+        "target_xy": [
+          0.6,
+          -0.18
+        ],
+        "waypoints": [],
+        "object_geometry": {
+          "shape": "box",
+          "halfsize": [
+            0.04,
+            0.04,
+            0.04
+          ]
+        },
+        "object_yaw": -0.052665740909488445,
+        "object_mass": 0.13636122135065146,
+        "object_friction": 0.45596645394993607,
+        "distractors": []
+      }
+    },
+    "status": "executed",
+    "physics_executed": true,
+    "success": true,
+    "metrics_sha256": "647865e4d5af1901783909758831f1481a587e0894d4a734e5d3b4e169afc6b5",
+    "manifest_sha256": "1558f87e12bca84e5e88b4a50fa04ccf19559beac9d02d871514abffa67c47e6",
+    "metrics": {
+      "success": true,
+      "physics_executed": true,
+      "evaluator": "fixed_tabletop_v1",
+      "support_height_m": 0.575,
+      "distractor_max_displacement_m": 0.0,
+      "ordered_goals_completed": 0,
+      "ordered_goals_total": 1,
+      "goal_events": [],
+      "fallen": false,
+      "timeout": false,
+      "forbidden_contacts": 0,
+      "goal_held": false,
+      "final_inside": false,
+      "hand_clear": true,
+      "final_target_distance_m": 0.1666727152981174,
+      "object_displacement_m": 0.005107755422336892,
+      "runtime_outcome": "completed",
+      "runtime_reason": null,
+      "elapsed_sim_seconds": 11.200000000000351,
+      "wall_seconds": 9.818483397830278,
+      "tracking_mean_m": [
+        0.03946898722440484,
+        0.02573530572559101,
+        0.05114458199665782,
+        0.013868626488479545,
+        0.02511932541143796,
+        0.052408105518714665,
+        0.014657888018891334,
+        0.027627245473037444,
+        0.031902735307462265,
+        0.04704870967604061,
+        0.03802751399252513,
+        0.03456629628877744,
+        0.05753359218002098,
+        0.03241377218441187
+      ],
+      "tracking_max_m": [
+        0.059373037784578336,
+        0.0389049699503678,
+        0.079746816862182,
+        0.02628593369374641,
+        0.037134017032958704,
+        0.07520511322088683,
+        0.027690173659115195,
+        0.04004621109622195,
+        0.050046488236271156,
+        0.054925955753326074,
+        0.047980659077502964,
+        0.057528532734480886,
+        0.08447368282064778,
+        0.038130352137007
+      ],
+      "body_names": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ],
+      "root_tracking_mean_m": 0.03946898722440483,
+      "right_hand_tracking_mean_m": 0.032413772184411854,
+      "max_torque_nm": 22.64282505534447,
+      "minimum_root_height_m": 0.721042759672539,
+      "baseline": null,
+      "agent_pose_sources": [
+        "camera"
+      ],
+      "manipulation_success": null,
+      "probe": "height",
+      "probe_diagnostics": {
+        "final_hand_error_m": 0.0325512582215381,
+        "hand_displacement_m": 0.032551286579949344,
+        "root_height_range_m": 0.06832076784113139,
+        "root_reference_height_range_m": 0.07999998331069946,
+        "final_root_error_m": 0.030584047955375962
+      }
+    }
+  },
+  {
+    "id": "height_01",
+    "configuration": {
+      "seed": 8101,
+      "split": "control_test",
+      "observation_mode": "onboard_vision",
+      "seconds": 14,
+      "mode": 2,
+      "task_scene": {
+        "robot_position": [
+          1.7288399462111705,
+          -0.3121606859497701,
+          0.76
+        ],
+        "yaw": -2.2186546712082267,
+        "workcell_position": [
+          1.7268675567161136,
+          -0.27622661969991613,
+          0.0
+        ],
+        "workcell_yaw": -2.138415000829288,
+        "support": "added_table",
+        "support_height": 0.575,
+        "object_xy": [
+          0.46518632440457786,
+          -0.13687516996290466
+        ],
+        "target_xy": [
+          0.6,
+          -0.18
+        ],
+        "waypoints": [],
+        "object_geometry": {
+          "shape": "box",
+          "halfsize": [
+            0.03,
+            0.04,
+            0.03
+          ]
+        },
+        "object_yaw": 0.20180800678440836,
+        "object_mass": 0.2140521206090482,
+        "object_friction": 0.6494444246614288,
+        "distractors": [
+          {
+            "xy": [
+              0.6157805550456726,
+              0.2892611558550259
+            ]
+          }
+        ]
+      }
+    },
+    "status": "executed",
+    "physics_executed": true,
+    "success": true,
+    "metrics_sha256": "f03c9dc38615cbb291afc5e9e6a341293dde0e6aab3beb9459221a78b4707c6e",
+    "manifest_sha256": "5aa01c6aa6b9609391ea79a342c07d914caf77a8445e2d0dc0357fcbf3734813",
+    "metrics": {
+      "success": true,
+      "physics_executed": true,
+      "evaluator": "declared_workcell_v1",
+      "support_height_m": 0.575,
+      "distractor_max_displacement_m": 0.006155943829180721,
+      "ordered_goals_completed": 0,
+      "ordered_goals_total": 1,
+      "goal_events": [],
+      "fallen": false,
+      "timeout": false,
+      "forbidden_contacts": 0,
+      "goal_held": false,
+      "final_inside": false,
+      "hand_clear": true,
+      "final_target_distance_m": 0.14154150901432908,
+      "object_displacement_m": 0.005107755426068444,
+      "runtime_outcome": "completed",
+      "runtime_reason": null,
+      "elapsed_sim_seconds": 11.200000000000351,
+      "wall_seconds": 9.890604433836415,
+      "tracking_mean_m": [
+        0.03946899029862816,
+        0.025735291551806844,
+        0.051144576671803645,
+        0.013868665908465392,
+        0.02511931763563057,
+        0.05240808693195551,
+        0.01465793491217488,
+        0.02762722454510103,
+        0.03190273750089053,
+        0.04704869935474835,
+        0.0380275154852942,
+        0.034566321251083894,
+        0.057533574947684976,
+        0.03241376891812936
+      ],
+      "tracking_max_m": [
+        0.059373027176253264,
+        0.03890495040027528,
+        0.07974680622146378,
+        0.026285974028764897,
+        0.0371340037690035,
+        0.07520507708161007,
+        0.02769022629037568,
+        0.04004620259855236,
+        0.050046499315641375,
+        0.054925913499939596,
+        0.04798065084017082,
+        0.05752855633600521,
+        0.08447365653988545,
+        0.0381303761230209
+      ],
+      "body_names": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ],
+      "root_tracking_mean_m": 0.03946899029862813,
+      "right_hand_tracking_mean_m": 0.032413768918129346,
+      "max_torque_nm": 22.642820042748042,
+      "minimum_root_height_m": 0.721042766168006,
+      "baseline": null,
+      "agent_pose_sources": [
+        "camera"
+      ],
+      "manipulation_success": null,
+      "probe": "height",
+      "probe_diagnostics": {
+        "final_hand_error_m": 0.03255127646946966,
+        "hand_displacement_m": 0.03255127962978853,
+        "root_height_range_m": 0.06832076059984238,
+        "root_reference_height_range_m": 0.07999998331069946,
+        "final_root_error_m": 0.030584045121853944
+      }
+    }
+  },
+  {
+    "id": "height_02",
+    "configuration": {
+      "seed": 8102,
+      "split": "control_test",
+      "observation_mode": "onboard_vision",
+      "seconds": 14,
+      "mode": 2,
+      "task_scene": {
+        "robot_position": [
+          0.8825545145283764,
+          0.8690479169721892,
+          0.76
+        ],
+        "yaw": -2.297291922370409,
+        "workcell_position": [
+          0.8458244633777636,
+          0.9146069697796624,
+          0.0
+        ],
+        "workcell_yaw": -1.9655001977405009,
+        "support": "added_table",
+        "support_height": 0.575,
+        "object_xy": [
+          0.41055841573693586,
+          -0.22439722259307343
+        ],
+        "target_xy": [
+          0.6,
+          -0.18
+        ],
+        "waypoints": [],
+        "object_geometry": {
+          "shape": "box",
+          "halfsize": [
+            0.05,
+            0.03,
+            0.04
+          ]
+        },
+        "object_yaw": 0.1349321562149538,
+        "object_mass": 0.1428196428616369,
+        "object_friction": 0.38852392327898994,
+        "distractors": [
+          {
+            "xy": [
+              0.8085297166719141,
+              0.20338287473670957
+            ]
+          },
+          {
+            "xy": [
+              0.7591617380965026,
+              0.303937942704975
+            ]
+          }
+        ]
+      }
+    },
+    "status": "executed",
+    "physics_executed": true,
+    "success": true,
+    "metrics_sha256": "201029a49a8f35aa077dcbcf788b186cef2f9088ec2745b0ec65af500b2ad5bc",
+    "manifest_sha256": "474669b96998b5e442cdb2e287528fb06025110a475c7a6fcd792b0e63dcf9bf",
+    "metrics": {
+      "success": true,
+      "physics_executed": true,
+      "evaluator": "declared_workcell_v1",
+      "support_height_m": 0.575,
+      "distractor_max_displacement_m": 0.006155943829180721,
+      "ordered_goals_completed": 0,
+      "ordered_goals_total": 1,
+      "goal_events": [],
+      "fallen": false,
+      "timeout": false,
+      "forbidden_contacts": 0,
+      "goal_held": false,
+      "final_inside": false,
+      "hand_clear": true,
+      "final_target_distance_m": 0.19457462521358562,
+      "object_displacement_m": 0.005107755421039499,
+      "runtime_outcome": "completed",
+      "runtime_reason": null,
+      "elapsed_sim_seconds": 11.200000000000351,
+      "wall_seconds": 11.490674067055807,
+      "tracking_mean_m": [
+        0.039468993222844216,
+        0.025735288054107037,
+        0.05114458722583323,
+        0.01386863082560332,
+        0.025119304298371423,
+        0.05240807545185792,
+        0.014657908525928662,
+        0.02762721410519297,
+        0.031902740145949376,
+        0.047048714119895745,
+        0.03802753700844482,
+        0.03456633005823725,
+        0.057533602326922215,
+        0.032413762539335984
+      ],
+      "tracking_max_m": [
+        0.059373031734808096,
+        0.03890493904080173,
+        0.07974685954249792,
+        0.026285939390953195,
+        0.037133960353751785,
+        0.07520509154234153,
+        0.027690199865725514,
+        0.040046163551893874,
+        0.050046520933430656,
+        0.054925939177413195,
+        0.04798067389533195,
+        0.057528565605890154,
+        0.08447365823529543,
+        0.038130343481367034
+      ],
+      "body_names": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ],
+      "root_tracking_mean_m": 0.03946899322284419,
+      "right_hand_tracking_mean_m": 0.03241376253933598,
+      "max_torque_nm": 22.642817541647645,
+      "minimum_root_height_m": 0.7210428011239929,
+      "baseline": null,
+      "agent_pose_sources": [
+        "camera"
+      ],
+      "manipulation_success": null,
+      "probe": "height",
+      "probe_diagnostics": {
+        "final_hand_error_m": 0.03255126308404303,
+        "hand_displacement_m": 0.03255129608491508,
+        "root_height_range_m": 0.06832072707216197,
+        "root_reference_height_range_m": 0.07999998331069946,
+        "final_root_error_m": 0.030584034361733153
+      }
+    }
+  },
+  {
+    "id": "height_03",
+    "configuration": {
+      "seed": 8103,
+      "split": "control_test",
+      "observation_mode": "onboard_vision",
+      "seconds": 14,
+      "mode": 2,
+      "task_scene": {
+        "robot_position": [
+          1.4762040247669328,
+          -0.018620540293828883,
+          0.76
+        ],
+        "yaw": 2.341448469403395,
+        "workcell_position": [
+          1.4904879618533697,
+          -0.03405546493261413,
+          0.0
+        ],
+        "workcell_yaw": 2.3418131673512264,
+        "support": "added_table",
+        "support_height": 0.575,
+        "object_xy": [
+          0.4631836253428898,
+          -0.2019425598647923
+        ],
+        "target_xy": [
+          0.6,
+          -0.18
+        ],
+        "waypoints": [],
+        "object_geometry": {
+          "shape": "cylinder",
+          "halfsize": [
+            0.035,
+            0.035,
+            0.04
+          ]
+        },
+        "object_yaw": 0.17167049191675327,
+        "object_mass": 0.12491141174255521,
+        "object_friction": 0.38085269367759667,
+        "distractors": [
+          {
+            "xy": [
+              0.7495126553802285,
+              0.3096048448968385
+            ]
+          },
+          {
+            "xy": [
+              0.7899862763987877,
+              0.21683545744127336
+            ]
+          },
+          {
+            "xy": [
+              0.5373272215986176,
+              0.1881102354191699
+            ]
+          }
+        ]
+      }
+    },
+    "status": "executed",
+    "physics_executed": true,
+    "success": true,
+    "metrics_sha256": "557eae7d71b37a7fbc71b065954a7f358168d14347a453982fb58f8613f32a58",
+    "manifest_sha256": "c32983cc1ea3999debf2f436295048e2be5f6c2df1f0b1a37a3a8986d4b911ba",
+    "metrics": {
+      "success": true,
+      "physics_executed": true,
+      "evaluator": "declared_workcell_v1",
+      "support_height_m": 0.575,
+      "distractor_max_displacement_m": 0.006155943829180721,
+      "ordered_goals_completed": 0,
+      "ordered_goals_total": 1,
+      "goal_events": [],
+      "fallen": false,
+      "timeout": false,
+      "forbidden_contacts": 0,
+      "goal_held": false,
+      "final_inside": false,
+      "hand_clear": true,
+      "final_target_distance_m": 0.13856415310507184,
+      "object_displacement_m": 0.005090093160788141,
+      "runtime_outcome": "completed",
+      "runtime_reason": null,
+      "elapsed_sim_seconds": 11.200000000000351,
+      "wall_seconds": 11.675682676024735,
+      "tracking_mean_m": [
+        0.039468988562469,
+        0.02573531141749575,
+        0.05114459257967989,
+        0.013868642884253088,
+        0.025119325261427492,
+        0.05240812240791543,
+        0.014657897315876163,
+        0.027627247211220184,
+        0.03190274659650787,
+        0.04704866999218044,
+        0.03802751162011587,
+        0.034566290149928694,
+        0.05753359285891103,
+        0.032413771413981815
+      ],
+      "tracking_max_m": [
+        0.059373043876514514,
+        0.03890497115079882,
+        0.07974678803641738,
+        0.0262859529573332,
+        0.03713400769137858,
+        0.07520514260019111,
+        0.027690183761920013,
+        0.040046202747645865,
+        0.05004651493449832,
+        0.054925948888803144,
+        0.04798067636206695,
+        0.057528519020476135,
+        0.08447368932999173,
+        0.038130352250206015
+      ],
+      "body_names": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ],
+      "root_tracking_mean_m": 0.039468988562468936,
+      "right_hand_tracking_mean_m": 0.032413771413981836,
+      "max_torque_nm": 22.6428218652187,
+      "minimum_root_height_m": 0.7210427644140088,
+      "baseline": null,
+      "agent_pose_sources": [
+        "camera"
+      ],
+      "manipulation_success": null,
+      "probe": "height",
+      "probe_diagnostics": {
+        "final_hand_error_m": 0.03255126674878964,
+        "hand_displacement_m": 0.032551279704012406,
+        "root_height_range_m": 0.06832076358202988,
+        "root_reference_height_range_m": 0.07999998331069946,
+        "final_root_error_m": 0.030584050009063335
+      }
+    }
+  },
+  {
+    "id": "height_04",
+    "configuration": {
+      "seed": 8104,
+      "split": "control_test",
+      "observation_mode": "onboard_vision",
+      "seconds": 14,
+      "mode": 2,
+      "task_scene": {
+        "robot_position": [
+          -0.038359897187813005,
+          0.2138507215188759,
+          0.76
+        ],
+        "yaw": -1.1653137479150613,
+        "workcell_position": [
+          -0.058647065196258286,
+          0.25847736443966873,
+          0.0
+        ],
+        "workcell_yaw": -1.3500600834242242,
+        "support": "added_table",
+        "support_height": 0.575,
+        "object_xy": [
+          0.4905693836644962,
+          -0.21620890927062988
+        ],
+        "target_xy": [
+          0.6,
+          -0.18
+        ],
+        "waypoints": [],
+        "object_geometry": {
+          "shape": "box",
+          "halfsize": [
+            0.035,
+            0.035,
+            0.05
+          ]
+        },
+        "object_yaw": 0.23422099734726032,
+        "object_mass": 0.23502082945192243,
+        "object_friction": 0.5245177885328823,
+        "distractors": []
+      }
+    },
+    "status": "executed",
+    "physics_executed": true,
+    "success": true,
+    "metrics_sha256": "225a9a5b32a5f8e0c8db7e27e079b94d28d4847d6d787293f51be2d3cf6721ce",
+    "manifest_sha256": "f256d86f0999b1539358f62ec78a43b4fe079969c6d410b249935f19608ce4ed",
+    "metrics": {
+      "success": true,
+      "physics_executed": true,
+      "evaluator": "fixed_tabletop_v1",
+      "support_height_m": 0.575,
+      "distractor_max_displacement_m": 0.0,
+      "ordered_goals_completed": 0,
+      "ordered_goals_total": 1,
+      "goal_events": [],
+      "fallen": false,
+      "timeout": false,
+      "forbidden_contacts": 0,
+      "goal_held": false,
+      "final_inside": false,
+      "hand_clear": true,
+      "final_target_distance_m": 0.11526495494232802,
+      "object_displacement_m": 0.005107755429215187,
+      "runtime_outcome": "completed",
+      "runtime_reason": null,
+      "elapsed_sim_seconds": 11.200000000000351,
+      "wall_seconds": 11.50702593405731,
+      "tracking_mean_m": [
+        0.03946898563726299,
+        0.02573530796383832,
+        0.05114459186775602,
+        0.013868615775562705,
+        0.025119323257289036,
+        0.05240809381870783,
+        0.014657910503767585,
+        0.027627243806767936,
+        0.0319027411944497,
+        0.047048697777565436,
+        0.038027512415688594,
+        0.034566301253358384,
+        0.057533588337715484,
+        0.032413767822960037
+      ],
+      "tracking_max_m": [
+        0.059373039490159284,
+        0.03890496939732473,
+        0.07974682531780705,
+        0.026285917902757097,
+        0.03713401435922651,
+        0.07520510138629334,
+        0.027690197308020408,
+        0.040046214090088954,
+        0.05004650799224257,
+        0.05492595131778866,
+        0.04798064824564541,
+        0.057528553410203416,
+        0.08447368773108811,
+        0.038130349517750406
+      ],
+      "body_names": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ],
+      "root_tracking_mean_m": 0.03946898563726301,
+      "right_hand_tracking_mean_m": 0.032413767822960064,
+      "max_torque_nm": 22.642823413728088,
+      "minimum_root_height_m": 0.7210427577841316,
+      "baseline": null,
+      "agent_pose_sources": [
+        "camera"
+      ],
+      "manipulation_success": null,
+      "probe": "height",
+      "probe_diagnostics": {
+        "final_hand_error_m": 0.032551280429433074,
+        "hand_displacement_m": 0.03255130385070429,
+        "root_height_range_m": 0.06832076910895968,
+        "root_reference_height_range_m": 0.07999998331069946,
+        "final_root_error_m": 0.0305840504553979
+      }
+    }
+  },
+  {
+    "id": "height_05",
+    "configuration": {
+      "seed": 8105,
+      "split": "control_test",
+      "observation_mode": "onboard_vision",
+      "seconds": 14,
+      "mode": 2,
+      "task_scene": {
+        "robot_position": [
+          -0.9478507993527011,
+          -0.4632748037734015,
+          0.76
+        ],
+        "yaw": 0.7444894981534123,
+        "workcell_position": [
+          -0.996148531013143,
+          -0.5429606869963717,
+          0.0
+        ],
+        "workcell_yaw": 0.7756749792255277,
+        "support": "added_table",
+        "support_height": 0.575,
+        "object_xy": [
+          0.4756016664020891,
+          -0.17402194885550798
+        ],
+        "target_xy": [
+          0.6,
+          -0.18
+        ],
+        "waypoints": [],
+        "object_geometry": {
+          "shape": "cylinder",
+          "halfsize": [
+            0.045,
+            0.045,
+            0.03
+          ]
+        },
+        "object_yaw": -0.12615898913652296,
+        "object_mass": 0.12417076678504307,
+        "object_friction": 0.40311511021759033,
+        "distractors": [
+          {
+            "xy": [
+              0.5343015313964031,
+              0.21161974242700393
+            ]
+          }
+        ]
+      }
+    },
+    "status": "executed",
+    "physics_executed": true,
+    "success": true,
+    "metrics_sha256": "d5c2f10f31964536508ade4fd4b4bc175348ae181a3dcb7831d982f4e9ee5e0d",
+    "manifest_sha256": "eead5ff1e357a06568a9d0f9d7476ccd36b8b6f2ab5f7b947e45d11078e0d024",
+    "metrics": {
+      "success": true,
+      "physics_executed": true,
+      "evaluator": "declared_workcell_v1",
+      "support_height_m": 0.575,
+      "distractor_max_displacement_m": 0.006155943829180721,
+      "ordered_goals_completed": 0,
+      "ordered_goals_total": 1,
+      "goal_events": [],
+      "fallen": false,
+      "timeout": false,
+      "forbidden_contacts": 0,
+      "goal_held": false,
+      "final_inside": false,
+      "hand_clear": true,
+      "final_target_distance_m": 0.12454153596981558,
+      "object_displacement_m": 0.00509014398276886,
+      "runtime_outcome": "completed",
+      "runtime_reason": null,
+      "elapsed_sim_seconds": 11.200000000000351,
+      "wall_seconds": 11.645557713927701,
+      "tracking_mean_m": [
+        0.039468993254026793,
+        0.025735288793309653,
+        0.05114458927926766,
+        0.013868637528889867,
+        0.025119303877678873,
+        0.052408084839476385,
+        0.01465792006031731,
+        0.02762721133934587,
+        0.03190274060473382,
+        0.04704869189578372,
+        0.03802753392656872,
+        0.03456632208099194,
+        0.057533611084917904,
+        0.03241376204109504
+      ],
+      "tracking_max_m": [
+        0.05937303017719078,
+        0.03890494305679734,
+        0.07974684405070032,
+        0.02628594571400904,
+        0.03713396491972943,
+        0.07520513040622182,
+        0.027690212505264537,
+        0.04004617251341008,
+        0.05004652519735359,
+        0.05492588142137275,
+        0.04798065872995719,
+        0.05752855151405513,
+        0.08447368019278843,
+        0.03813036343751596
+      ],
+      "body_names": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ],
+      "root_tracking_mean_m": 0.039468993254026814,
+      "right_hand_tracking_mean_m": 0.032413762041095,
+      "max_torque_nm": 22.642824415076277,
+      "minimum_root_height_m": 0.72104279339172,
+      "baseline": null,
+      "agent_pose_sources": [
+        "camera"
+      ],
+      "manipulation_success": null,
+      "probe": "height",
+      "probe_diagnostics": {
+        "final_hand_error_m": 0.032551247730510595,
+        "hand_displacement_m": 0.03255128463416466,
+        "root_height_range_m": 0.06832073384415971,
+        "root_reference_height_range_m": 0.07999998331069946,
+        "final_root_error_m": 0.030584029986021444
+      }
+    }
+  },
+  {
+    "id": "height_06",
+    "configuration": {
+      "seed": 8106,
+      "split": "control_test",
+      "observation_mode": "onboard_vision",
+      "seconds": 14,
+      "mode": 2,
+      "task_scene": {
+        "robot_position": [
+          0.6980380168817008,
+          1.2227089308089107,
+          0.76
+        ],
+        "yaw": -1.6717756832375992,
+        "workcell_position": [
+          0.7086410429556649,
+          1.2399745945486504,
+          0.0
+        ],
+        "workcell_yaw": -1.6159823264132103,
+        "support": "added_table",
+        "support_height": 0.575,
+        "object_xy": [
+          0.4296707051094265,
+          -0.18326258615443033
+        ],
+        "target_xy": [
+          0.6,
+          -0.18
+        ],
+        "waypoints": [],
+        "object_geometry": {
+          "shape": "box",
+          "halfsize": [
+            0.04,
+            0.04,
+            0.04
+          ]
+        },
+        "object_yaw": -0.20900492673904814,
+        "object_mass": 0.1122202126237925,
+        "object_friction": 0.5608811336803202,
+        "distractors": [
+          {
+            "xy": [
+              0.4947076354240571,
+              0.1774660756088876
+            ]
+          },
+          {
+            "xy": [
+              0.42241233852106763,
+              0.2767029692498915
+            ]
+          }
+        ]
+      }
+    },
+    "status": "executed",
+    "physics_executed": true,
+    "success": true,
+    "metrics_sha256": "566438eb3047a0c9d2ba529ff447e0d68910a1a876f58a3c8a661acbeb78954d",
+    "manifest_sha256": "3b996c881a7460c8962a8496a29647994118e8ce067cb5f9fade35570d8eb065",
+    "metrics": {
+      "success": true,
+      "physics_executed": true,
+      "evaluator": "declared_workcell_v1",
+      "support_height_m": 0.575,
+      "distractor_max_displacement_m": 0.006155943829180721,
+      "ordered_goals_completed": 0,
+      "ordered_goals_total": 1,
+      "goal_events": [],
+      "fallen": false,
+      "timeout": false,
+      "forbidden_contacts": 0,
+      "goal_held": false,
+      "final_inside": false,
+      "hand_clear": true,
+      "final_target_distance_m": 0.17036071087904855,
+      "object_displacement_m": 0.005107755420363286,
+      "runtime_outcome": "completed",
+      "runtime_reason": null,
+      "elapsed_sim_seconds": 11.200000000000351,
+      "wall_seconds": 11.694024936063215,
+      "tracking_mean_m": [
+        0.03946899413920212,
+        0.025735283511717087,
+        0.051144565054805406,
+        0.013868636899181983,
+        0.02511930464998025,
+        0.05240809630551294,
+        0.014657927745031227,
+        0.02762722246382984,
+        0.03190274873659011,
+        0.047048729368573496,
+        0.03802752893762286,
+        0.03456634372238312,
+        0.057533625472650875,
+        0.03241375868353612
+      ],
+      "tracking_max_m": [
+        0.059373033153724004,
+        0.0389049239666314,
+        0.07974679092566207,
+        0.026285948453939324,
+        0.03713394469707887,
+        0.07520516799599278,
+        0.027690223845737858,
+        0.040046141133168914,
+        0.05004653528702567,
+        0.054925905742290115,
+        0.047980669709180114,
+        0.05752859182157172,
+        0.08447368670290051,
+        0.03813035035403383
+      ],
+      "body_names": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ],
+      "root_tracking_mean_m": 0.03946899413920211,
+      "right_hand_tracking_mean_m": 0.032413758683536124,
+      "max_torque_nm": 22.642827709222367,
+      "minimum_root_height_m": 0.7210428124818278,
+      "baseline": null,
+      "agent_pose_sources": [
+        "camera"
+      ],
+      "manipulation_success": null,
+      "probe": "height",
+      "probe_diagnostics": {
+        "final_hand_error_m": 0.03255125910820739,
+        "hand_displacement_m": 0.03255130156678243,
+        "root_height_range_m": 0.0683207158750948,
+        "root_reference_height_range_m": 0.07999998331069946,
+        "final_root_error_m": 0.030584027195339588
+      }
+    }
+  },
+  {
+    "id": "height_07",
+    "configuration": {
+      "seed": 8107,
+      "split": "control_test",
+      "observation_mode": "onboard_vision",
+      "seconds": 14,
+      "mode": 2,
+      "task_scene": {
+        "robot_position": [
+          -0.5354053649971103,
+          1.362753561156689,
+          0.76
+        ],
+        "yaw": -3.270371904356198,
+        "workcell_position": [
+          -0.4937466332807263,
+          1.3698854890798615,
+          0.0
+        ],
+        "workcell_yaw": -3.0985601318653146,
+        "support": "added_table",
+        "support_height": 0.575,
+        "object_xy": [
+          0.42036307173470283,
+          -0.17777269314299304
+        ],
+        "target_xy": [
+          0.6,
+          -0.18
+        ],
+        "waypoints": [],
+        "object_geometry": {
+          "shape": "box",
+          "halfsize": [
+            0.03,
+            0.04,
+            0.03
+          ]
+        },
+        "object_yaw": -0.09467249153614576,
+        "object_mass": 0.20946914984718745,
+        "object_friction": 0.27152291969228776,
+        "distractors": [
+          {
+            "xy": [
+              0.6434099195283158,
+              0.19933266160540616
+            ]
+          },
+          {
+            "xy": [
+              0.8253419612032388,
+              0.29121062617492477
+            ]
+          },
+          {
+            "xy": [
+              0.7698474365105807,
+              0.19853979774770478
+            ]
+          }
+        ]
+      }
+    },
+    "status": "executed",
+    "physics_executed": true,
+    "success": true,
+    "metrics_sha256": "d1e425982c33c6ac993c516d46b2a856f12c7d0c8a902b3bae4b80ce5fedc83c",
+    "manifest_sha256": "4dd9c35bf5fb16c1dcb9ee8103580089e468b80b4bbccacfbea7ed85ff373bbd",
+    "metrics": {
+      "success": true,
+      "physics_executed": true,
+      "evaluator": "declared_workcell_v1",
+      "support_height_m": 0.575,
+      "distractor_max_displacement_m": 0.006155943829180721,
+      "ordered_goals_completed": 0,
+      "ordered_goals_total": 1,
+      "goal_events": [],
+      "fallen": false,
+      "timeout": false,
+      "forbidden_contacts": 0,
+      "goal_held": false,
+      "final_inside": false,
+      "hand_clear": true,
+      "final_target_distance_m": 0.1796462120676812,
+      "object_displacement_m": 0.0051077554202163655,
+      "runtime_outcome": "completed",
+      "runtime_reason": null,
+      "elapsed_sim_seconds": 11.200000000000351,
+      "wall_seconds": 11.911714342888445,
+      "tracking_mean_m": [
+        0.03946899450883121,
+        0.025735282909302538,
+        0.051144594433857694,
+        0.013868630503752444,
+        0.025119302581472266,
+        0.05240806910721348,
+        0.014657885484876974,
+        0.02762721209356829,
+        0.0319027554842017,
+        0.04704866961662026,
+        0.0380275323510878,
+        0.03456632847419686,
+        0.057533596037996015,
+        0.03241376583356732
+      ],
+      "tracking_max_m": [
+        0.059373021159916044,
+        0.038904937699210135,
+        0.07974683786333892,
+        0.0262859402354101,
+        0.037133965143395724,
+        0.07520510132137334,
+        0.027690172660771672,
+        0.040046173196967724,
+        0.05004654959460821,
+        0.05492585812117637,
+        0.04798064553897659,
+        0.05752857539818723,
+        0.08447367791985454,
+        0.038130375060205494
+      ],
+      "body_names": [
+        "pelvis",
+        "left_hip_roll_link",
+        "left_knee_link",
+        "left_ankle_roll_link",
+        "right_hip_roll_link",
+        "right_knee_link",
+        "right_ankle_roll_link",
+        "torso_link",
+        "left_shoulder_roll_link",
+        "left_elbow_link",
+        "left_wrist_yaw_link",
+        "right_shoulder_roll_link",
+        "right_elbow_link",
+        "right_wrist_yaw_link"
+      ],
+      "root_tracking_mean_m": 0.03946899450883122,
+      "right_hand_tracking_mean_m": 0.03241376583356733,
+      "max_torque_nm": 22.642822043483463,
+      "minimum_root_height_m": 0.721042791663688,
+      "baseline": null,
+      "agent_pose_sources": [
+        "camera"
+      ],
+      "manipulation_success": null,
+      "probe": "height",
+      "probe_diagnostics": {
+        "final_hand_error_m": 0.03255126604685696,
+        "hand_displacement_m": 0.03255127698964511,
+        "root_height_range_m": 0.06832073669413041,
+        "root_reference_height_range_m": 0.07999998331069946,
+        "final_root_error_m": 0.030584037091367856
+      }
+    }
+  }
+]

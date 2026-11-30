@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from humanoid_skill_lab.exploration.promotion import Registry
 from humanoid_skill_lab.provenance import canonical_hash, digest
 from humanoid_skill_lab.skills.schema import check
+from humanoid_skill_lab.skills.protocol import push_contract
 
 
 def write(path, value):
@@ -24,11 +25,13 @@ def main():
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--test", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--registry", type=Path, help="Use a separately revalidated selected registry; preserve the historical run")
+    parser.add_argument("--validation-report", type=Path, help="Attach final-stack paired validation evidence")
     args = parser.parse_args()
     run = args.run.resolve()
     summary = json.loads((run/"summary.json").read_text())
     config = json.loads((run/"experiment.json").read_text())
-    snapshot, pair = Registry(run/"registry").current()
+    snapshot, pair = Registry(args.registry or run/"registry").current()
     skill = check(pair["skill"])
     accepted = pair["decision"].get("accepted") is True
     status = "validation_selected" if accepted else "unvalidated_baseline"
@@ -85,8 +88,10 @@ def main():
             write(folder/"knowledge.json", json.loads((proposal/"knowledge_after_validation.json").read_text()))
         candidates.append(dict(proposal=proposal.name, program_sha256=canonical_hash(candidate), decision=decision))
     manifest = dict(status=status, observation_mode=config["observation_mode"],
-                    task="Controlled tabletop cube push with hand retreat", simulator="MuJoCo / ScaleBridge / frozen ScaleBFM",
-                    reconstruction_scene=False, perception_assumptions="Known 8cm cube and colored markers; simulated RGB-D camera",
+                    task=config.get("task_description","Controlled tabletop cube push with hand retreat"), simulator="MuJoCo / ScaleBridge / frozen ScaleBFM",
+                    reconstruction_scene=any("scene_directory" in item for item in config["development"]),
+                    perception_assumptions="Known authored upright box/cylinder geometry and colored markers; simulated RGB-D camera" if any("task_scene" in item for item in config["development"]) else "Known 8cm cube and colored markers; simulated RGB-D camera",
+                    episode_seconds=config["episode_seconds"],
                     selected_snapshot=snapshot, skill_sha256=canonical_hash(skill),
                     initial_skill_sha256=canonical_hash(initial),
                     acquisition_type="parameter_refinement" if structure(initial) == structure(skill) else "stage_program_revision",
@@ -95,9 +100,19 @@ def main():
                     uses_online_pose_targets=any(s["primitive"] == "move_hand_relative" for s in skill["stages"]),
                     frozen_test=test, candidates=candidates, symbolic_rules_validated=False)
     write(args.output/"manifest.json", manifest)
+    if args.validation_report:
+        validation = json.loads(args.validation_report.read_text())
+        if validation["selected_snapshot"] != snapshot:
+            raise ValueError("Final-stack validation does not match the selected snapshot")
+        write(args.output/"current_stack_validation.json", validation)
+        manifest.update(current_stack_validation_report_sha256=digest(args.validation_report),
+                        current_stack_validation_episodes=sum(len(rows) for rows in validation["reports"].values()))
+        write(args.output/"manifest.json",manifest)
+    write(args.output/"skill.contract.json", push_contract(skill, manifest))
     (args.output/"README.md").write_text(
         "# Saved onboard experiment skill\n\n"
         f"Status: **{status}**. Observation mode: **{config['observation_mode']}**.\n\n"
+        "`skill.contract.json` describes the Robot Skill Protocol v1 package. See `docs/ROBOT_SKILL_PROTOCOL.md` in the source repository for the host interface.\n\n"
         "`skill.json` and `knowledge.json` are the registry-selected pair. Candidate programs and their decisions are retained under `candidates/`. "
         "Saving a file does not establish acquired capability or validated symbolic rules. See `manifest.json` and `evidence.json` for selection and physical execution evidence.\n\n"
         "Replay in the same bounded simulation benchmark:\n\n```bash\n"

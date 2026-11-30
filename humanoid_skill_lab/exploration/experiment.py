@@ -35,8 +35,8 @@ def check_datasets(config):
 def brief(report):
     fields = ("success", "fallen", "timeout", "forbidden_contacts", "goal_held", "final_inside", "hand_clear",
               "final_target_distance_m", "object_displacement_m", "runtime_outcome", "runtime_reason",
-              "right_hand_tracking_mean_m", "root_tracking_mean_m")
-    return {k:report[k] for k in fields}
+              "right_hand_tracking_mean_m", "root_tracking_mean_m", "ordered_goals_completed", "ordered_goals_total")
+    return {k:report.get(k) for k in fields}
 
 
 class Experiment:
@@ -49,6 +49,11 @@ class Experiment:
         self.usage_unknown = False
         self.registry = Registry(self.output / "registry")
         self.history = deepcopy(config.get("prior_development_feedback", []))
+        self.demonstration = None
+        if config.get("synthetic_demonstration"):
+            from .demonstration import prepare_synthetic_demonstration
+            self.demonstration = prepare_synthetic_demonstration(config["synthetic_demonstration"], self.output / "demonstration")
+            write_json(self.output / "demonstration.json", self.demonstration)
         write_json(self.output / "experiment.json", config)
 
     def run_set(self, skill, knowledge, split, label):
@@ -111,7 +116,8 @@ class Experiment:
                                               "right_hand_actual": state["body_positions"][i,-1].tolist(),
                                               "right_hand_error_m": float(state["tracking_error_m"][i,-1])} for i in ids]})
             frames = sorted((paths[0]/"frames").glob("*.jpg"))
-            context = {"task": "Move the full 8cm cube footprint into green target, retract hand >=10cm and hold result for 1 second",
+            context = {"task": self.config.get("task_description", "Move the full 8cm cube footprint into green target, retract hand >=10cm and hold result for 1 second"),
+                       "declared_geometry_inputs": [item.get("task_scene",{}).get("object_geometry") for item in self.config["development"]],
                        "episode_deadline_seconds": self.config["episode_seconds"],
                        "current_skill": skill, "current_knowledge": knowledge, "allowed_interface": interface_description(),
                        "development_results": [brief(r) for r in development], "execution_records": traces,
@@ -120,10 +126,13 @@ class Experiment:
                                             "tokens": self.config["max_tokens"]-self.tokens,
                                             "episodes": self.config["max_episodes"]-self.episodes},
                        "image_paths": [str(frames[0].resolve()), str(frames[len(frames)//2].resolve()), str(frames[-1].resolve())]}
+            if self.demonstration:
+                context["synthetic_demonstration"] = self.demonstration
             # UTF-8 bytes bound text token count conservatively; reserve 4096
             # tokens per low-detail image plus fixed system/message overhead.
             # Stop rather than submitting an unbounded prompt as history grows.
-            prompt_upper_bound = len(json.dumps(context, ensure_ascii=False).encode())+4096*len(context["image_paths"])+2048
+            image_count = len(context["image_paths"]) + len((self.demonstration or {}).get("image_paths", []))
+            prompt_upper_bound = len(json.dumps(context, ensure_ascii=False).encode())+4096*image_count+2048
             attempts_reserved = min(llm.get("retries",0)+1, self.config["max_api_calls"]-self.api_calls)
             if not replay_path and self.tokens+(prompt_upper_bound+llm.get("max_output_tokens",5000))*attempts_reserved > self.config["max_tokens"]:
                 status = "token_budget_reservation_failed"

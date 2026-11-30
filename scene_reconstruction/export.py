@@ -24,6 +24,10 @@ def export_mjcf(manifest,output: Path):
     root=ET.Element('mujoco',model='video_office_provisional')
     ET.SubElement(root,'compiler',angle='radian',autolimits='true')
     ET.SubElement(root,'option',timestep='0.002',gravity='0 0 -9.81',integrator='implicitfast',cone='elliptic',iterations='100')
+    if len(manifest['bodies']) > 1000:
+        # Dense observed-surface proxies need more collision workspace than
+        # MuJoCo's small default. Preserve every collider and its parameters.
+        ET.SubElement(root,'size',memory='256M')
     size=manifest['dimensions']
     ET.SubElement(root,'statistic',center=values([size[0]/2,size[1]/2,1.0]),extent=str(max(size)))
     visual=ET.SubElement(root,'visual')

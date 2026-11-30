@@ -1,0 +1,44 @@
+{
+  "seed": 15100,
+  "task_scene": {
+    "robot_position": [
+      -0.6297128799561201,
+      -0.6242821801920293,
+      0.76
+    ],
+    "yaw": 2.798294357305922,
+    "workcell_position": [
+      -0.6084828964358189,
+      -0.614559320477718,
+      0.0
+    ],
+    "workcell_yaw": 2.7478062313272282,
+    "support": "added_table",
+    "support_height": 0.575,
+    "object_xy": [
+      0.4341390943011126,
+      -0.17645955734962362
+    ],
+    "target_xy": [
+      0.5681459141284473,
+      -0.17989183848231308
+    ],
+    "waypoints": [],
+    "object_geometry": {
+      "shape": "box",
+      "halfsize": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    },
+    "object_yaw": -0.036254713715424436,
+    "object_mass": 0.21774572493654681,
+    "object_friction": 0.38236557094128,
+    "distractors": []
+  },
+  "split": "development",
+  "seconds": 35,
+  "mode": 2,
+  "observation_mode": "onboard_vision"
+}

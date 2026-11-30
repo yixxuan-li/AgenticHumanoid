@@ -1,0 +1,30 @@
+{
+  "rules": [
+    {
+      "skill": "push_active_perception",
+      "skill_version": 2,
+      "preconditions": [
+        "visible(?object)",
+        "visible(?target)"
+      ],
+      "add_effects": [
+        "object_in_region(?object,?target)"
+      ],
+      "delete_effects": [],
+      "status": "candidate",
+      "evidence": {
+        "validation_failure": [
+          "round_00_candidate_validation_00",
+          "round_00_candidate_validation_02",
+          "round_00_candidate_validation_03",
+          "round_00_candidate_validation_04"
+        ],
+        "validation_success": [
+          "round_00_candidate_validation_01",
+          "round_00_candidate_validation_05"
+        ]
+      }
+    }
+  ],
+  "sha256": "e47da48cdf64e0450cbb6a06f360afdc699d12e8690f051fb1f575cc7305cfea"
+}

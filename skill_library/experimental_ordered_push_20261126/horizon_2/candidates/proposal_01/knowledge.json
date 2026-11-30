@@ -1,0 +1,25 @@
+{
+  "rules": [
+    {
+      "skill": "push_ordered_active_2",
+      "skill_version": 2,
+      "preconditions": [
+        "visible(?object)"
+      ],
+      "add_effects": [
+        "object_in_region(?object,?target)"
+      ],
+      "delete_effects": [],
+      "status": "candidate",
+      "evidence": {
+        "validation_failure": [
+          "round_01_candidate_validation_00",
+          "round_01_candidate_validation_01",
+          "round_01_candidate_validation_02",
+          "round_01_candidate_validation_03"
+        ]
+      }
+    }
+  ],
+  "sha256": "62095299d37388aac3022a166e9b4dac886995876e70f381b4e2436313abfcbc"
+}

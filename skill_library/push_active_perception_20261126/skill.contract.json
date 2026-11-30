@@ -1,0 +1,73 @@
+{
+  "protocol_version": "1.0",
+  "name": "push_active_perception",
+  "skill_version": 2,
+  "description": "Push the known red upright box/cylinder wholly into the green region, retract hand >=10cm and hold 1s; no falls, table contacts or >2cm distractor disturbance. Initial robot pose is independent of workcell. A tested small root-yaw command is now available for camera scanning; poses_available(object,target) is a fresh-estimate gate. Do not move the hand blindly if initial poses are absent. This is a fresh seeded experiment; do not use any previous frozen-test results.",
+  "implementation": {
+    "kind": "stage_program",
+    "path": "skill.json",
+    "sha256": "24475d09137ea33a01277c3f3bfa8cbdaf97c6a9dc62a279660be752c725a44b",
+    "schema_version": 2
+  },
+  "inputs": {
+    "object": {
+      "type": "binding",
+      "const": "object"
+    },
+    "target": {
+      "type": "binding",
+      "const": "target"
+    }
+  },
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "episode",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "requirements": [
+    "MuJoCo",
+    "ScaleBridge",
+    "frozen ScaleBFM",
+    "onboard RGB-D",
+    "Known authored upright box/cylinder geometry and colored markers; simulated RGB-D camera",
+    "right hand"
+  ],
+  "preconditions": [
+    "robot_ready",
+    "collision_free_start",
+    "benchmark_setup_valid"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 35.0
+  },
+  "success_criterion": "benchmark_push_and_retreat",
+  "observation_policy": {
+    "initial_visibility_required": false,
+    "fresh_pose_required_at_snapshot": true,
+    "snapshot_is_current_visibility": false
+  },
+  "declared_effects": [
+    "object_in_region(object,target)"
+  ],
+  "validation": {
+    "status": "validation_selected",
+    "scope": "Controlled tabletop benchmark; not the reconstructed room or real hardware",
+    "acquisition_type": "stage_program_revision",
+    "frozen_test": {
+      "frozen_snapshot": "b4d84f5520d4d8339290dfb53d76a0e675bc01f74167e8812a109bb357e243f9",
+      "successes": 3,
+      "episodes": 12,
+      "used_for_tuning": false
+    },
+    "symbolic_rules_validated": false,
+    "evidence": [
+      "manifest.json",
+      "evidence.json"
+    ],
+    "coverage": "coverage.json",
+    "current_stack_validation": "current_stack_validation.json"
+  }
+}

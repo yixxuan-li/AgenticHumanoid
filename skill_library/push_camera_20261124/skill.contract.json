@@ -1,0 +1,68 @@
+{
+  "protocol_version": "1.0",
+  "name": "push_to_region_calibrated",
+  "skill_version": 2,
+  "description": "Push the benchmark cube into its target region, then retreat.",
+  "implementation": {
+    "kind": "stage_program",
+    "path": "skill.json",
+    "sha256": "92fefd6e8407bd5ac2fe566bf6b90a44a29ba465ddf79b884a42f257afe8cb78",
+    "schema_version": 1
+  },
+  "inputs": {
+    "object": {
+      "type": "binding",
+      "const": "object"
+    },
+    "target": {
+      "type": "binding",
+      "const": "target"
+    }
+  },
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "world",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "requirements": [
+    "MuJoCo",
+    "ScaleBridge",
+    "frozen ScaleBFM",
+    "onboard RGB-D",
+    "known 8cm cube and colored markers",
+    "right hand"
+  ],
+  "preconditions": [
+    "visible(object)",
+    "fresh_pose(object)",
+    "fresh_pose(target)",
+    "benchmark_setup_valid"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 22.0
+  },
+  "success_criterion": "benchmark_push_and_retreat",
+  "declared_effects": [
+    "object_in_region(object,target)"
+  ],
+  "validation": {
+    "status": "validation_selected",
+    "scope": "Controlled tabletop benchmark; not the reconstructed room or real hardware",
+    "acquisition_type": "parameter_refinement",
+    "frozen_test": {
+      "frozen_snapshot": "97e63e484bb7fe17345fd910883eccf3f8238b686ec09c378559afe8c9b45fc0",
+      "successes": 1,
+      "episodes": 2,
+      "used_for_tuning": false
+    },
+    "symbolic_rules_validated": false,
+    "evidence": [
+      "manifest.json",
+      "evidence.json"
+    ],
+    "coverage": "coverage.json"
+  }
+}

@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from .provenance import ROOT
+from .integrations.screened_workcell import DEFAULT_STUDY, SCENES
 
 
 def main():
@@ -22,18 +23,29 @@ def main():
     d = sub.add_parser("doctor")
     d.add_argument("--output", type=Path, default=ROOT / "outputs/skill_lab/environment.json")
     d.add_argument("--tree", type=Path, default=ROOT / "outputs/skill_lab/upstream_tree.json")
+    i = sub.add_parser("instruct", help="Give the simulated G1 a task instruction")
+    i.add_argument("instruction", nargs="*", help="Task phrase. Omit to start an interactive prompt.")
+    i.add_argument("--output", type=Path, default=ROOT / "outputs/instruction_runs")
+    i.add_argument("--device", default="cuda")
+    i.add_argument("--scene", choices=SCENES, default="freiburg2_desk")
+    i.add_argument("--scene-study", type=Path, default=DEFAULT_STUDY)
+    i.add_argument("--preview", action="store_true", help="Show the resolved task and configuration")
+    i.add_argument("--no-video", action="store_true")
     w = sub.add_parser("llm-worker", help=argparse.SUPPRESS)
     w.add_argument("--context", type=Path, required=True)
     w.add_argument("--llm-config", type=Path, required=True)
     w.add_argument("--output", type=Path, required=True)
     for name in ("explore", "evaluate"):
         q = sub.add_parser(name)
-        q.add_argument("--config", type=Path, default=ROOT / "humanoid_skill_lab/configs/experiment.json")
+        q.add_argument("--config", type=Path, help="Explicit experiment configuration")
+        q.add_argument("--scene-study", type=Path, default=DEFAULT_STUDY)
         q.add_argument("--output", type=Path, required=True)
         q.add_argument("--device", default="cuda")
         q.add_argument("--no-video", action="store_true")
         if name == "explore":
-            q.add_argument("--skill", type=Path, default=ROOT / "humanoid_skill_lab/configs/push.json")
+            q.add_argument("--skill", type=Path)
+            q.add_argument("--synthetic-demonstration", type=Path,
+                           help="Image or video for advisory context in proposals")
             q.add_argument("--llm-config", type=Path, default=ROOT / "humanoid_skill_lab/configs/llm.json")
             q.add_argument("--bashrc", action="store_true", help="Load LLM worker credentials from interactive bash startup")
         else:
@@ -86,6 +98,10 @@ def main():
     for name in tuple(os.environ):
         if any(t in name.upper() for t in ("API_KEY", "API_TOKEN", "AUTH_TOKEN")):
             os.environ.pop(name, None)
+    if args.command == "instruct":
+        from .instructions import run_prompt
+        run_prompt(args)
+        return
     if args.command in {"scene", "navigate", "view"}:
         from .integrations.reconstructed_scene import load_scene
         from .integrations.project_commands import navigate, view
@@ -104,9 +120,17 @@ def main():
     if args.command in {"explore", "evaluate"}:
         from .exploration.experiment import Experiment, frozen_evaluate
         from .skills.schema import load
-        config = json.loads(args.config.read_text())
+        from .integrations.screened_workcell import reconstructed_experiment
+        config = json.loads(args.config.read_text()) if args.config else reconstructed_experiment(args.scene_study)
         if args.command == "explore":
-            report = Experiment(config, args.output, args.device, not args.no_video).execute(load(args.skill), args.llm_config, args.bashrc)
+            if args.synthetic_demonstration:
+                config["synthetic_demonstration"] = str(args.synthetic_demonstration.resolve())
+            if args.skill or args.config:
+                program = load(args.skill or ROOT / "humanoid_skill_lab/configs/push.json")
+            else:
+                from .instructions import prepare
+                program, _, _ = prepare("push")
+            report = Experiment(config, args.output, args.device, not args.no_video).execute(program, args.llm_config, args.bashrc)
         else:
             report = frozen_evaluate(args.registry, config, args.output, args.device, not args.no_video)
         print(json.dumps(report, indent=2))

@@ -61,6 +61,9 @@ def build_robot_scene(robot_path,scene_path,output):
     robot.option.integrator=mujoco.mjtIntegrator.mjINT_IMPLICITFAST;robot.option.cone=mujoco.mjtCone.mjCONE_ELLIPTIC
     robot.visual.quality.shadowsize=2048
     frame=robot.worldbody.add_frame(name='scene_frame');robot.attach(scene,prefix='env_',frame=frame)
+    if scene.memory > 0:
+        robot.memory=max(robot.memory,scene.memory)
+        robot.nstack=-1
     model=robot.compile()
     # Save references relative to the composed XML so the repository is movable.
     import os

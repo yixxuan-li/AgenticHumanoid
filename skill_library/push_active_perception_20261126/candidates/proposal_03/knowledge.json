@@ -1,0 +1,55 @@
+{
+  "rules": [
+    {
+      "skill": "push_active_perception",
+      "skill_version": 2,
+      "preconditions": [
+        "visible(?object)",
+        "visible(?target)"
+      ],
+      "add_effects": [
+        "object_in_region(?object,?target)"
+      ],
+      "delete_effects": [],
+      "status": "revalidation_required",
+      "evidence": {
+        "validation_failure": [
+          "round_00_candidate_validation_00",
+          "round_00_candidate_validation_02",
+          "round_00_candidate_validation_03",
+          "round_00_candidate_validation_04"
+        ],
+        "validation_success": [
+          "round_00_candidate_validation_01",
+          "round_00_candidate_validation_05"
+        ]
+      }
+    },
+    {
+      "skill": "push_active_perception",
+      "skill_version": 3,
+      "preconditions": [
+        "visible(?object)",
+        "visible(?target)"
+      ],
+      "add_effects": [
+        "object_in_region(?object,?target)"
+      ],
+      "delete_effects": [],
+      "status": "candidate",
+      "evidence": {
+        "validation_failure": [
+          "round_03_candidate_validation_00",
+          "round_03_candidate_validation_01",
+          "round_03_candidate_validation_02",
+          "round_03_candidate_validation_03",
+          "round_03_candidate_validation_04"
+        ],
+        "validation_success": [
+          "round_03_candidate_validation_05"
+        ]
+      }
+    }
+  ],
+  "sha256": "813b6f4184ffd1f575517770d7668c93fa57d7dd23528fa37d622e5a34012c65"
+}

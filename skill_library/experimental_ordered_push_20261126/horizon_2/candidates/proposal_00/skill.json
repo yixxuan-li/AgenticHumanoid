@@ -1,0 +1,311 @@
+{
+  "name": "push_ordered_active_2",
+  "version": 2,
+  "max_transitions": 20,
+  "stages": [
+    {
+      "id": "p0_settle",
+      "primitive": "wait",
+      "parameters": {
+        "duration": 2.0
+      },
+      "next": "p0_observe"
+    },
+    {
+      "id": "p0_observe",
+      "primitive": "observe",
+      "parameters": {
+        "duration": 0.1
+      },
+      "success_when": "poses_available(object,waypoint_1)",
+      "timeout": 1.0,
+      "on_timeout": "abort",
+      "next": "p0_g0_capture"
+    },
+    {
+      "id": "p0_g0_capture",
+      "primitive": "snapshot",
+      "parameters": {
+        "references": [
+          "object",
+          "waypoint_1"
+        ],
+        "duration": 0.1
+      },
+      "next": "p0_g0_above"
+    },
+    {
+      "id": "p0_g0_above",
+      "primitive": "move_hand_relative",
+      "parameters": {
+        "reference": "snapshot_object",
+        "offset": [
+          -0.16,
+          0.0,
+          0.11
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "duration": 2.4,
+        "hand": "right",
+        "offset_frame": "goal",
+        "direction_references": [
+          "snapshot_object",
+          "snapshot_waypoint_1"
+        ],
+        "max_pose_age": 10.0
+      },
+      "next": "p0_g0_contact"
+    },
+    {
+      "id": "p0_g0_contact",
+      "primitive": "move_hand_relative",
+      "parameters": {
+        "reference": "snapshot_object",
+        "offset": [
+          -0.12,
+          0.0,
+          0.05
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "duration": 1.8,
+        "hand": "right",
+        "offset_frame": "goal",
+        "direction_references": [
+          "snapshot_object",
+          "snapshot_waypoint_1"
+        ],
+        "max_pose_age": 10.0
+      },
+      "next": "p0_g0_push"
+    },
+    {
+      "id": "p0_g0_push",
+      "primitive": "move_hand_relative",
+      "parameters": {
+        "reference": "snapshot_waypoint_1",
+        "offset": [
+          -0.03,
+          0.0,
+          0.05
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "duration": 4.2,
+        "hand": "right",
+        "offset_frame": "goal",
+        "direction_references": [
+          "snapshot_object",
+          "snapshot_waypoint_1"
+        ],
+        "max_pose_age": 10.0
+      },
+      "next": "p0_g0_pause"
+    },
+    {
+      "id": "p0_g0_pause",
+      "primitive": "wait",
+      "parameters": {
+        "duration": 0.2
+      },
+      "next": "p0_g0_lift"
+    },
+    {
+      "id": "p0_g0_lift",
+      "primitive": "retract_hand",
+      "parameters": {
+        "offset": [
+          0,
+          0,
+          0.12
+        ],
+        "duration": 1.2,
+        "hand": "right"
+      },
+      "next": "p0_g0_retreat"
+    },
+    {
+      "id": "p0_g0_retreat",
+      "primitive": "retract_hand",
+      "parameters": {
+        "offset": [
+          -0.14,
+          0,
+          0
+        ],
+        "duration": 1.2,
+        "hand": "right"
+      },
+      "next": "p1_settle"
+    },
+    {
+      "id": "p1_settle",
+      "primitive": "wait",
+      "parameters": {
+        "duration": 0.8
+      },
+      "next": "p1_observe"
+    },
+    {
+      "id": "p1_observe",
+      "primitive": "observe",
+      "parameters": {
+        "duration": 0.1
+      },
+      "success_when": "poses_available(object,target)",
+      "timeout": 1.0,
+      "on_timeout": "abort",
+      "next": "p1_g0_capture"
+    },
+    {
+      "id": "p1_g0_capture",
+      "primitive": "snapshot",
+      "parameters": {
+        "references": [
+          "object",
+          "target"
+        ],
+        "duration": 0.1
+      },
+      "next": "p1_g0_above"
+    },
+    {
+      "id": "p1_g0_above",
+      "primitive": "move_hand_relative",
+      "parameters": {
+        "reference": "snapshot_object",
+        "offset": [
+          -0.15,
+          0.0,
+          0.11
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "duration": 2.4,
+        "hand": "right",
+        "offset_frame": "goal",
+        "direction_references": [
+          "snapshot_object",
+          "snapshot_target"
+        ],
+        "max_pose_age": 10.0
+      },
+      "next": "p1_g0_contact"
+    },
+    {
+      "id": "p1_g0_contact",
+      "primitive": "move_hand_relative",
+      "parameters": {
+        "reference": "snapshot_object",
+        "offset": [
+          -0.1,
+          0.0,
+          0.05
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "duration": 1.8,
+        "hand": "right",
+        "offset_frame": "goal",
+        "direction_references": [
+          "snapshot_object",
+          "snapshot_target"
+        ],
+        "max_pose_age": 10.0
+      },
+      "next": "p1_g0_push"
+    },
+    {
+      "id": "p1_g0_push",
+      "primitive": "move_hand_relative",
+      "parameters": {
+        "reference": "snapshot_target",
+        "offset": [
+          -0.01,
+          0.0,
+          0.05
+        ],
+        "quaternion_wxyz": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "duration": 4.8,
+        "hand": "right",
+        "offset_frame": "goal",
+        "direction_references": [
+          "snapshot_object",
+          "snapshot_target"
+        ],
+        "max_pose_age": 10.0
+      },
+      "next": "p1_g0_pause"
+    },
+    {
+      "id": "p1_g0_pause",
+      "primitive": "wait",
+      "parameters": {
+        "duration": 0.2
+      },
+      "next": "p1_g0_lift"
+    },
+    {
+      "id": "p1_g0_lift",
+      "primitive": "retract_hand",
+      "parameters": {
+        "offset": [
+          0,
+          0,
+          0.12
+        ],
+        "duration": 1.2,
+        "hand": "right"
+      },
+      "next": "p1_g0_retreat"
+    },
+    {
+      "id": "p1_g0_retreat",
+      "primitive": "retract_hand",
+      "parameters": {
+        "offset": [
+          -0.14,
+          0,
+          0
+        ],
+        "duration": 1.2,
+        "hand": "right"
+      },
+      "next": null
+    },
+    {
+      "id": "abort",
+      "primitive": "wait",
+      "parameters": {
+        "duration": 0.1
+      }
+    }
+  ],
+  "frame": "episode"
+}

@@ -16,6 +16,7 @@ class SkillRuntime:
         self.outcome = "running"
         self.reason = None
         self.events = []
+        self.pose_memory = {}
 
     def update(self, now, belief):
         if self.outcome != "running":
@@ -31,7 +32,12 @@ class SkillRuntime:
             self.started = now
             self.visits += 1
             try:
-                start(self.stage, belief, self.provider, now, self.program.get("frame", "world"))
+                decision = start(self.stage, belief, self.provider, now, self.program.get("frame", "world"), memory=self.pose_memory)
+                if decision is not None:
+                    self.events.append({"timestamp": now, "event": "adaptive_decision", "stage": self.stage["id"], **decision})
+                if self.stage["primitive"] == "snapshot":
+                    self.events.append({"timestamp":now,"event":"pose_snapshot", "poses":{
+                        name:vars(self.pose_memory["snapshot_"+name]) for name in self.stage["parameters"]["references"]}})
             except ValueError as error:
                 self.outcome, self.reason = "failure", str(error)
                 self.events.append({"timestamp": now, "event": "primitive_rejected", "reason": self.reason})

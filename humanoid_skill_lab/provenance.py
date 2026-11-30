@@ -27,7 +27,8 @@ def revision():
 
 
 def source_hashes():
-    return {str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / "humanoid_skill_lab").rglob("*"))
+    files=[p for name in ["humanoid_skill_lab","scene_reconstruction"] for p in (ROOT/name).rglob("*")]
+    return {str(p.relative_to(ROOT)): digest(p) for p in sorted(files)
             if p.suffix in {".py", ".json", ".xml"} and "__pycache__" not in p.parts}
 
 

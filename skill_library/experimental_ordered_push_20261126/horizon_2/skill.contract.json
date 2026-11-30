@@ -1,0 +1,76 @@
+{
+  "protocol_version": "1.0",
+  "name": "push_ordered_active_2",
+  "skill_version": 1,
+  "description": "Push the known red upright object through 2 ordered regions: cyan waypoint_1, then green target. Entire footprint must remain in each region at least 0.2s in order; final region and >=10cm hand clearance must hold 1s. Continuous physics, no resets. No falls, forbidden table/body contacts or >2cm distractor motion. The initializer transfers a selected single-goal contact sequence and authors small root advances to test reachability; the advances and composition are unvalidated. Reobserve object/next goal after any body movement. Use only declared sensing, motion and finite recovery tools; no oracle poses.",
+  "implementation": {
+    "kind": "stage_program",
+    "path": "skill.json",
+    "schema_version": 2,
+    "sha256": "235f04853a8a4ac7821056990a44796d9595825a8e51eea4edd695f58e11de21"
+  },
+  "inputs": {
+    "object": {
+      "type": "binding",
+      "const": "object"
+    },
+    "target": {
+      "type": "binding",
+      "const": "target"
+    },
+    "waypoint_1": {
+      "type": "binding",
+      "const": "waypoint_1"
+    }
+  },
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "episode",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "requirements": [
+    "MuJoCo",
+    "ScaleBridge",
+    "frozen ScaleBFM",
+    "onboard RGB-D",
+    "Known authored upright box/cylinder geometry and colored markers; simulated RGB-D camera",
+    "right hand"
+  ],
+  "preconditions": [
+    "robot_ready",
+    "collision_free_start",
+    "benchmark_setup_valid"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 54.0
+  },
+  "success_criterion": "benchmark_ordered_push_and_retreat",
+  "observation_policy": {
+    "initial_visibility_required": false,
+    "fresh_pose_required_at_snapshot": true,
+    "snapshot_is_current_visibility": false
+  },
+  "declared_effects": [
+    "object_in_region(object,target)"
+  ],
+  "validation": {
+    "status": "unvalidated_baseline",
+    "scope": "Controlled tabletop benchmark; not the reconstructed room or real hardware",
+    "acquisition_type": "parameter_refinement",
+    "frozen_test": {
+      "frozen_snapshot": "6eaac9a23bc58a3b4c3da53a38ff6816776d60eb33e78413dc06d2b3245f5e66",
+      "successes": 0,
+      "episodes": 6,
+      "used_for_tuning": false
+    },
+    "symbolic_rules_validated": false,
+    "evidence": [
+      "manifest.json",
+      "evidence.json"
+    ],
+    "coverage": "coverage.json"
+  }
+}

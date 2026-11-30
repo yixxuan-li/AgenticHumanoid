@@ -174,8 +174,9 @@ The current G1 asset has fixed rubber hands and no finger actuator interface.
 ## Program interface
 
 `skills/schema.py` rejects unknown fields/primitives, nonfinite values, dangling
-transitions and invalid rotations. There are at most 16 stages and 32 transitions.
-Each stage has a finite timeout; the global transition budget bounds retries and
+transitions and invalid rotations. The original interface allowed at most 16 stages and 32 transitions.
+The extended curriculum runtime allows up to 40 stages and 64 transitions while
+retaining the 240-second worst-case program bound. Each stage has a finite timeout; the global transition budget bounds retries and
 cycles. Worst-case programmed duration is at most 240 seconds; the independent
 episode deadline may be shorter. Motion reference peak speed is limited to
 0.5 m/s. This is a conservative software exploration envelope, not a hardware
@@ -184,7 +185,8 @@ safety certification.
 | Primitive | Implementation and limits |
 |---|---|
 | `wait`, `observe` | Retain current targets; perception continues at 10 Hz. |
-| `move_hand_relative` | Latch a fresh object/target pose on stage entry; add a world-axis offset; interpolate wrist position and optional world orientation. |
+| `snapshot` | Capture explicitly named fresh observed poses, preserving measurement timestamps and sources. |
+| `move_hand_relative` | Latch a pose on stage entry; add a program-frame or observed goal-direction offset; interpolate wrist position and orientation. Live poses stay fresh within 0.25 s. Explicit snapshot aliases have a declared bounded age. |
 | `move_hand_world` | Interpolate wrist toward an explicit world position and optional orientation. |
 | `retract_hand` | Add an offset to the current reference, not an assumed actual hand pose. |
 | `set_body_height` | Change pelvis height within 0.60–0.85 m. |

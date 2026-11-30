@@ -46,3 +46,30 @@ def test_api_failure_is_sanitized_and_retry_budget_is_respected(tmp_path):
     metadata=json.loads(saved)
     assert metadata['usage'] is None and metadata['usage_status']=='unknown'
     assert metadata['attempts'][0]['type']=='ValueError'
+
+
+def test_synthetic_demo_is_labeled_advisory_in_model_request(tmp_path):
+    from types import SimpleNamespace
+    from PIL import Image
+    from humanoid_skill_lab.exploration.demonstration import prepare_synthetic_demonstration
+
+    source = tmp_path / "story.png"
+    Image.new("RGB", (16, 16)).save(source)
+    demo = prepare_synthetic_demonstration(source, tmp_path / "demo")
+    seen = {}
+
+    def respond(**kwargs):
+        seen.update(kwargs)
+        return SimpleNamespace(usage=None, choices=[SimpleNamespace(message=SimpleNamespace(content="{}"))])
+
+    client = object.__new__(GPTClient)
+    client.key = "fixture-not-a-credential"
+    client.model = "test"
+    client.config = {"completion_token_field": "max_tokens", "reasoning_effort": None}
+    client.client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=respond)))
+    client.propose({"current_skill": {"version": 1}}, [], tmp_path / "request", demo["image_paths"])
+    content = seen["messages"][1]["content"]
+    assert demo["usage"] == "advisory_only"
+    assert content[-2]["type"] == "text" and "no success evidence" in content[-2]["text"]
+    assert content[-1]["type"] == "image_url"
+    assert "max_tokens" in seen and "reasoning_effort" not in seen

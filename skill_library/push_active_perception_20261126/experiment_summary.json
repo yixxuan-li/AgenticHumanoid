@@ -1,0 +1,1615 @@
+{
+  "status": "completed",
+  "api_calls": 4,
+  "tokens": 160201,
+  "api_request_attempts": 4,
+  "replayed_proposals": 0,
+  "usage_status": "known",
+  "episodes": 62,
+  "current_snapshot": "b4d84f5520d4d8339290dfb53d76a0e675bc01f74167e8812a109bb357e243f9",
+  "accepted_skill_version": 2,
+  "rules_status": [
+    "candidate"
+  ],
+  "history": [
+    {
+      "source": "previous development and validation history only; frozen tests excluded",
+      "previous_experiments": [
+        {
+          "round": 0,
+          "candidate_version": 2,
+          "hypothesis": "The push often reaches the target region transiently but fails the final hold because the wrist approaches too low and too deep relative to the object, causing either weak/late side contact, object overshoot after contact loss, or robot-table collisions. The rejected run also suggests the program should explicitly reobserve before snapshot-dependent motion so the target pose is fresh and supported.",
+          "candidate_skill": {
+            "name": "push_ordered_1",
+            "version": 2,
+            "max_transitions": 9,
+            "stages": [
+              {
+                "id": "g0_settle",
+                "primitive": "wait",
+                "parameters": {
+                  "duration": 1.5
+                },
+                "next": "g0_observe"
+              },
+              {
+                "id": "g0_observe",
+                "primitive": "observe",
+                "parameters": {
+                  "duration": 0.2
+                },
+                "next": "g0_capture"
+              },
+              {
+                "id": "g0_capture",
+                "primitive": "snapshot",
+                "parameters": {
+                  "references": [
+                    "object",
+                    "target"
+                  ],
+                  "duration": 0.1
+                },
+                "next": "g0_above"
+              },
+              {
+                "id": "g0_above",
+                "primitive": "move_hand_relative",
+                "parameters": {
+                  "reference": "snapshot_object",
+                  "offset": [
+                    -0.18,
+                    0.0,
+                    0.12
+                  ],
+                  "quaternion_wxyz": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "duration": 2.5,
+                  "hand": "right",
+                  "offset_frame": "goal",
+                  "direction_references": [
+                    "snapshot_object",
+                    "snapshot_target"
+                  ],
+                  "max_pose_age": 5.0
+                },
+                "next": "g0_contact"
+              },
+              {
+                "id": "g0_contact",
+                "primitive": "move_hand_relative",
+                "parameters": {
+                  "reference": "snapshot_object",
+                  "offset": [
+                    -0.16,
+                    0.0,
+                    0.065
+                  ],
+                  "quaternion_wxyz": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "duration": 1.8,
+                  "hand": "right",
+                  "offset_frame": "goal",
+                  "direction_references": [
+                    "snapshot_object",
+                    "snapshot_target"
+                  ],
+                  "max_pose_age": 5.0
+                },
+                "next": "g0_push"
+              },
+              {
+                "id": "g0_push",
+                "primitive": "move_hand_relative",
+                "parameters": {
+                  "reference": "snapshot_target",
+                  "offset": [
+                    -0.015,
+                    0.0,
+                    0.065
+                  ],
+                  "quaternion_wxyz": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "duration": 3.0,
+                  "hand": "right",
+                  "offset_frame": "goal",
+                  "direction_references": [
+                    "snapshot_object",
+                    "snapshot_target"
+                  ],
+                  "max_pose_age": 5.0
+                },
+                "next": "g0_hold"
+              },
+              {
+                "id": "g0_hold",
+                "primitive": "wait",
+                "parameters": {
+                  "duration": 0.4
+                },
+                "next": "g0_lift"
+              },
+              {
+                "id": "g0_lift",
+                "primitive": "retract_hand",
+                "parameters": {
+                  "offset": [
+                    0,
+                    0,
+                    0.12
+                  ],
+                  "duration": 1.0,
+                  "hand": "right"
+                },
+                "next": "g0_retreat"
+              },
+              {
+                "id": "g0_retreat",
+                "primitive": "retract_hand",
+                "parameters": {
+                  "offset": [
+                    -0.12,
+                    0,
+                    0
+                  ],
+                  "duration": 1.0,
+                  "hand": "right"
+                }
+              }
+            ],
+            "frame": "episode"
+          },
+          "candidate_rule": {
+            "skill": "push_ordered_1",
+            "skill_version": 2,
+            "preconditions": [
+              "visible(?object)"
+            ],
+            "add_effects": [
+              "object_in_region(?object,?target)"
+            ],
+            "delete_effects": [],
+            "status": "candidate",
+            "evidence": {}
+          },
+          "proposed_distinguishing_experiment": "Run the revised push with an explicit observe-before-snapshot step, shallower behind-object offsets, higher contact height, and a short hold after the push to test whether region entry can be maintained without table collisions.",
+          "development": [
+            {
+              "success": false,
+              "fallen": false,
+              "timeout": false,
+              "forbidden_contacts": 0,
+              "goal_held": false,
+              "final_inside": false,
+              "hand_clear": true,
+              "final_target_distance_m": 0.09810410089779056,
+              "object_displacement_m": 0.03692107064329228,
+              "runtime_outcome": "completed",
+              "runtime_reason": null,
+              "right_hand_tracking_mean_m": 0.06026921448966137,
+              "root_tracking_mean_m": 0.040561683426075426,
+              "ordered_goals_completed": 0,
+              "ordered_goals_total": 1
+            },
+            {
+              "success": false,
+              "fallen": false,
+              "timeout": false,
+              "forbidden_contacts": 0,
+              "goal_held": false,
+              "final_inside": false,
+              "hand_clear": true,
+              "final_target_distance_m": 0.12934755171321832,
+              "object_displacement_m": 0.005107755425705176,
+              "runtime_outcome": "failure",
+              "runtime_reason": "Target pose is absent, stale, or in an unsupported frame",
+              "right_hand_tracking_mean_m": 0.033722482761056466,
+              "root_tracking_mean_m": 0.028836331949296523,
+              "ordered_goals_completed": 0,
+              "ordered_goals_total": 1
+            },
+            {
+              "success": false,
+              "fallen": false,
+              "timeout": false,
+              "forbidden_contacts": 0,
+              "goal_held": false,
+              "final_inside": false,
+              "hand_clear": true,
+              "final_target_distance_m": 0.03927326121694885,
+              "object_displacement_m": 0.10194682895009517,
+              "runtime_outcome": "completed",
+              "runtime_reason": null,
+              "right_hand_tracking_mean_m": 0.05417449389434916,
+              "root_tracking_mean_m": 0.03632569959909033,
+              "ordered_goals_completed": 0,
+              "ordered_goals_total": 1
+            },
+            {
+              "success": false,
+              "fallen": false,
+              "timeout": false,
+              "forbidden_contacts": 0,
+              "goal_held": false,
+              "final_inside": false,
+              "hand_clear": true,
+              "final_target_distance_m": 0.027970176320716154,
+              "object_displacement_m": 0.09707687141264022,
+              "runtime_outcome": "completed",
+              "runtime_reason": null,
+              "right_hand_tracking_mean_m": 0.04855957100242884,
+              "root_tracking_mean_m": 0.03296561719864157,
+              "ordered_goals_completed": 0,
+              "ordered_goals_total": 1
+            }
+          ],
+          "validation_summary": {
+            "successes": 0,
+            "episodes": 4
+          },
+          "decision": {
+            "accepted": false,
+            "reason": "no_success_improvement",
+            "baseline_successes": 0,
+            "candidate_successes": 0,
+            "episodes": 4
+          }
+        },
+        {
+          "round": 1,
+          "decision": "proposal_rejected",
+          "reason": "Unknown condition"
+        }
+      ],
+      "interface_correction": "success_when must be one condition STRING; a singleton list is invalid",
+      "new_control_probe": "Authored 0.30rad root turn physically tracked 0.285rad, final orientation error 0.018rad, no forbidden contact; this does not establish manipulation success"
+    },
+    {
+      "round": 0,
+      "candidate_version": 2,
+      "hypothesis": "The current push is bimodal because the wrist tracks with 5-12cm error during the long final sweep, and the commanded path pushes slightly off-center and too far past the object-target line. In the failed runs the object moved more than the initial object-target separation yet still finished outside the green region, which is more consistent with lateral slip or overshoot than with insufficient contact. A slightly more centered, shallower contact and shorter push endpoint should reduce side-slip while preserving the successful contact mode.",
+      "candidate_skill": {
+        "name": "push_active_perception",
+        "version": 2,
+        "max_transitions": 14,
+        "stages": [
+          {
+            "id": "settle",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 1.5
+            },
+            "next": "sense_center"
+          },
+          {
+            "id": "sense_center",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "turn_right"
+          },
+          {
+            "id": "turn_right",
+            "primitive": "move_root_world",
+            "parameters": {
+              "position": [
+                0.0,
+                0.0,
+                0.76
+              ],
+              "duration": 3.0,
+              "quaternion_wxyz": [
+                0.9887710779360422,
+                0.0,
+                0.0,
+                -0.14943813247359922
+              ]
+            },
+            "next": "sense_right"
+          },
+          {
+            "id": "sense_right",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "turn_left"
+          },
+          {
+            "id": "turn_left",
+            "primitive": "move_root_world",
+            "parameters": {
+              "position": [
+                0.0,
+                0.0,
+                0.76
+              ],
+              "duration": 3.0,
+              "quaternion_wxyz": [
+                0.9887710779360422,
+                0.0,
+                0.0,
+                0.14943813247359922
+              ]
+            },
+            "next": "sense_left"
+          },
+          {
+            "id": "sense_left",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "abort"
+          },
+          {
+            "id": "g0_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "target"
+              ],
+              "duration": 0.1
+            },
+            "next": "g0_above"
+          },
+          {
+            "id": "g0_above",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.2,
+                0.0,
+                0.12
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_contact"
+          },
+          {
+            "id": "g0_contact",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.18,
+                0.0,
+                0.055
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_push"
+          },
+          {
+            "id": "g0_push",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_target",
+              "offset": [
+                -0.085,
+                0.0,
+                0.055
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 3.5,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_pause"
+          },
+          {
+            "id": "g0_pause",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.2
+            },
+            "next": "g0_lift"
+          },
+          {
+            "id": "g0_lift",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                0,
+                0,
+                0.12
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "g0_retreat"
+          },
+          {
+            "id": "g0_retreat",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                -0.12,
+                0,
+                0
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            }
+          },
+          {
+            "id": "abort",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.1
+            }
+          }
+        ],
+        "frame": "episode"
+      },
+      "candidate_rule": {
+        "skill": "push_active_perception",
+        "skill_version": 2,
+        "preconditions": [
+          "visible(?object)",
+          "visible(?target)"
+        ],
+        "add_effects": [
+          "object_in_region(?object,?target)"
+        ],
+        "delete_effects": [],
+        "status": "candidate",
+        "evidence": {}
+      },
+      "proposed_distinguishing_experiment": "Run the updated centered-and-shorter push for several fresh seeds, logging final object-target distance and whether failures now show under-push versus the previous larger-displacement side-slip/overshoot pattern.",
+      "development": [
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.06597831788711962,
+          "object_displacement_m": 0.10662710365991854,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.050108837958135304,
+          "root_tracking_mean_m": 0.035372759226047684,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": true,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": true,
+          "final_inside": true,
+          "hand_clear": true,
+          "final_target_distance_m": 0.010961786580026516,
+          "object_displacement_m": 0.13277563665687162,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.04803933820841487,
+          "root_tracking_mean_m": 0.03601475348573197,
+          "ordered_goals_completed": 1,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.037722079226024864,
+          "object_displacement_m": 0.09339918360845519,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05405550798759866,
+          "root_tracking_mean_m": 0.039416654513325516,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.10139211670815801,
+          "object_displacement_m": 0.04147260829124115,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05653644403370605,
+          "root_tracking_mean_m": 0.03655943417181209,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        }
+      ],
+      "validation_summary": {
+        "successes": 2,
+        "episodes": 6
+      },
+      "decision": {
+        "accepted": true,
+        "reason": "strict_success_improvement",
+        "baseline_successes": 0,
+        "candidate_successes": 2,
+        "episodes": 6
+      }
+    },
+    {
+      "round": 1,
+      "candidate_version": 3,
+      "hypothesis": "Actual executions show a bimodal push: one success, but three failures with the object moved substantially yet stopping just outside the green region. The tracking logs also show right-hand error growing to about 6-11cm during the long final sweep, so a low contact height and slightly short final target-relative endpoint likely produce weak or slipping side contact in some seeds. In addition, the current program ends immediately after retreat, so adding an explicit post-retract hold is a safer way to satisfy the required 1s clear-hand dwell.",
+      "candidate_skill": {
+        "name": "push_active_perception",
+        "version": 3,
+        "max_transitions": 15,
+        "stages": [
+          {
+            "id": "settle",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 1.5
+            },
+            "next": "sense_center"
+          },
+          {
+            "id": "sense_center",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "turn_right"
+          },
+          {
+            "id": "turn_right",
+            "primitive": "move_root_world",
+            "parameters": {
+              "position": [
+                0.0,
+                0.0,
+                0.76
+              ],
+              "duration": 3.0,
+              "quaternion_wxyz": [
+                0.9887710779360422,
+                0.0,
+                0.0,
+                -0.14943813247359922
+              ]
+            },
+            "next": "sense_right"
+          },
+          {
+            "id": "sense_right",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "turn_left"
+          },
+          {
+            "id": "turn_left",
+            "primitive": "move_root_world",
+            "parameters": {
+              "position": [
+                0.0,
+                0.0,
+                0.76
+              ],
+              "duration": 3.0,
+              "quaternion_wxyz": [
+                0.9887710779360422,
+                0.0,
+                0.0,
+                0.14943813247359922
+              ]
+            },
+            "next": "sense_left"
+          },
+          {
+            "id": "sense_left",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "abort"
+          },
+          {
+            "id": "g0_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "target"
+              ],
+              "duration": 0.1
+            },
+            "next": "g0_above"
+          },
+          {
+            "id": "g0_above",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.18,
+                0.0,
+                0.14
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_contact"
+          },
+          {
+            "id": "g0_contact",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.165,
+                0.0,
+                0.07
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_push"
+          },
+          {
+            "id": "g0_push",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_target",
+              "offset": [
+                -0.045,
+                0.0,
+                0.07
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 3.2,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_pause"
+          },
+          {
+            "id": "g0_pause",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.2
+            },
+            "next": "g0_lift"
+          },
+          {
+            "id": "g0_lift",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                0,
+                0,
+                0.12
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "g0_retreat"
+          },
+          {
+            "id": "g0_retreat",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                -0.12,
+                0,
+                0
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "g0_hold_clear"
+          },
+          {
+            "id": "g0_hold_clear",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 1.0
+            }
+          },
+          {
+            "id": "abort",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.1
+            }
+          }
+        ],
+        "frame": "episode"
+      },
+      "candidate_rule": {
+        "skill": "push_active_perception",
+        "skill_version": 3,
+        "preconditions": [
+          "visible(?object)",
+          "visible(?target)"
+        ],
+        "add_effects": [
+          "object_in_region(?object,?target)"
+        ],
+        "delete_effects": [],
+        "status": "candidate",
+        "evidence": {}
+      },
+      "proposed_distinguishing_experiment": "Run skill version 3 on fresh seeds and compare against version 2, focusing on whether the higher contact and slightly deeper target-relative push reduce the previous near-miss outcomes while the added 1s post-retract wait preserves goal hold.",
+      "development": [
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.07817622417465692,
+          "object_displacement_m": 0.06888622928497282,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05100389263375124,
+          "root_tracking_mean_m": 0.03623521444686951,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.13319696689742722,
+          "object_displacement_m": 0.006920843350336517,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05168905519911503,
+          "root_tracking_mean_m": 0.037408191796736344,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.05026801567131597,
+          "object_displacement_m": 0.10887473572135155,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.058714416914566865,
+          "root_tracking_mean_m": 0.041182518233309144,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.13275105407864904,
+          "object_displacement_m": 0.005091580650438586,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.061443135473216996,
+          "root_tracking_mean_m": 0.03965391089133952,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        }
+      ],
+      "validation_summary": {
+        "successes": 0,
+        "episodes": 6
+      },
+      "decision": {
+        "accepted": false,
+        "reason": "validation_regression"
+      }
+    },
+    {
+      "round": 2,
+      "candidate_version": 3,
+      "hypothesis": "Current version 2 is bimodal because the wrist often accumulates 6-11cm tracking error during the long sweep, and the combination of a relatively far-behind contact start (-0.18) with a short target-relative endpoint (-0.085) leaves little margin for that error. In the failed runs the object usually moved substantially but finished just outside the region, which is more consistent with under-driving or contact loss near the end than with unsafe low contact. The previously tested higher-contact variant regressed, so the next change should keep the original contact height but make engagement slightly firmer and the push endpoint modestly deeper, then explicitly wait 1s after retract to satisfy the clear-hand dwell.",
+      "candidate_skill": {
+        "name": "push_active_perception",
+        "version": 3,
+        "max_transitions": 15,
+        "stages": [
+          {
+            "id": "settle",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 1.5
+            },
+            "next": "sense_center"
+          },
+          {
+            "id": "sense_center",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "turn_right"
+          },
+          {
+            "id": "turn_right",
+            "primitive": "move_root_world",
+            "parameters": {
+              "position": [
+                0.0,
+                0.0,
+                0.76
+              ],
+              "duration": 3.0,
+              "quaternion_wxyz": [
+                0.9887710779360422,
+                0.0,
+                0.0,
+                -0.14943813247359922
+              ]
+            },
+            "next": "sense_right"
+          },
+          {
+            "id": "sense_right",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "turn_left"
+          },
+          {
+            "id": "turn_left",
+            "primitive": "move_root_world",
+            "parameters": {
+              "position": [
+                0.0,
+                0.0,
+                0.76
+              ],
+              "duration": 3.0,
+              "quaternion_wxyz": [
+                0.9887710779360422,
+                0.0,
+                0.0,
+                0.14943813247359922
+              ]
+            },
+            "next": "sense_left"
+          },
+          {
+            "id": "sense_left",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "abort"
+          },
+          {
+            "id": "g0_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "target"
+              ],
+              "duration": 0.1
+            },
+            "next": "g0_above"
+          },
+          {
+            "id": "g0_above",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.19,
+                0.0,
+                0.12
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_contact"
+          },
+          {
+            "id": "g0_contact",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.17,
+                0.0,
+                0.055
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_push"
+          },
+          {
+            "id": "g0_push",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_target",
+              "offset": [
+                -0.035,
+                0.0,
+                0.055
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 3.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_pause"
+          },
+          {
+            "id": "g0_pause",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.2
+            },
+            "next": "g0_lift"
+          },
+          {
+            "id": "g0_lift",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                0,
+                0,
+                0.12
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "g0_retreat"
+          },
+          {
+            "id": "g0_retreat",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                -0.12,
+                0,
+                0
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "g0_hold_clear"
+          },
+          {
+            "id": "g0_hold_clear",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 1.0
+            }
+          },
+          {
+            "id": "abort",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.1
+            }
+          }
+        ],
+        "frame": "episode"
+      },
+      "candidate_rule": {
+        "skill": "push_active_perception",
+        "skill_version": 3,
+        "preconditions": [
+          "visible(?object)",
+          "visible(?target)"
+        ],
+        "add_effects": [
+          "object_in_region(?object,?target)"
+        ],
+        "delete_effects": [],
+        "status": "candidate",
+        "evidence": {}
+      },
+      "proposed_distinguishing_experiment": "Run skill version 3 on fresh seeds and compare against version 2, checking whether failures shift from near-miss outside-region outcomes to either successful placement or clear under-contact, while confirming the final 1s post-retract dwell is achieved without forbidden contacts.",
+      "development": [
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.07111563521603499,
+          "object_displacement_m": 0.09162518500201834,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.055122701947422546,
+          "root_tracking_mean_m": 0.0381571985087857,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.023520278363225258,
+          "object_displacement_m": 0.1189630452206621,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05518724399854898,
+          "root_tracking_mean_m": 0.03940791154339891,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.05212526790535684,
+          "object_displacement_m": 0.10752520451864866,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.06244458553304496,
+          "root_tracking_mean_m": 0.043077026281613,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.11323330629532515,
+          "object_displacement_m": 0.027528241760077406,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.06523083849187951,
+          "root_tracking_mean_m": 0.041437165697698716,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        }
+      ],
+      "validation_summary": {
+        "successes": 0,
+        "episodes": 6
+      },
+      "decision": {
+        "accepted": false,
+        "reason": "validation_regression"
+      }
+    },
+    {
+      "round": 3,
+      "candidate_version": 3,
+      "hypothesis": "In this fresh run, the single long final sweep appears to be the main failure mode: the right-hand tracking error grows from about 6cm to about 9-11cm near the end of g0_push, and the object often moves substantially but stops just outside the region. That pattern is more consistent with late contact loss or lateral slip during the long target-directed sweep than with no contact at all. A shorter, staged push should reduce accumulated tracking error while preserving the successful contact geometry, and an explicit 1s post-retract wait is needed to satisfy the clear-hand dwell requirement.",
+      "candidate_skill": {
+        "name": "push_active_perception",
+        "version": 3,
+        "max_transitions": 16,
+        "stages": [
+          {
+            "id": "settle",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 1.5
+            },
+            "next": "sense_center"
+          },
+          {
+            "id": "sense_center",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "turn_right"
+          },
+          {
+            "id": "turn_right",
+            "primitive": "move_root_world",
+            "parameters": {
+              "position": [
+                0.0,
+                0.0,
+                0.76
+              ],
+              "duration": 3.0,
+              "quaternion_wxyz": [
+                0.9887710779360422,
+                0.0,
+                0.0,
+                -0.14943813247359922
+              ]
+            },
+            "next": "sense_right"
+          },
+          {
+            "id": "sense_right",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "turn_left"
+          },
+          {
+            "id": "turn_left",
+            "primitive": "move_root_world",
+            "parameters": {
+              "position": [
+                0.0,
+                0.0,
+                0.76
+              ],
+              "duration": 3.0,
+              "quaternion_wxyz": [
+                0.9887710779360422,
+                0.0,
+                0.0,
+                0.14943813247359922
+              ]
+            },
+            "next": "sense_left"
+          },
+          {
+            "id": "sense_left",
+            "primitive": "observe",
+            "parameters": {
+              "duration": 0.1
+            },
+            "success_when": "poses_available(object,target)",
+            "timeout": 0.8,
+            "next": "g0_capture",
+            "on_timeout": "abort"
+          },
+          {
+            "id": "g0_capture",
+            "primitive": "snapshot",
+            "parameters": {
+              "references": [
+                "object",
+                "target"
+              ],
+              "duration": 0.1
+            },
+            "next": "g0_above"
+          },
+          {
+            "id": "g0_above",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.2,
+                0.0,
+                0.12
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_contact"
+          },
+          {
+            "id": "g0_contact",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.18,
+                0.0,
+                0.055
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.8,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_push_mid"
+          },
+          {
+            "id": "g0_push_mid",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_object",
+              "offset": [
+                -0.1,
+                0.0,
+                0.055
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 1.6,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_push_final"
+          },
+          {
+            "id": "g0_push_final",
+            "primitive": "move_hand_relative",
+            "parameters": {
+              "reference": "snapshot_target",
+              "offset": [
+                -0.06,
+                0.0,
+                0.055
+              ],
+              "quaternion_wxyz": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "duration": 2.0,
+              "hand": "right",
+              "offset_frame": "goal",
+              "direction_references": [
+                "snapshot_object",
+                "snapshot_target"
+              ],
+              "max_pose_age": 10.0
+            },
+            "next": "g0_pause"
+          },
+          {
+            "id": "g0_pause",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.2
+            },
+            "next": "g0_lift"
+          },
+          {
+            "id": "g0_lift",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                0,
+                0,
+                0.12
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "g0_retreat"
+          },
+          {
+            "id": "g0_retreat",
+            "primitive": "retract_hand",
+            "parameters": {
+              "offset": [
+                -0.12,
+                0,
+                0
+              ],
+              "duration": 1.2,
+              "hand": "right"
+            },
+            "next": "g0_hold_clear"
+          },
+          {
+            "id": "g0_hold_clear",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 1.0
+            }
+          },
+          {
+            "id": "abort",
+            "primitive": "wait",
+            "parameters": {
+              "duration": 0.1
+            }
+          }
+        ],
+        "frame": "episode"
+      },
+      "candidate_rule": {
+        "skill": "push_active_perception",
+        "skill_version": 3,
+        "preconditions": [
+          "visible(?object)",
+          "visible(?target)"
+        ],
+        "add_effects": [
+          "object_in_region(?object,?target)"
+        ],
+        "delete_effects": [],
+        "status": "candidate",
+        "evidence": {}
+      },
+      "proposed_distinguishing_experiment": "Run skill version 3 on fresh seeds and compare it to version 2, focusing on whether splitting the final sweep into two shorter pushes reduces late hand-tracking error growth and converts the previous near-miss outside-region outcomes into held placements, while the added final wait satisfies the required 1s clear-hand dwell.",
+      "development": [
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.06778865281383618,
+          "object_displacement_m": 0.10521259324247208,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05005241520331565,
+          "root_tracking_mean_m": 0.03591446928614535,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": true,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": true,
+          "final_inside": true,
+          "hand_clear": true,
+          "final_target_distance_m": 0.011308979176285868,
+          "object_displacement_m": 0.1322543659783861,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.04911114018266977,
+          "root_tracking_mean_m": 0.036830673802895494,
+          "ordered_goals_completed": 1,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.03818687008935579,
+          "object_displacement_m": 0.09112945161430915,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05489370375603404,
+          "root_tracking_mean_m": 0.0399179094720393,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        },
+        {
+          "success": false,
+          "fallen": false,
+          "timeout": false,
+          "forbidden_contacts": 0,
+          "goal_held": false,
+          "final_inside": false,
+          "hand_clear": true,
+          "final_target_distance_m": 0.13021021208301253,
+          "object_displacement_m": 0.005789674572907746,
+          "runtime_outcome": "completed",
+          "runtime_reason": null,
+          "right_hand_tracking_mean_m": 0.05865612329122404,
+          "root_tracking_mean_m": 0.03784399103247499,
+          "ordered_goals_completed": 0,
+          "ordered_goals_total": 1
+        }
+      ],
+      "validation_summary": {
+        "successes": 1,
+        "episodes": 6
+      },
+      "decision": {
+        "accepted": false,
+        "reason": "validation_regression"
+      }
+    }
+  ],
+  "test_feedback_used": false
+}

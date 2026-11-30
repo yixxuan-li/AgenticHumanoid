@@ -46,6 +46,7 @@ class BeliefState:
     poses: dict[str, Pose]
     predicates: dict[str, Truth]
     confidence: dict[str, float] = field(default_factory=dict)
+    root_position: tuple[float, float, float] | None = None
 
     def query(self, atom, now=None, max_age=0.25):
         if now is not None and (now < self.timestamp or now - self.timestamp > max_age):

@@ -7,9 +7,19 @@ retained. The skill layer adds online ScaleBridge references, onboard RGB-D,
 GPT proposals, symbolic knowledge and independent validation.
 
 See [the merged system and version comparison](docs/MERGED_SYSTEM.md),
+[the robot skill protocol](docs/ROBOT_SKILL_PROTOCOL.md),
 [the skill guide](docs/SKILL_LAB.md), and
 [the development record](docs/DEVELOPMENT_RECORD.md). `agentic-humanoid` is the
 combined command; `humanoid-lab` remains a compatible alias.
+
+Robot behavior packages live in [`skill_library/`](skill_library/), with
+`skill.contract.json`, executable stage programs and measured evidence. Agent
+workflow instructions live separately in [`skills/`](skills/). See the
+[robustness results](docs/ROBUSTNESS_RESULTS_20261126.md),
+[study work log](docs/ROBUSTNESS_WORK_LOG.md) and
+[coverage report](reports/skill_coverage_20261126.json) for independent-start,
+object, task-horizon and public-scene tests; a saved package is not automatically
+a verified capability.
 
 ```bash
 UV_PROJECT_ENVIRONMENT=.venv-skill-lab uv sync --frozen --extra test
@@ -146,3 +156,19 @@ skill experiment and the source cleanup record.
 The [scene and position sweep](docs/SCENE_POSITION_TEST.md) adds movable task
 objects to the captured room and evaluates the frozen skill at multiple
 placements and headings, with actual results and blocked cases recorded.
+
+### Give the simulated G1 instructions
+
+```bash
+.venv-skill-lab/bin/agentic-humanoid instruct
+```
+
+Type `help` for the supported phrases, such as `face left`, `push`,
+`push 2 goals`, and `reach`. Tasks run in a screened workcell in the
+reconstructed Freiburg desk scene by default. Use
+`--scene freiburg1_room` or `--scene freiburg3_long_office_household` to
+select another capture. Each run prints its outcome and saves metrics,
+onboard video, and an overview video under `outputs/instruction_runs/`.
+Pass a phrase on the command line for a single run. For example, run
+`agentic-humanoid instruct --preview "face left"` to inspect the selected task
+and scene configuration before simulating.

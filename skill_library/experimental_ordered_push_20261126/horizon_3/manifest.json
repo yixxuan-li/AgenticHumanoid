@@ -1,0 +1,47 @@
+{
+  "status": "unvalidated_baseline",
+  "observation_mode": "onboard_vision",
+  "task": "Push the known red upright object through 3 ordered regions: cyan waypoint_1, magenta waypoint_2, then green target. Entire footprint must remain in each region at least 0.2s in order; final region and >=10cm hand clearance must hold 1s. Continuous physics, no resets. No falls, forbidden table/body contacts or >2cm distractor motion. The initializer transfers a selected single-goal contact sequence and authors small root advances to test reachability; the advances and composition are unvalidated. Reobserve object/next goal after any body movement. Use only declared sensing, motion and finite recovery tools; no oracle poses.",
+  "simulator": "MuJoCo / ScaleBridge / frozen ScaleBFM",
+  "reconstruction_scene": false,
+  "perception_assumptions": "Known authored upright box/cylinder geometry and colored markers; simulated RGB-D camera",
+  "episode_seconds": 76,
+  "selected_snapshot": "bf536d42a3e0e896ad2db5a8316d423814b5a474c892061432a1d2604e72a733",
+  "skill_sha256": "fbb3747ffed08af8d3643a28431b8b2c3dcf4f0836d325cc537aab81308393de",
+  "initial_skill_sha256": "fbb3747ffed08af8d3643a28431b8b2c3dcf4f0836d325cc537aab81308393de",
+  "acquisition_type": "parameter_refinement",
+  "experiment_directory": "outputs/robustness_20261125/long_transfer_h3/horizon_3/exploration",
+  "episodes": 24,
+  "new_skill_selected": false,
+  "api_calls": 2,
+  "tokens": 184923,
+  "uses_online_pose_targets": true,
+  "frozen_test": {
+    "frozen_snapshot": "bf536d42a3e0e896ad2db5a8316d423814b5a474c892061432a1d2604e72a733",
+    "successes": 0,
+    "episodes": 6,
+    "used_for_tuning": false
+  },
+  "candidates": [
+    {
+      "proposal": "proposal_00",
+      "program_sha256": "4c982c17fb54acf4d68ba35dfd38c27747111f8e7542ed8d4848cdf3aac174b0",
+      "decision": {
+        "accepted": false,
+        "reason": "no_success_improvement",
+        "baseline_successes": 0,
+        "candidate_successes": 0,
+        "episodes": 4
+      }
+    },
+    {
+      "proposal": "proposal_01",
+      "program_sha256": "6cb019d359c179792c25b1307255b273304955804705ce6552716c8a0be52552",
+      "decision": {
+        "accepted": false,
+        "reason": "candidate_safety_or_timeout_failure"
+      }
+    }
+  ],
+  "symbolic_rules_validated": false
+}

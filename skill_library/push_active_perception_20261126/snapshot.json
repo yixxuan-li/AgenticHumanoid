@@ -1,0 +1,262 @@
+{
+  "snapshot": "b4d84f5520d4d8339290dfb53d76a0e675bc01f74167e8812a109bb357e243f9",
+  "skill": {
+    "name": "push_active_perception",
+    "version": 2,
+    "max_transitions": 14,
+    "stages": [
+      {
+        "id": "settle",
+        "primitive": "wait",
+        "parameters": {
+          "duration": 1.5
+        },
+        "next": "sense_center"
+      },
+      {
+        "id": "sense_center",
+        "primitive": "observe",
+        "parameters": {
+          "duration": 0.1
+        },
+        "success_when": "poses_available(object,target)",
+        "timeout": 0.8,
+        "next": "g0_capture",
+        "on_timeout": "turn_right"
+      },
+      {
+        "id": "turn_right",
+        "primitive": "move_root_world",
+        "parameters": {
+          "position": [
+            0.0,
+            0.0,
+            0.76
+          ],
+          "duration": 3.0,
+          "quaternion_wxyz": [
+            0.9887710779360422,
+            0.0,
+            0.0,
+            -0.14943813247359922
+          ]
+        },
+        "next": "sense_right"
+      },
+      {
+        "id": "sense_right",
+        "primitive": "observe",
+        "parameters": {
+          "duration": 0.1
+        },
+        "success_when": "poses_available(object,target)",
+        "timeout": 0.8,
+        "next": "g0_capture",
+        "on_timeout": "turn_left"
+      },
+      {
+        "id": "turn_left",
+        "primitive": "move_root_world",
+        "parameters": {
+          "position": [
+            0.0,
+            0.0,
+            0.76
+          ],
+          "duration": 3.0,
+          "quaternion_wxyz": [
+            0.9887710779360422,
+            0.0,
+            0.0,
+            0.14943813247359922
+          ]
+        },
+        "next": "sense_left"
+      },
+      {
+        "id": "sense_left",
+        "primitive": "observe",
+        "parameters": {
+          "duration": 0.1
+        },
+        "success_when": "poses_available(object,target)",
+        "timeout": 0.8,
+        "next": "g0_capture",
+        "on_timeout": "abort"
+      },
+      {
+        "id": "g0_capture",
+        "primitive": "snapshot",
+        "parameters": {
+          "references": [
+            "object",
+            "target"
+          ],
+          "duration": 0.1
+        },
+        "next": "g0_above"
+      },
+      {
+        "id": "g0_above",
+        "primitive": "move_hand_relative",
+        "parameters": {
+          "reference": "snapshot_object",
+          "offset": [
+            -0.2,
+            0.0,
+            0.12
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "duration": 2.8,
+          "hand": "right",
+          "offset_frame": "goal",
+          "direction_references": [
+            "snapshot_object",
+            "snapshot_target"
+          ],
+          "max_pose_age": 10.0
+        },
+        "next": "g0_contact"
+      },
+      {
+        "id": "g0_contact",
+        "primitive": "move_hand_relative",
+        "parameters": {
+          "reference": "snapshot_object",
+          "offset": [
+            -0.18,
+            0.0,
+            0.055
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "duration": 1.8,
+          "hand": "right",
+          "offset_frame": "goal",
+          "direction_references": [
+            "snapshot_object",
+            "snapshot_target"
+          ],
+          "max_pose_age": 10.0
+        },
+        "next": "g0_push"
+      },
+      {
+        "id": "g0_push",
+        "primitive": "move_hand_relative",
+        "parameters": {
+          "reference": "snapshot_target",
+          "offset": [
+            -0.085,
+            0.0,
+            0.055
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "duration": 3.5,
+          "hand": "right",
+          "offset_frame": "goal",
+          "direction_references": [
+            "snapshot_object",
+            "snapshot_target"
+          ],
+          "max_pose_age": 10.0
+        },
+        "next": "g0_pause"
+      },
+      {
+        "id": "g0_pause",
+        "primitive": "wait",
+        "parameters": {
+          "duration": 0.2
+        },
+        "next": "g0_lift"
+      },
+      {
+        "id": "g0_lift",
+        "primitive": "retract_hand",
+        "parameters": {
+          "offset": [
+            0,
+            0,
+            0.12
+          ],
+          "duration": 1.2,
+          "hand": "right"
+        },
+        "next": "g0_retreat"
+      },
+      {
+        "id": "g0_retreat",
+        "primitive": "retract_hand",
+        "parameters": {
+          "offset": [
+            -0.12,
+            0,
+            0
+          ],
+          "duration": 1.2,
+          "hand": "right"
+        }
+      },
+      {
+        "id": "abort",
+        "primitive": "wait",
+        "parameters": {
+          "duration": 0.1
+        }
+      }
+    ],
+    "frame": "episode"
+  },
+  "knowledge": {
+    "rules": [
+      {
+        "skill": "push_active_perception",
+        "skill_version": 2,
+        "preconditions": [
+          "visible(?object)",
+          "visible(?target)"
+        ],
+        "add_effects": [
+          "object_in_region(?object,?target)"
+        ],
+        "delete_effects": [],
+        "status": "candidate",
+        "evidence": {
+          "validation_failure": [
+            "round_00_candidate_validation_00",
+            "round_00_candidate_validation_02",
+            "round_00_candidate_validation_03",
+            "round_00_candidate_validation_04"
+          ],
+          "validation_success": [
+            "round_00_candidate_validation_01",
+            "round_00_candidate_validation_05"
+          ]
+        }
+      }
+    ],
+    "sha256": "e47da48cdf64e0450cbb6a06f360afdc699d12e8690f051fb1f575cc7305cfea"
+  },
+  "decision": {
+    "accepted": true,
+    "reason": "strict_success_improvement",
+    "baseline_successes": 0,
+    "candidate_successes": 2,
+    "episodes": 6
+  }
+}

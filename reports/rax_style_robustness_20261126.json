@@ -1,0 +1,3370 @@
+{
+  "status": "completed",
+  "scope": "Simulated G1 single-goal tabletop push",
+  "reference": "https://github.com/robot-agent-exploration/rax/blob/main/skills/continual-learning/SKILL.md",
+  "design": {
+    "baseline": "Selected active-perception skill with one object/goal pose snapshot",
+    "variant": "Same task-aligned object-relative motion and offsets, with guarded camera re-observation and pose refresh before contact and push",
+    "deadline_s": 35,
+    "frozen_cohort": "Previously evaluated seed-38100 cohort, exact baseline job replay",
+    "scene": "Authored tabletop in MuJoCo",
+    "model_calls": 0
+  },
+  "suites": {
+    "frozen": {
+      "planned": 24,
+      "rollout_groups": {
+        "randomized": {
+          "as_saved": {
+            "successes": 3,
+            "cases": 12,
+            "executed": 12,
+            "push_started": 12,
+            "refresh_timeout": 0
+          },
+          "rax_style_reobserve": {
+            "successes": 0,
+            "cases": 12,
+            "executed": 12,
+            "push_started": 8,
+            "refresh_timeout": 4
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "test_000_as_saved",
+          "representation": "as_saved",
+          "case": "test_000",
+          "job_sha256": "fb419830f36f0f386a4adbcc14e58fe29d56804e31bef86961c60d5447dc459d",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -0.8214903857919122,
+              1.7565893264593435,
+              0.76
+            ],
+            "yaw": -0.7572391260780045,
+            "workcell_position": [
+              -0.81368391027029,
+              1.746458569856574,
+              0.0
+            ],
+            "workcell_yaw": -0.6903810055003312,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4475626426407667,
+              -0.19835560463015342
+            ],
+            "target_xy": [
+              0.5714444625003757,
+              -0.18016170561827602
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.04,
+                0.04,
+                0.04
+              ]
+            },
+            "object_yaw": -0.21403994385948882,
+            "object_mass": 0.23610656761793536,
+            "object_friction": 0.4614591568524582,
+            "distractors": [
+              {
+                "xy": [
+                  0.6245392337799459,
+                  0.3043028089252897
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.01576677098704041,
+            "object_displacement_m": 0.11053226895400976,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_000_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_000",
+          "job_sha256": "df6bcad70fa163726034b83ae29df14e92f0f349f72842c0be1a8537212326cf",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -0.8214903857919122,
+              1.7565893264593435,
+              0.76
+            ],
+            "yaw": -0.7572391260780045,
+            "workcell_position": [
+              -0.81368391027029,
+              1.746458569856574,
+              0.0
+            ],
+            "workcell_yaw": -0.6903810055003312,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4475626426407667,
+              -0.19835560463015342
+            ],
+            "target_xy": [
+              0.5714444625003757,
+              -0.18016170561827602
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.04,
+                0.04,
+                0.04
+              ]
+            },
+            "object_yaw": -0.21403994385948882,
+            "object_mass": 0.23610656761793536,
+            "object_friction": 0.4614591568524582,
+            "distractors": [
+              {
+                "xy": [
+                  0.6245392337799459,
+                  0.3043028089252897
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.12520861568470001,
+            "object_displacement_m": 0.005107755427239488,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_push_sense"
+          ],
+          "push_started": false
+        },
+        {
+          "id": "test_001_as_saved",
+          "representation": "as_saved",
+          "case": "test_001",
+          "job_sha256": "9b192c11538b94fe05e8db50c055dd294bc26ca9a3d7c9cb8acb177f2a3bb0d0",
+          "status": "executed",
+          "success": true,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -0.3982356293120967,
+              -1.8237654014808737,
+              0.76
+            ],
+            "yaw": 1.820582256395039,
+            "workcell_position": [
+              -0.360056344278052,
+              -1.8021340684199472,
+              0.0
+            ],
+            "workcell_yaw": 1.6432326051504385,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.45832765381574125,
+              -0.12497304237068474
+            ],
+            "target_xy": [
+              0.5976131453255724,
+              -0.13553131296511844
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "cylinder",
+              "halfsize": [
+                0.035,
+                0.035,
+                0.04
+              ]
+            },
+            "object_yaw": -0.19239589301662807,
+            "object_mass": 0.16516338619479853,
+            "object_friction": 0.39975088293451777,
+            "distractors": [
+              {
+                "xy": [
+                  0.44078109299781126,
+                  0.18085426212001432
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.02736868364898556,
+            "object_displacement_m": 0.11401111880795248,
+            "goal_held": true,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_001_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_001",
+          "job_sha256": "b3786b1f18d16c692239929d3b78d345f4036974471dfb96ca30016462a23692",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -0.3982356293120967,
+              -1.8237654014808737,
+              0.76
+            ],
+            "yaw": 1.820582256395039,
+            "workcell_position": [
+              -0.360056344278052,
+              -1.8021340684199472,
+              0.0
+            ],
+            "workcell_yaw": 1.6432326051504385,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.45832765381574125,
+              -0.12497304237068474
+            ],
+            "target_xy": [
+              0.5976131453255724,
+              -0.13553131296511844
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "cylinder",
+              "halfsize": [
+                0.035,
+                0.035,
+                0.04
+              ]
+            },
+            "object_yaw": -0.19239589301662807,
+            "object_mass": 0.16516338619479853,
+            "object_friction": 0.39975088293451777,
+            "distractors": [
+              {
+                "xy": [
+                  0.44078109299781126,
+                  0.18085426212001432
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.037314480468596346,
+            "object_displacement_m": 0.10292868612199549,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_004_as_saved",
+          "representation": "as_saved",
+          "case": "test_004",
+          "job_sha256": "b25de1e0949cbfe1885c79ad1c6b82074bf3bd70db1b32958f0b5a990d5ca334",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              1.4994648647110285,
+              1.7718805781856732,
+              0.76
+            ],
+            "yaw": 3.057369375410672,
+            "workcell_position": [
+              1.5426220654585006,
+              1.7602402026146047,
+              0.0
+            ],
+            "workcell_yaw": 2.8221177280847938,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4168893173991833,
+              -0.1101008781713397
+            ],
+            "target_xy": [
+              0.5480069540592882,
+              -0.12086386871270124
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.03,
+                0.04,
+                0.03
+              ]
+            },
+            "object_yaw": 0.0867627558738176,
+            "object_mass": 0.21077479916337816,
+            "object_friction": 0.46760962675345763,
+            "distractors": [
+              {
+                "xy": [
+                  0.5470568580919748,
+                  0.3088096673754103
+                ]
+              },
+              {
+                "xy": [
+                  0.7427702800498941,
+                  0.21790198777743444
+                ]
+              },
+              {
+                "xy": [
+                  0.6303957236262901,
+                  0.22087272387632484
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.04289944981060254,
+            "object_displacement_m": 0.17448097567221976,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_004_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_004",
+          "job_sha256": "c6bb17e7af2b19d065f3be9b6a60f86aa381f4912bd9c76c0057ab6018b5b0e4",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              1.4994648647110285,
+              1.7718805781856732,
+              0.76
+            ],
+            "yaw": 3.057369375410672,
+            "workcell_position": [
+              1.5426220654585006,
+              1.7602402026146047,
+              0.0
+            ],
+            "workcell_yaw": 2.8221177280847938,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4168893173991833,
+              -0.1101008781713397
+            ],
+            "target_xy": [
+              0.5480069540592882,
+              -0.12086386871270124
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.03,
+                0.04,
+                0.03
+              ]
+            },
+            "object_yaw": 0.0867627558738176,
+            "object_mass": 0.21077479916337816,
+            "object_friction": 0.46760962675345763,
+            "distractors": [
+              {
+                "xy": [
+                  0.5470568580919748,
+                  0.3088096673754103
+                ]
+              },
+              {
+                "xy": [
+                  0.7427702800498941,
+                  0.21790198777743444
+                ]
+              },
+              {
+                "xy": [
+                  0.6303957236262901,
+                  0.22087272387632484
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.04785957991683789,
+            "object_displacement_m": 0.17946511999605444,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_005_as_saved",
+          "representation": "as_saved",
+          "case": "test_005",
+          "job_sha256": "b3c747fadd27c9ce71292fd37fa036f2fdfd1161ea4999efa4afe6ae2b2481fc",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -0.5435228010215185,
+              0.4234871286960323,
+              0.76
+            ],
+            "yaw": 2.8899016405219253,
+            "workcell_position": [
+              -0.5974097539803691,
+              0.37403929050212126,
+              0.0
+            ],
+            "workcell_yaw": 2.595708193537803,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.49609839998790206,
+              -0.20476295270447237
+            ],
+            "target_xy": [
+              0.6191095450812039,
+              -0.19493962143539761
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "cylinder",
+              "halfsize": [
+                0.045,
+                0.045,
+                0.03
+              ]
+            },
+            "object_yaw": -0.07481849991348438,
+            "object_mass": 0.14347718368979945,
+            "object_friction": 0.5122343773318132,
+            "distractors": [
+              {
+                "xy": [
+                  0.42970770939342995,
+                  0.22157273493511467
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.03143640592307314,
+            "object_displacement_m": 0.09420870050503954,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_005_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_005",
+          "job_sha256": "f6513539bf796aba13879785bb85e18423880b9a8a64ce9e48f8ff19dd8a7e7f",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -0.5435228010215185,
+              0.4234871286960323,
+              0.76
+            ],
+            "yaw": 2.8899016405219253,
+            "workcell_position": [
+              -0.5974097539803691,
+              0.37403929050212126,
+              0.0
+            ],
+            "workcell_yaw": 2.595708193537803,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.49609839998790206,
+              -0.20476295270447237
+            ],
+            "target_xy": [
+              0.6191095450812039,
+              -0.19493962143539761
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "cylinder",
+              "halfsize": [
+                0.045,
+                0.045,
+                0.03
+              ]
+            },
+            "object_yaw": -0.07481849991348438,
+            "object_mass": 0.14347718368979945,
+            "object_friction": 0.5122343773318132,
+            "distractors": [
+              {
+                "xy": [
+                  0.42970770939342995,
+                  0.22157273493511467
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.12340722969589063,
+            "object_displacement_m": 0.005088289446214464,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_push_sense"
+          ],
+          "push_started": false
+        },
+        {
+          "id": "test_008_as_saved",
+          "representation": "as_saved",
+          "case": "test_008",
+          "job_sha256": "34c9a177ab7ff27f4cba682c370cb5feb95b269195688603b65f7e1971b6585a",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              1.7767900209380911,
+              1.5675139664503315,
+              0.76
+            ],
+            "yaw": -0.25017782886297957,
+            "workcell_position": [
+              1.8314945478336275,
+              1.5273714675101209,
+              0.0
+            ],
+            "workcell_yaw": -0.3943746112100768,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.46775620207260127,
+              -0.20483621119676587
+            ],
+            "target_xy": [
+              0.5918739955863839,
+              -0.21040169775404943
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.05,
+                0.03,
+                0.04
+              ]
+            },
+            "object_yaw": 0.14488850804366593,
+            "object_mass": 0.11568115517425866,
+            "object_friction": 0.2946032357750645,
+            "distractors": [
+              {
+                "xy": [
+                  0.5573440903462328,
+                  0.23603921120866495
+                ]
+              },
+              {
+                "xy": [
+                  0.4647235071038534,
+                  0.1740403724558632
+                ]
+              },
+              {
+                "xy": [
+                  0.8172118572180693,
+                  0.18092018469628235
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.013468326293738316,
+            "object_displacement_m": 0.11519600987867915,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_008_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_008",
+          "job_sha256": "34b66b022316a75e88fe820fc6103c5ece745726f0ee686e56bb15a3f4a9195a",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              1.7767900209380911,
+              1.5675139664503315,
+              0.76
+            ],
+            "yaw": -0.25017782886297957,
+            "workcell_position": [
+              1.8314945478336275,
+              1.5273714675101209,
+              0.0
+            ],
+            "workcell_yaw": -0.3943746112100768,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.46775620207260127,
+              -0.20483621119676587
+            ],
+            "target_xy": [
+              0.5918739955863839,
+              -0.21040169775404943
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.05,
+                0.03,
+                0.04
+              ]
+            },
+            "object_yaw": 0.14488850804366593,
+            "object_mass": 0.11568115517425866,
+            "object_friction": 0.2946032357750645,
+            "distractors": [
+              {
+                "xy": [
+                  0.5573440903462328,
+                  0.23603921120866495
+                ]
+              },
+              {
+                "xy": [
+                  0.4647235071038534,
+                  0.1740403724558632
+                ]
+              },
+              {
+                "xy": [
+                  0.8172118572180693,
+                  0.18092018469628235
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.12424150643901136,
+            "object_displacement_m": 0.005107755426032151,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_push_sense"
+          ],
+          "push_started": false
+        },
+        {
+          "id": "test_009_as_saved",
+          "representation": "as_saved",
+          "case": "test_009",
+          "job_sha256": "81f73794e67f46d16fd1ff83085138e937d82cbc1de66daf25a741045d2bde40",
+          "status": "executed",
+          "success": true,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              0.9150156268049986,
+              0.5930368263753654,
+              0.76
+            ],
+            "yaw": 2.407566103776865,
+            "workcell_position": [
+              0.9142908217373837,
+              0.5908595659493656,
+              0.0
+            ],
+            "workcell_yaw": 2.4726949972508967,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4522436621607199,
+              -0.17708781363227497
+            ],
+            "target_xy": [
+              0.5883176936481639,
+              -0.17861818603474267
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            "object_yaw": -0.07316312841037187,
+            "object_mass": 0.16599247806606549,
+            "object_friction": 0.5478987712119368,
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.005116602021807726,
+            "object_displacement_m": 0.13252005541348205,
+            "goal_held": true,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_009_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_009",
+          "job_sha256": "837424b10acd7a9c7206c6dbf8b88a61ac1c3a01b0ddcd5feeb8469947eaa4b0",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              0.9150156268049986,
+              0.5930368263753654,
+              0.76
+            ],
+            "yaw": 2.407566103776865,
+            "workcell_position": [
+              0.9142908217373837,
+              0.5908595659493656,
+              0.0
+            ],
+            "workcell_yaw": 2.4726949972508967,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4522436621607199,
+              -0.17708781363227497
+            ],
+            "target_xy": [
+              0.5883176936481639,
+              -0.17861818603474267
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            "object_yaw": -0.07316312841037187,
+            "object_mass": 0.16599247806606549,
+            "object_friction": 0.5478987712119368,
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.06231666754217043,
+            "object_displacement_m": 0.07691333029772447,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_012_as_saved",
+          "representation": "as_saved",
+          "case": "test_012",
+          "job_sha256": "1e4e71682f22bac2714cb48118b089559fb25be157d383f74d7bc8fd6874a2d3",
+          "status": "executed",
+          "success": true,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              0.7815963074169688,
+              0.5719728871562652,
+              0.76
+            ],
+            "yaw": 2.2426595527980995,
+            "workcell_position": [
+              0.7872069624192419,
+              0.5769721699295425,
+              0.0
+            ],
+            "workcell_yaw": 2.2615410141647185,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4392785339802202,
+              -0.2015750338101548
+            ],
+            "target_xy": [
+              0.5690386349491978,
+              -0.18532606821282027
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.04,
+                0.04,
+                0.04
+              ]
+            },
+            "object_yaw": 0.16568050778934734,
+            "object_mass": 0.08818278352329223,
+            "object_friction": 0.5230482902676037,
+            "distractors": [
+              {
+                "xy": [
+                  0.48987251654775144,
+                  0.24135798277903392
+                ]
+              },
+              {
+                "xy": [
+                  0.6703383239201375,
+                  0.2666184476724586
+                ]
+              },
+              {
+                "xy": [
+                  0.837274300544012,
+                  0.18187539410917508
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.009347969368964565,
+            "object_displacement_m": 0.12731176113332288,
+            "goal_held": true,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_012_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_012",
+          "job_sha256": "3dd6f262819fd437567513db6db20ae22fbc62ca4a0d3c88954fdfb11a69cfff",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              0.7815963074169688,
+              0.5719728871562652,
+              0.76
+            ],
+            "yaw": 2.2426595527980995,
+            "workcell_position": [
+              0.7872069624192419,
+              0.5769721699295425,
+              0.0
+            ],
+            "workcell_yaw": 2.2615410141647185,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4392785339802202,
+              -0.2015750338101548
+            ],
+            "target_xy": [
+              0.5690386349491978,
+              -0.18532606821282027
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.04,
+                0.04,
+                0.04
+              ]
+            },
+            "object_yaw": 0.16568050778934734,
+            "object_mass": 0.08818278352329223,
+            "object_friction": 0.5230482902676037,
+            "distractors": [
+              {
+                "xy": [
+                  0.48987251654775144,
+                  0.24135798277903392
+                ]
+              },
+              {
+                "xy": [
+                  0.6703383239201375,
+                  0.2666184476724586
+                ]
+              },
+              {
+                "xy": [
+                  0.837274300544012,
+                  0.18187539410917508
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.05474251692589056,
+            "object_displacement_m": 0.07906220632863331,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_013_as_saved",
+          "representation": "as_saved",
+          "case": "test_013",
+          "job_sha256": "561bdd84f7d6d01c35f7160d5756192e1ef9601e4912a07995c11676ca35d5c7",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -1.3545739753294002,
+              0.9889521077290411,
+              0.76
+            ],
+            "yaw": 0.04056638242679639,
+            "workcell_position": [
+              -1.3363286090331936,
+              0.9795254227342278,
+              0.0
+            ],
+            "workcell_yaw": -0.042584933180393136,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4807576052334941,
+              -0.2789247553123258
+            ],
+            "target_xy": [
+              0.6198454123658793,
+              -0.28228202653498186
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "cylinder",
+              "halfsize": [
+                0.035,
+                0.035,
+                0.04
+              ]
+            },
+            "object_yaw": -0.1416209775371316,
+            "object_mass": 0.11214836836171785,
+            "object_friction": 0.5502793409106397,
+            "distractors": [
+              {
+                "xy": [
+                  0.6632269315409429,
+                  0.30803441141485344
+                ]
+              },
+              {
+                "xy": [
+                  0.7421624857328784,
+                  0.25911770587139
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.08271333248879705,
+            "object_displacement_m": 0.06909781227854578,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_013_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_013",
+          "job_sha256": "a45f3984b37e12e5201e32e287b1028d73965679a21d38fa912391e0aa6b0bec",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -1.3545739753294002,
+              0.9889521077290411,
+              0.76
+            ],
+            "yaw": 0.04056638242679639,
+            "workcell_position": [
+              -1.3363286090331936,
+              0.9795254227342278,
+              0.0
+            ],
+            "workcell_yaw": -0.042584933180393136,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4807576052334941,
+              -0.2789247553123258
+            ],
+            "target_xy": [
+              0.6198454123658793,
+              -0.28228202653498186
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "cylinder",
+              "halfsize": [
+                0.035,
+                0.035,
+                0.04
+              ]
+            },
+            "object_yaw": -0.1416209775371316,
+            "object_mass": 0.11214836836171785,
+            "object_friction": 0.5502793409106397,
+            "distractors": [
+              {
+                "xy": [
+                  0.6632269315409429,
+                  0.30803441141485344
+                ]
+              },
+              {
+                "xy": [
+                  0.7421624857328784,
+                  0.25911770587139
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.1391284154057591,
+            "object_displacement_m": 0.005089821324924904,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_push_sense"
+          ],
+          "push_started": false
+        },
+        {
+          "id": "test_016_as_saved",
+          "representation": "as_saved",
+          "case": "test_016",
+          "job_sha256": "c1807c1afe88ecd13953bec0ba376f4d02ff6a8a16d98f9d5ab767ee02bd2820",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -1.462344581089003,
+              -1.3594924139787827,
+              0.76
+            ],
+            "yaw": 1.7359747469027134,
+            "workcell_position": [
+              -1.4945929455723608,
+              -1.3932213677764045,
+              0.0
+            ],
+            "workcell_yaw": 1.617764590374449,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.45799674066071516,
+              -0.24058707189430303
+            ],
+            "target_xy": [
+              0.5936471494527971,
+              -0.23320095793087128
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.03,
+                0.04,
+                0.03
+              ]
+            },
+            "object_yaw": 0.15949591549537834,
+            "object_mass": 0.1053526109393382,
+            "object_friction": 0.5706823644844577,
+            "distractors": [
+              {
+                "xy": [
+                  0.7261043364224582,
+                  0.3083398276135835
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.0700321944250937,
+            "object_displacement_m": 0.07592589243542076,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_016_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_016",
+          "job_sha256": "0a1e090ac2a524c72f4d09f3a494fb3d44e95842557f0886493451f35bc33301",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -1.462344581089003,
+              -1.3594924139787827,
+              0.76
+            ],
+            "yaw": 1.7359747469027134,
+            "workcell_position": [
+              -1.4945929455723608,
+              -1.3932213677764045,
+              0.0
+            ],
+            "workcell_yaw": 1.617764590374449,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.45799674066071516,
+              -0.24058707189430303
+            ],
+            "target_xy": [
+              0.5936471494527971,
+              -0.23320095793087128
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.03,
+                0.04,
+                0.03
+              ]
+            },
+            "object_yaw": 0.15949591549537834,
+            "object_mass": 0.1053526109393382,
+            "object_friction": 0.5706823644844577,
+            "distractors": [
+              {
+                "xy": [
+                  0.7261043364224582,
+                  0.3083398276135835
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.07142531798151987,
+            "object_displacement_m": 0.06883082685768739,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_017_as_saved",
+          "representation": "as_saved",
+          "case": "test_017",
+          "job_sha256": "fbf13a48e711ec423aec6c5f0eb55aee364f2480a618ce2ad5a2a3e04c30a774",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -1.7692688983135616,
+              -1.984161027797957,
+              0.76
+            ],
+            "yaw": 0.20934399002497184,
+            "workcell_position": [
+              -1.7836114730492239,
+              -1.9416850414938884,
+              0.0
+            ],
+            "workcell_yaw": 0.3701852324237773,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4152731763458049,
+              -0.24630485474223812
+            ],
+            "target_xy": [
+              0.5455520837636988,
+              -0.2681565677856865
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "cylinder",
+              "halfsize": [
+                0.045,
+                0.045,
+                0.03
+              ]
+            },
+            "object_yaw": -0.07536050490935325,
+            "object_mass": 0.216912383033464,
+            "object_friction": 0.2779804150533349,
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.02400642205971801,
+            "object_displacement_m": 0.1481800995157906,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_017_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_017",
+          "job_sha256": "5ef5fed7dd54c4218529515b7b84acf4fb1c65b06a30a7f3642a5d0e46b175cf",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -1.7692688983135616,
+              -1.984161027797957,
+              0.76
+            ],
+            "yaw": 0.20934399002497184,
+            "workcell_position": [
+              -1.7836114730492239,
+              -1.9416850414938884,
+              0.0
+            ],
+            "workcell_yaw": 0.3701852324237773,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.4152731763458049,
+              -0.24630485474223812
+            ],
+            "target_xy": [
+              0.5455520837636988,
+              -0.2681565677856865
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "cylinder",
+              "halfsize": [
+                0.045,
+                0.045,
+                0.03
+              ]
+            },
+            "object_yaw": -0.07536050490935325,
+            "object_mass": 0.216912383033464,
+            "object_friction": 0.2779804150533349,
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.028320548523119982,
+            "object_displacement_m": 0.11515832846530377,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_020_as_saved",
+          "representation": "as_saved",
+          "case": "test_020",
+          "job_sha256": "2240264b04716d1e61d0ba31fa9c155f8c12ce51532426c0ace7b97e4737f248",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              0.8069197917135723,
+              -0.17681407910244612,
+              0.76
+            ],
+            "yaw": 1.157828058428143,
+            "workcell_position": [
+              0.8116333196649239,
+              -0.2664164482446387,
+              0.0
+            ],
+            "workcell_yaw": 1.53256676661925,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.43600765098009575,
+              -0.20484892623404938
+            ],
+            "target_xy": [
+              0.5695465892551104,
+              -0.19202764367473524
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.05,
+                0.03,
+                0.04
+              ]
+            },
+            "object_yaw": -0.19106461610605696,
+            "object_mass": 0.14897999821919336,
+            "object_friction": 0.617115896886919,
+            "distractors": [
+              {
+                "xy": [
+                  0.6305516325327698,
+                  0.2382473247335105
+                ]
+              },
+              {
+                "xy": [
+                  0.7762994464827438,
+                  0.25171404742765624
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.02671061232905765,
+            "object_displacement_m": 0.11118410633512102,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_020_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_020",
+          "job_sha256": "8044b4d670f25c59e95e16232a87f773198b9bc66ddf443a82d83f0ad1e313f1",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              0.8069197917135723,
+              -0.17681407910244612,
+              0.76
+            ],
+            "yaw": 1.157828058428143,
+            "workcell_position": [
+              0.8116333196649239,
+              -0.2664164482446387,
+              0.0
+            ],
+            "workcell_yaw": 1.53256676661925,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.43600765098009575,
+              -0.20484892623404938
+            ],
+            "target_xy": [
+              0.5695465892551104,
+              -0.19202764367473524
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.05,
+                0.03,
+                0.04
+              ]
+            },
+            "object_yaw": -0.19106461610605696,
+            "object_mass": 0.14897999821919336,
+            "object_friction": 0.617115896886919,
+            "distractors": [
+              {
+                "xy": [
+                  0.6305516325327698,
+                  0.2382473247335105
+                ]
+              },
+              {
+                "xy": [
+                  0.7762994464827438,
+                  0.25171404742765624
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.024697261813832305,
+            "object_displacement_m": 0.11338578305073327,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_021_as_saved",
+          "representation": "as_saved",
+          "case": "test_021",
+          "job_sha256": "49889cf17bcbb436bd59190cb5d6ff99456dd29545adac3c7016e29578e39347",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -1.155568960584067,
+              1.1946590055327901,
+              0.76
+            ],
+            "yaw": 2.3572524491046694,
+            "workcell_position": [
+              -1.1824604694965362,
+              1.198316498873655,
+              0.0
+            ],
+            "workcell_yaw": 2.406827559223628,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.45419550969595646,
+              -0.18295332079268653
+            ],
+            "target_xy": [
+              0.5821062327965569,
+              -0.19947605573904487
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            "object_yaw": 0.12784076304401248,
+            "object_mass": 0.16372876749319681,
+            "object_friction": 0.6091936548241044,
+            "distractors": [
+              {
+                "xy": [
+                  0.5318508569502697,
+                  0.18113767297298022
+                ]
+              },
+              {
+                "xy": [
+                  0.839147036291609,
+                  0.18037844066542993
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.02760589294530857,
+            "object_displacement_m": 0.12335657623172652,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "test_021_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "test_021",
+          "job_sha256": "0d7fd6afc6e05a2072ce26c262a4c926a4ad691d8e49a10c5e4e9219358dab5b",
+          "status": "executed",
+          "success": false,
+          "group": "randomized",
+          "task": {
+            "robot_position": [
+              -1.155568960584067,
+              1.1946590055327901,
+              0.76
+            ],
+            "yaw": 2.3572524491046694,
+            "workcell_position": [
+              -1.1824604694965362,
+              1.198316498873655,
+              0.0
+            ],
+            "workcell_yaw": 2.406827559223628,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.45419550969595646,
+              -0.18295332079268653
+            ],
+            "target_xy": [
+              0.5821062327965569,
+              -0.19947605573904487
+            ],
+            "waypoints": [],
+            "object_geometry": {
+              "shape": "box",
+              "halfsize": [
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            "object_yaw": 0.12784076304401248,
+            "object_mass": 0.16372876749319681,
+            "object_friction": 0.6091936548241044,
+            "distractors": [
+              {
+                "xy": [
+                  0.5318508569502697,
+                  0.18113767297298022
+                ]
+              },
+              {
+                "xy": [
+                  0.839147036291609,
+                  0.18037844066542993
+                ]
+              }
+            ]
+          },
+          "metrics": {
+            "final_target_distance_m": 0.07382356492622683,
+            "object_displacement_m": 0.06215540741517428,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        }
+      ]
+    },
+    "diagnostic": {
+      "planned": 24,
+      "rollout_groups": {
+        "whole_workcell_transform": {
+          "as_saved": {
+            "successes": 1,
+            "cases": 4,
+            "executed": 4,
+            "push_started": 4,
+            "refresh_timeout": 0
+          },
+          "rax_style_reobserve": {
+            "successes": 0,
+            "cases": 4,
+            "executed": 4,
+            "push_started": 4,
+            "refresh_timeout": 0
+          }
+        },
+        "robot_start_only": {
+          "as_saved": {
+            "successes": 0,
+            "cases": 4,
+            "executed": 4,
+            "push_started": 4,
+            "refresh_timeout": 0
+          },
+          "rax_style_reobserve": {
+            "successes": 0,
+            "cases": 4,
+            "executed": 4,
+            "push_started": 3,
+            "refresh_timeout": 1
+          }
+        },
+        "object_and_goal_translation": {
+          "as_saved": {
+            "successes": 0,
+            "cases": 2,
+            "executed": 2,
+            "push_started": 2,
+            "refresh_timeout": 0
+          },
+          "rax_style_reobserve": {
+            "successes": 0,
+            "cases": 2,
+            "executed": 2,
+            "push_started": 1,
+            "refresh_timeout": 1
+          }
+        },
+        "goal_only": {
+          "as_saved": {
+            "successes": 0,
+            "cases": 2,
+            "executed": 2,
+            "push_started": 2,
+            "refresh_timeout": 0
+          },
+          "rax_style_reobserve": {
+            "successes": 0,
+            "cases": 2,
+            "executed": 2,
+            "push_started": 1,
+            "refresh_timeout": 1
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "transform_0_as_saved",
+          "representation": "as_saved",
+          "case": "transform_0",
+          "job_sha256": "d506e4e31616a2884540d2d653c8bce5713c26fa89c36344b8ef2338359954c3",
+          "status": "executed",
+          "success": false,
+          "group": "whole_workcell_transform",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.017996858283771282,
+            "object_displacement_m": 0.13760951120358939,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "transform_0_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "transform_0",
+          "job_sha256": "578cae094422fc47124f35398fd08ea639947e28b94e1f04a8848bc5fc66e670",
+          "status": "executed",
+          "success": false,
+          "group": "whole_workcell_transform",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.046642901031475,
+            "object_displacement_m": 0.08729622027702634,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "transform_1_as_saved",
+          "representation": "as_saved",
+          "case": "transform_1",
+          "job_sha256": "7610823f520ce711c0d4eaa14b6504ad3d3cf0b7ba47334f86eecc5c3ac79430",
+          "status": "executed",
+          "success": false,
+          "group": "whole_workcell_transform",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 1.5707963267948966,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 1.5707963267948966,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.01799696028900375,
+            "object_displacement_m": 0.13760952228073806,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "transform_1_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "transform_1",
+          "job_sha256": "91ccc2e8dcc98ac1e8014316abac17bf4f4d7229d72a01a91f0dc6db029202cc",
+          "status": "executed",
+          "success": false,
+          "group": "whole_workcell_transform",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 1.5707963267948966,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 1.5707963267948966,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.04624455692464577,
+            "object_displacement_m": 0.08782006426679904,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "transform_2_as_saved",
+          "representation": "as_saved",
+          "case": "transform_2",
+          "job_sha256": "4c15c3d170928b7b2ec9e11f045c59fbc1c231a3bd64121945ed554fbe33636f",
+          "status": "executed",
+          "success": false,
+          "group": "whole_workcell_transform",
+          "task": {
+            "robot_position": [
+              1.0,
+              -1.0,
+              0.76
+            ],
+            "yaw": -1.5707963267948966,
+            "workcell_position": [
+              1.0,
+              -1.0,
+              0.0
+            ],
+            "workcell_yaw": -1.5707963267948966,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.017997383795038967,
+            "object_displacement_m": 0.13760957799676463,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "transform_2_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "transform_2",
+          "job_sha256": "c8f6d99d1afb354e536565d8bccff9ce489bd95be25e30115fcfd1b86bf0cfb3",
+          "status": "executed",
+          "success": false,
+          "group": "whole_workcell_transform",
+          "task": {
+            "robot_position": [
+              1.0,
+              -1.0,
+              0.76
+            ],
+            "yaw": -1.5707963267948966,
+            "workcell_position": [
+              1.0,
+              -1.0,
+              0.0
+            ],
+            "workcell_yaw": -1.5707963267948966,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.04720006288548045,
+            "object_displacement_m": 0.08649522740395121,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "transform_3_as_saved",
+          "representation": "as_saved",
+          "case": "transform_3",
+          "job_sha256": "03713c11f1c570a7548d986b68651a63b6b06e55e1e865b762596c980c04ef55",
+          "status": "executed",
+          "success": true,
+          "group": "whole_workcell_transform",
+          "task": {
+            "robot_position": [
+              -1.0,
+              1.0,
+              0.76
+            ],
+            "yaw": 0.7,
+            "workcell_position": [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            "workcell_yaw": 0.7,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.010777012957885641,
+            "object_displacement_m": 0.13747229135517494,
+            "goal_held": true,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "transform_3_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "transform_3",
+          "job_sha256": "ac8a2bd616f1f19fa4645c01648caf1d2c227932a0e8fdd1c4fe6bb4d38ee963",
+          "status": "executed",
+          "success": false,
+          "group": "whole_workcell_transform",
+          "task": {
+            "robot_position": [
+              -1.0,
+              1.0,
+              0.76
+            ],
+            "yaw": 0.7,
+            "workcell_position": [
+              -1.0,
+              1.0,
+              0.0
+            ],
+            "workcell_yaw": 0.7,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.05742970286265401,
+            "object_displacement_m": 0.07811838510339106,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "robot_near_as_saved",
+          "representation": "as_saved",
+          "case": "robot_near",
+          "job_sha256": "8a57d6cf029701ec2ce4af95af285769741a0191ab991f981d74ffeeeb32e86e",
+          "status": "executed",
+          "success": false,
+          "group": "robot_start_only",
+          "task": {
+            "robot_position": [
+              0.03,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.0563035875952572,
+            "object_displacement_m": 0.08391645802075476,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "robot_near_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "robot_near",
+          "job_sha256": "1103f5e703e113c532d758fa641e53a208da91a480806d5a3e02db2cf17340a0",
+          "status": "executed",
+          "success": false,
+          "group": "robot_start_only",
+          "task": {
+            "robot_position": [
+              0.03,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.023445689266215517,
+            "object_displacement_m": 0.1483011302585123,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "robot_far_as_saved",
+          "representation": "as_saved",
+          "case": "robot_far",
+          "job_sha256": "533650e582e184185d1445660f6996bf0cded6fbb566f28d648972540fd51ceb",
+          "status": "executed",
+          "success": false,
+          "group": "robot_start_only",
+          "task": {
+            "robot_position": [
+              -0.03,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.019866459105764196,
+            "object_displacement_m": 0.12231576548860222,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "robot_far_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "robot_far",
+          "job_sha256": "7a513b745e82e4355ac8a543333a39d2a70147cac40198c00df9317c424be58f",
+          "status": "executed",
+          "success": false,
+          "group": "robot_start_only",
+          "task": {
+            "robot_position": [
+              -0.03,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.12999999996608888,
+            "object_displacement_m": 0.005107755420801371,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_contact_sense"
+          ],
+          "push_started": false
+        },
+        {
+          "id": "robot_left_as_saved",
+          "representation": "as_saved",
+          "case": "robot_left",
+          "job_sha256": "176ad364100b6ccad16c49b0c7b3a118a177cd84223723513aacee274b04725e",
+          "status": "executed",
+          "success": false,
+          "group": "robot_start_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.035,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.016183698832426294,
+            "object_displacement_m": 0.1341797491418532,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "robot_left_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "robot_left",
+          "job_sha256": "dd6835c7a6ad3139c745b4d317c4ab2256d89732cea5f02d6fcfd5d3476cee08",
+          "status": "executed",
+          "success": false,
+          "group": "robot_start_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.035,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.049440964415358,
+            "object_displacement_m": 0.08599624499001325,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "robot_heading_as_saved",
+          "representation": "as_saved",
+          "case": "robot_heading",
+          "job_sha256": "60ecd396ae0b4fe371571fe4c6f632735e336e049a3618f7c6a376465af5da1f",
+          "status": "executed",
+          "success": false,
+          "group": "robot_start_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.18,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.06351090047727655,
+            "object_displacement_m": 0.08853877873131279,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "robot_heading_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "robot_heading",
+          "job_sha256": "8176a9038850020fd2ba82ec4a3e259670c3b55d4fb05fd381fafa63cc296da0",
+          "status": "executed",
+          "success": false,
+          "group": "robot_start_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.18,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.05684479112976123,
+            "object_displacement_m": 0.0742507831076185,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_near_as_saved",
+          "representation": "as_saved",
+          "case": "object_near",
+          "job_sha256": "a85ac414b1836c5a9014290c9d6b1cec354cba678989d0c9bd1040d9d0a2636d",
+          "status": "executed",
+          "success": false,
+          "group": "object_and_goal_translation",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.43,
+              -0.185
+            ],
+            "target_xy": [
+              0.56,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.06916560501946602,
+            "object_displacement_m": 0.08587501816172947,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_near_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "object_near",
+          "job_sha256": "0faf4f6820d8a4a27700f26a7333ed39526066f7002e4bb7cb2943d8cc4e7e6c",
+          "status": "executed",
+          "success": false,
+          "group": "object_and_goal_translation",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.43,
+              -0.185
+            ],
+            "target_xy": [
+              0.56,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.01754252965717137,
+            "object_displacement_m": 0.14060161296178267,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_far_as_saved",
+          "representation": "as_saved",
+          "case": "object_far",
+          "job_sha256": "bb17885819f0346ac89ad777b32aadb8308d82a06090403f5dda8afddd04ab85",
+          "status": "executed",
+          "success": false,
+          "group": "object_and_goal_translation",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.48,
+              -0.185
+            ],
+            "target_xy": [
+              0.61,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.020725487293420858,
+            "object_displacement_m": 0.1241416827456669,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_far_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "object_far",
+          "job_sha256": "80a7a9eb988244b448bfca9781befa2b501febd365879d3a6fdbee6d2453234a",
+          "status": "executed",
+          "success": false,
+          "group": "object_and_goal_translation",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.48,
+              -0.185
+            ],
+            "target_xy": [
+              0.61,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.12999999994951664,
+            "object_displacement_m": 0.005107755420801585,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_contact_sense"
+          ],
+          "push_started": false
+        },
+        {
+          "id": "goal_diagonal_as_saved",
+          "representation": "as_saved",
+          "case": "goal_diagonal",
+          "job_sha256": "74ef43cf54b113d9d0fa726934ca63cc7dcb94628fdc07ccbaa44437f636cc94",
+          "status": "executed",
+          "success": false,
+          "group": "goal_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.575,
+              -0.125
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.04653976888352727,
+            "object_displacement_m": 0.0908703774493501,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "goal_diagonal_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "goal_diagonal",
+          "job_sha256": "0cb1f00c856a42a7f31833079b41d0ec1fc03342a14955b97a21c2ef5e3866e0",
+          "status": "executed",
+          "success": false,
+          "group": "goal_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.575,
+              -0.125
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.0857371763172093,
+            "object_displacement_m": 0.04901879684251817,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "goal_longer_as_saved",
+          "representation": "as_saved",
+          "case": "goal_longer",
+          "job_sha256": "427717465f4920077e6b7f9c8c61658a0ff16ccf5792e028164ae6ac7ec42031",
+          "status": "executed",
+          "success": false,
+          "group": "goal_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.635,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.0284711009233949,
+            "object_displacement_m": 0.16108977471140407,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "goal_longer_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "goal_longer",
+          "job_sha256": "af9e63e7390e33805b5a6d720f3ff60b4b09430f8886be9d58b0aa81ea631046",
+          "status": "executed",
+          "success": false,
+          "group": "goal_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.635,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.17853054493600548,
+            "object_displacement_m": 0.0053450811745694125,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_push_sense"
+          ],
+          "push_started": false
+        }
+      ]
+    },
+    "object_only": {
+      "planned": 10,
+      "rollout_groups": {
+        "nominal_replay": {
+          "as_saved": {
+            "successes": 0,
+            "cases": 1,
+            "executed": 1,
+            "push_started": 1,
+            "refresh_timeout": 0
+          },
+          "rax_style_reobserve": {
+            "successes": 0,
+            "cases": 1,
+            "executed": 1,
+            "push_started": 1,
+            "refresh_timeout": 0
+          }
+        },
+        "object_only": {
+          "as_saved": {
+            "successes": 0,
+            "cases": 4,
+            "executed": 4,
+            "push_started": 4,
+            "refresh_timeout": 0
+          },
+          "rax_style_reobserve": {
+            "successes": 0,
+            "cases": 4,
+            "executed": 4,
+            "push_started": 2,
+            "refresh_timeout": 2
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "object_only_nominal_as_saved",
+          "representation": "as_saved",
+          "case": "object_only_nominal",
+          "job_sha256": "fa9fcbafe6021c76989fb2be1316317b255af92a0e92323bd5da92b7fd865371",
+          "status": "executed",
+          "success": false,
+          "group": "nominal_replay",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.017996858283771282,
+            "object_displacement_m": 0.13760951120358939,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_only_nominal_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "object_only_nominal",
+          "job_sha256": "a323e0c5756f2aed4155fb0d663e88f7464f2067580f530187918b1a3d38d86a",
+          "status": "executed",
+          "success": false,
+          "group": "nominal_replay",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.046642901031475,
+            "object_displacement_m": 0.08729622027702634,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_only_closer_as_saved",
+          "representation": "as_saved",
+          "case": "object_only_closer",
+          "job_sha256": "77b97e02a5ae44e21b431a54b332d1956a396c58bbed3f7b278c028ba17454d9",
+          "status": "executed",
+          "success": false,
+          "group": "object_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.43,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.1046395570966977,
+            "object_displacement_m": 0.11496101425840585,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_only_closer_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "object_only_closer",
+          "job_sha256": "7eabb5d2b12b1a4033d53631ebf5a249e651c3dca12e8c62102d97eea5375e0a",
+          "status": "executed",
+          "success": false,
+          "group": "object_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.43,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.09766717042464881,
+            "object_displacement_m": 0.0988753280137991,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_only_farther_as_saved",
+          "representation": "as_saved",
+          "case": "object_only_farther",
+          "job_sha256": "8162ac503a912166d39e5f75ef850f693349e924a5e870763e1f27a6e14e9fae",
+          "status": "executed",
+          "success": false,
+          "group": "object_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.48000000000000004,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.0177651881363515,
+            "object_displacement_m": 0.11305854330404355,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_only_farther_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "object_only_farther",
+          "job_sha256": "7032b177ef70673e3cb51e4e494232446adb78fae5d67578fb3d006cdea88ca5",
+          "status": "executed",
+          "success": false,
+          "group": "object_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.48000000000000004,
+              -0.185
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.1049999999495221,
+            "object_displacement_m": 0.005107755420801585,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_contact_sense"
+          ],
+          "push_started": false
+        },
+        {
+          "id": "object_only_left_as_saved",
+          "representation": "as_saved",
+          "case": "object_only_left",
+          "job_sha256": "79711c5ed655c9f7729198033355cd7d7a790b1075a409add78d46969fe9bf54",
+          "status": "executed",
+          "success": false,
+          "group": "object_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.15
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.032264417076072235,
+            "object_displacement_m": 0.16318494975356024,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_only_left_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "object_only_left",
+          "job_sha256": "d23c238e5afa400e93c9b315f49537ccf31494280770c34c92042ee1f4a02d97",
+          "status": "executed",
+          "success": false,
+          "group": "object_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.15
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.13462913103240096,
+            "object_displacement_m": 0.005107755420385168,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [
+            "g0_contact_sense"
+          ],
+          "push_started": false
+        },
+        {
+          "id": "object_only_right_as_saved",
+          "representation": "as_saved",
+          "case": "object_only_right",
+          "job_sha256": "6e74f59c7a65012ef6b7953a1c206c03b8b15eadd0b3fd34a5e8b1a648df7e2b",
+          "status": "executed",
+          "success": false,
+          "group": "object_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.22
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.03628860365621904,
+            "object_displacement_m": 0.10329118939168151,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        },
+        {
+          "id": "object_only_right_rax_style_reobserve",
+          "representation": "rax_style_reobserve",
+          "case": "object_only_right",
+          "job_sha256": "6cedf365cd3cb0b37ec4e8c160c1d54b84731770eb4f07c3afbb0310508676c6",
+          "status": "executed",
+          "success": false,
+          "group": "object_only",
+          "task": {
+            "robot_position": [
+              0.0,
+              0.0,
+              0.76
+            ],
+            "yaw": 0.0,
+            "workcell_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "workcell_yaw": 0.0,
+            "support": "added_table",
+            "support_height": 0.575,
+            "object_xy": [
+              0.455,
+              -0.22
+            ],
+            "target_xy": [
+              0.585,
+              -0.185
+            ],
+            "distractors": []
+          },
+          "metrics": {
+            "final_target_distance_m": 0.08194997258182779,
+            "object_displacement_m": 0.05517554161388989,
+            "goal_held": false,
+            "hand_clear": true,
+            "forbidden_contacts": 0,
+            "fallen": false,
+            "runtime_outcome": "completed",
+            "runtime_reason": null
+          },
+          "stage_timeouts": [],
+          "push_started": true
+        }
+      ]
+    }
+  }
+}

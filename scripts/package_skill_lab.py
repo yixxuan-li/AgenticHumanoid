@@ -27,12 +27,12 @@ def main():
                 if not item.resolve().is_relative_to(ROOT):raise ValueError('External symlinks cannot be packaged')
                 files.add(item)
     for name in ['.gitignore','README.md','pyproject.toml','uv.lock','humanoid_skill_lab','docs',
-                 'scene_reconstruction/__init__.py','scene_reconstruction/scalebfm.py',
-                 'scripts/bootstrap_sources.py','scripts/download_sources.py','scripts/download_ranges.py',
-                 'scripts/package_skill_lab.py','scripts/audit_skill_lab_delivery.py']:
+                 'scene_reconstruction','skill_library','scripts']:
         include(name)
     for item in (ROOT/'reports').glob('skill_lab*'):
         if item.name!='skill_lab_bundle.json':include(item.relative_to(ROOT))
+    for pattern in ['skill_coverage_*','skill_representation_audit_*','robustness_*']:
+        for item in (ROOT/'reports').glob(pattern):include(item.relative_to(ROOT))
     if args.merged:
         # Include the previous maintained version as well as all new modules.
         # Git's tracked-file list excludes private ignored downloads and keys.

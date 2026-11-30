@@ -1,0 +1,11 @@
+{
+  "name": "turn_for_observation",
+  "version": 1,
+  "frame": "episode",
+  "max_transitions": 3,
+  "stages": [
+    {"id":"settle","primitive":"wait","parameters":{"duration":2.0},"next":"turn"},
+    {"id":"turn","primitive":"move_root_world","parameters":{"position":[0,0,0.76],"duration":3.0,"quaternion_wxyz":[0.9887710779360422,0,0,0.14943813247359922]},"next":"observe"},
+    {"id":"observe","primitive":"observe","parameters":{"duration":2.0}}
+  ]
+}

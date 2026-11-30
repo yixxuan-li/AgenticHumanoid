@@ -1,0 +1,49 @@
+{
+  "protocol_version": "1.0",
+  "name": "reach",
+  "skill_version": 2,
+  "description": "Reach a robot-start-frame wrist target",
+  "implementation": {
+    "kind": "stage_program",
+    "path": "skill.json",
+    "sha256": "bd3df7e7f9310ee0095a736c364bbfb27ee914824bf47bb601f67018dc6da6ad",
+    "schema_version": 1
+  },
+  "inputs": {},
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "episode",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "requirements": [
+    "Unitree G1 rubber hands",
+    "MuJoCo / ScaleBridge / frozen ScaleBFM",
+    "50Hz policy / 200Hz physics",
+    "calibrated initial standing pose"
+  ],
+  "preconditions": [
+    "robot_ready",
+    "collision_free_start"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 10
+  },
+  "success_criterion": "reach_probe_v1",
+  "declared_effects": [],
+  "validation": {
+    "status": "evaluated",
+    "scope": "Independent-start authored tabletop control sweep; controller probes only",
+    "acquisition_type": "authored_control_baseline",
+    "cases": 8,
+    "physics_episodes": 8,
+    "successes": 8,
+    "manipulation_validated": false,
+    "agent_learned": false,
+    "evidence": [
+      "evidence.json"
+    ]
+  }
+}

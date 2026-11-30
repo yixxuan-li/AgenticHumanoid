@@ -11,6 +11,8 @@ from .skills.schema import check
 from .skills.runtime import SkillRuntime
 from .perception.state_estimator import StateEstimator
 
+_EPISODE_SOURCE_SNAPSHOT = None
+
 
 def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
@@ -55,7 +57,14 @@ def run_episode(program, config, output, device="cuda", video=True, baseline=Non
     import mujoco
     import imageio.v2 as imageio
     from PIL import Image
+    global _EPISODE_SOURCE_SNAPSHOT
     scene_context = None
+    navigation_goals = None
+    if probe == "navigate":
+        navigation_goals = np.asarray(config.get("navigation_waypoints_xy"), dtype=float)
+        if (navigation_goals.ndim != 2 or navigation_goals.shape[1] != 2
+                or not len(navigation_goals) or not np.isfinite(navigation_goals).all()):
+            raise ValueError("Independent navigation waypoints must contain finite XY coordinates")
     task_scene = config.get("task_scene")
     if task_scene:
         from .integrations.task_scene import validate_task
@@ -78,9 +87,12 @@ def run_episode(program, config, output, device="cuda", video=True, baseline=Non
     agent = EagerBFMAgent(output, device, mode)
     provider = (ReplayProvider(agent.get_meta_data(), SOURCE / "ScaleBridge/scalebridge/data/motion/g1_29dof/squat.npz")
                 if baseline == "replay" else ReferenceProvider(agent.get_meta_data()))
-    env = OnlineEnv(agent.get_meta_data(), scene, provider, device,
-                    task_scene["robot_position"] if task_scene else (scene_context["robot_start"] if scene_context else None),
-                    task_scene["yaw"] if task_scene else 0.)
+    initial_position = task_scene["robot_position"] if task_scene else config.get("robot_position", scene_context["robot_start"] if scene_context else None)
+    initial_yaw = task_scene["yaw"] if task_scene else config.get("robot_yaw",0.)
+    if initial_position is not None and (not isinstance(initial_position,list) or len(initial_position)!=3 or not np.isfinite(initial_position).all() or not .6<=initial_position[2]<=.85):
+        raise ValueError("Initial robot pose must have finite XYZ and a 0.6..0.85m root height")
+    if not np.isfinite(initial_yaw):raise ValueError("Invalid initial robot heading")
+    env = OnlineEnv(agent.get_meta_data(), scene, provider, device, initial_position, initial_yaw)
     obs_dict = env.reset()
     simulator = env.simulator
     m, d, s = simulator.mujoco_model, simulator.mujoco_data, simulator.state
@@ -98,7 +110,9 @@ def run_episode(program, config, output, device="cuda", video=True, baseline=Non
     runtime = SkillRuntime(program, provider)
     from .integrations.task_scene import perception_workspace
     estimator = StateEstimator(config.get("observation_mode", "oracle_debug"), enabled_objects=scene_context is None or bool(task_scene),
-                               workspace=perception_workspace(task_scene) if task_scene else None)
+                               workspace=perception_workspace(task_scene) if task_scene else None,
+                               object_geometry=task_scene.get("object_geometry") if task_scene else None,
+                               waypoints=len(task_scene.get("waypoints",[])) if task_scene else 0)
     if scene_context and not task_scene:
         from .evaluation.control import ControlEvaluator
         evaluator = ControlEvaluator(m,d)
@@ -106,9 +120,14 @@ def run_episode(program, config, output, device="cuda", video=True, baseline=Non
         evaluator = Evaluator(m, d, minimum_height=.20 if baseline == "replay" else .4,
                               **({"support_height":task_scene["support_height"],
                                   "floor_geoms":["env_floor", "env_floor_main__slab"],
-                                  "distractors":["env_distractor_0", "env_distractor_1"]} if task_scene else {}))
+                                  "distractors":[f"env_distractor_{i}" for i in range(len(task_scene.get("distractors",[{},{}])))],
+                                  "waypoints":[f"env_waypoint_{i+1}" for i in range(len(task_scene.get("waypoints",[])))]} if task_scene else {}))
+    if _EPISODE_SOURCE_SNAPSHOT is None:
+        _EPISODE_SOURCE_SNAPSHOT = source_hashes()
     manifest = {"schema_version": 1, "implementation": "ScaleBridge BaseEnv + BFMAgent.get_action + upstream eager export wrapper",
-                "upstream_commit": UPSTREAM_COMMIT, "project_commit": revision(), "source_hashes": source_hashes(),
+                "upstream_commit": UPSTREAM_COMMIT, "project_commit": revision(), "source_hashes": _EPISODE_SOURCE_SNAPSHOT,
+                "source_hashes_semantics": "Frozen at first episode manifest in this process; imported physics modules are not reloaded",
+                "source_snapshot_sha256": canonical_hash(_EPISODE_SOURCE_SNAPSHOT),
                 "checkpoint_sha256": agent.loader.checkpoint_sha256, "metadata_sha256": agent.loader.metadata_sha256,
                 "scene_sha256": digest(scene), "skill_sha256": canonical_hash(program), "config": config,
                 "policy_backend": "upstream_eager_pytorch", "tensorrt_artifact_executed": False,
@@ -132,7 +151,10 @@ def run_episode(program, config, output, device="cuda", video=True, baseline=Non
     observations = (output / "observations.jsonl").open("w")
     (output / "frames").mkdir()
     try:
-        camera = OnboardCamera(m, object_bodies={} if scene_context and not task_scene else None)
+        object_bodies = {} if scene_context and not task_scene else {"object":"env_cube","target":"env_target"}
+        if task_scene:
+            object_bodies.update({f"waypoint_{i+1}":f"env_waypoint_{i+1}" for i in range(len(task_scene.get("waypoints",[])))})
+        camera = OnboardCamera(m, object_bodies=object_bodies)
         if video:
             onboard_writer = imageio.get_writer(output / "onboard.mp4", fps=10)
             review_writer = imageio.get_writer(output / "overview.mp4", fps=10)
@@ -157,7 +179,7 @@ def run_episode(program, config, output, device="cuda", video=True, baseline=Non
                     onboard_writer.append_data(observation.rgb)
                     cam = mujoco.MjvCamera()
                     cam.lookat[:] = provider.frame_origin + provider.frame_rotation @ np.array([.35, -.02, .70])
-                    cam.distance, cam.azimuth, cam.elevation = 2.2, 135+np.degrees(task_scene["yaw"] if task_scene else 0.), -20
+                    cam.distance, cam.azimuth, cam.elevation = 2.2, 135+np.degrees(initial_yaw), -20
                     renderer.update_scene(d, camera=cam)
                     review_writer.append_data(renderer.render())
             if not baseline:
@@ -205,7 +227,7 @@ def run_episode(program, config, output, device="cuda", video=True, baseline=Non
             metrics["manipulation_success"] = None
             metrics["success"] = bool(not metrics["fallen"] and metrics["root_tracking_mean_m"] < .15)
         if probe:
-            if probe not in {"stand", "reach", "height"}:
+            if probe not in {"stand", "reach", "height", "turn", "orient", "navigate"}:
                 raise ValueError("Unknown controller probe")
             actual = np.asarray(body_positions)
             commanded = np.asarray(refs)[:,0]
@@ -214,9 +236,40 @@ def run_episode(program, config, output, device="cuda", video=True, baseline=Non
                            "root_height_range_m": float(np.ptp(actual[:,0,2])),
                            "root_reference_height_range_m": float(np.ptp(commanded[:,0,2])),
                            "final_root_error_m": float(np.linalg.norm(actual[-1,0]-commanded[-1,0]))}
+            root_rotation=Rotation.from_quat(d.xquat[m.body("pelvis").id],scalar_first=True)
+            root_target=Rotation.from_quat(np.asarray(ref_quat)[-1,0,0],scalar_first=True)
+            initial_rotation=Rotation.from_quat(np.asarray(states)[0,3:7],scalar_first=True)
+            diagnostics["final_root_orientation_error_rad"]=float((root_target.inv()*root_rotation).magnitude())
+            diagnostics["root_heading_change_rad"]=float((initial_rotation.inv()*root_rotation).as_euler('xyz')[2])
+            if probe == "orient":
+                pelvis = d.xpos[m.body("pelvis").id]
+                landmark = d.xpos[m.body("env_target").id]
+                delta = landmark[:2] - pelvis[:2]
+                forward = root_rotation.apply([1., 0., 0.])[:2]
+                error = np.arctan2(forward[0]*delta[1]-forward[1]*delta[0], forward @ delta)
+                diagnostics["landmark_heading_error_rad"] = float(abs(error))
+                diagnostics["root_horizontal_drift_m"] = float(np.linalg.norm(actual[-1,0,:2] - actual[0,0,:2]))
+                diagnostics["landmark_heading_achieved"] = bool(abs(error) < .12 and diagnostics["root_horizontal_drift_m"] < .10)
+            if probe == "navigate":
+                goals = navigation_goals
+                root_xy = actual[:, 0, :2]
+                first = 0
+                for point in root_xy:
+                    if first < len(goals) and np.linalg.norm(point - goals[first]) < .15:
+                        first += 1
+                stationary_window = root_xy[np.asarray(times) >= times[-1] - 1.]
+                terminal_error = np.linalg.norm(stationary_window - goals[-1], axis=1)
+                diagnostics.update(waypoints_reached=first, waypoint_count=len(goals),
+                                   final_goal_error_m=float(terminal_error[-1]),
+                                   navigation_achieved=bool(first == len(goals) and np.max(terminal_error) < .15
+                                                            and runtime.outcome == "completed"))
             criterion = {"stand": diagnostics["final_root_error_m"] < .10,
                          "reach": diagnostics["final_hand_error_m"] < .06 and diagnostics["hand_displacement_m"] > .1,
-                         "height": diagnostics["root_height_range_m"] > .025 and diagnostics["final_root_error_m"] < .10}[probe]
+                         "height": diagnostics["root_height_range_m"] > .025 and diagnostics["final_root_error_m"] < .10,
+                         "turn": diagnostics["final_root_orientation_error_rad"] < .15 and abs(diagnostics["root_heading_change_rad"]) > .15 and diagnostics["final_root_error_m"] < .10,
+                         "orient": diagnostics.get("landmark_heading_achieved", False) and runtime.outcome == "completed"
+                                   and not any(e.get("event") == "stage_timeout" for e in runtime.events),
+                         "navigate": diagnostics.get("navigation_achieved", False)}[probe]
             metrics["manipulation_success"] = None
             metrics["probe"] = probe
             metrics["probe_diagnostics"] = diagnostics

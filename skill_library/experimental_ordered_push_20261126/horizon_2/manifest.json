@@ -1,0 +1,50 @@
+{
+  "status": "unvalidated_baseline",
+  "observation_mode": "onboard_vision",
+  "task": "Push the known red upright object through 2 ordered regions: cyan waypoint_1, then green target. Entire footprint must remain in each region at least 0.2s in order; final region and >=10cm hand clearance must hold 1s. Continuous physics, no resets. No falls, forbidden table/body contacts or >2cm distractor motion. The initializer transfers a selected single-goal contact sequence and authors small root advances to test reachability; the advances and composition are unvalidated. Reobserve object/next goal after any body movement. Use only declared sensing, motion and finite recovery tools; no oracle poses.",
+  "simulator": "MuJoCo / ScaleBridge / frozen ScaleBFM",
+  "reconstruction_scene": false,
+  "perception_assumptions": "Known authored upright box/cylinder geometry and colored markers; simulated RGB-D camera",
+  "episode_seconds": 54,
+  "selected_snapshot": "6eaac9a23bc58a3b4c3da53a38ff6816776d60eb33e78413dc06d2b3245f5e66",
+  "skill_sha256": "235f04853a8a4ac7821056990a44796d9595825a8e51eea4edd695f58e11de21",
+  "initial_skill_sha256": "235f04853a8a4ac7821056990a44796d9595825a8e51eea4edd695f58e11de21",
+  "acquisition_type": "parameter_refinement",
+  "experiment_directory": "outputs/robustness_20261125/long_transfer/horizon_2/exploration",
+  "episodes": 24,
+  "new_skill_selected": false,
+  "api_calls": 2,
+  "tokens": 126802,
+  "uses_online_pose_targets": true,
+  "frozen_test": {
+    "frozen_snapshot": "6eaac9a23bc58a3b4c3da53a38ff6816776d60eb33e78413dc06d2b3245f5e66",
+    "successes": 0,
+    "episodes": 6,
+    "used_for_tuning": false
+  },
+  "candidates": [
+    {
+      "proposal": "proposal_00",
+      "program_sha256": "845dcc40610d8172c80487eb0a2a6cedfa86147fe53308fa350e3b9afcc5e909",
+      "decision": {
+        "accepted": false,
+        "reason": "no_success_improvement",
+        "baseline_successes": 0,
+        "candidate_successes": 0,
+        "episodes": 4
+      }
+    },
+    {
+      "proposal": "proposal_01",
+      "program_sha256": "ddefb71067954b83ea52dbfcb5337b2889245f0f8cb6d57b5a349c4cdabf5503",
+      "decision": {
+        "accepted": false,
+        "reason": "no_success_improvement",
+        "baseline_successes": 0,
+        "candidate_successes": 0,
+        "episodes": 4
+      }
+    }
+  ],
+  "symbolic_rules_validated": false
+}
