@@ -1,0 +1,26 @@
+{
+  "id": "reuse_ordered_stow_0",
+  "cohort": "skill_reuse",
+  "scene": "japanese_modern",
+  "family": "ordered_stow",
+  "success": false,
+  "safe": true,
+  "subgoals": {
+    "cube": {},
+    "cube2": {
+      "grasp": 13.92,
+      "lift": 16.42,
+      "carry": 18.52,
+      "release": 23.0,
+      "stabilize": 24.78
+    }
+  },
+  "operators": [
+    "pick",
+    "place",
+    "pick"
+  ],
+  "first_failure": "grasp",
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/reuse_ordered_stow_0/metrics.json",
+  "metrics_sha256": "c75e6d9fb1e93f2021d8cc84fc9f4ba262126f8787a5535c4133fbe339f9ab40"
+}

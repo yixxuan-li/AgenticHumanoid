@@ -1,0 +1,24 @@
+{
+  "id": "urban_1",
+  "cohort": "same_task_unseen",
+  "scene": "urban",
+  "family": "transfer",
+  "success": true,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 14.120000000000001,
+      "lift": 16.36,
+      "carry": 18.400000000000002,
+      "release": 24.68,
+      "stabilize": 25.42
+    }
+  },
+  "operators": [
+    "pick",
+    "place"
+  ],
+  "first_failure": null,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v2/urban_1/metrics.json",
+  "metrics_sha256": "bbfdb22acea197bc0ae13f722764faf6c24a3e81cc40c0c7b70a1eae1c0e7c02"
+}

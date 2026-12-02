@@ -1,0 +1,17 @@
+{
+  "id": "urban_1",
+  "cohort": "same_task_unseen",
+  "scene": "urban",
+  "family": "transfer",
+  "success": false,
+  "safe": true,
+  "subgoals": {
+    "cube": {}
+  },
+  "operators": [
+    "pick"
+  ],
+  "first_failure": "grasp",
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/urban_1/metrics.json",
+  "metrics_sha256": "39be9cc12e53775ffa784d96da33bac361da7465a2e579295bf56b1bf600280d"
+}

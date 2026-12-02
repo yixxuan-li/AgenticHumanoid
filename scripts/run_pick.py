@@ -30,16 +30,127 @@ def main():
     p.add_argument('--slow-grasp',action='store_true')
     p.add_argument('--pose-servo',action='store_true',help='Integral task-space correction through BFM references, using simulator body state')
     p.add_argument('--settled-root-height',type=float,default=.78)
-    args=p.parse_args();torch.set_num_threads(2);source=Path('vendor/ScaleBFM');out=Path('outputs/controller/pick')/args.run_name;out.mkdir(parents=True,exist_ok=True)
-    robotdir=source/'ScaleBridge/scalebridge/data/robot/g1_29dof';policy=ScaleBFM(source,Path('checkpoints/scalebfm_m.pt'),Path('checkpoints/scalebfm_m_metadata.json'),robotdir/'g1_29dof.xml',out,device=args.device)
-    m=build_robot_scene(robotdir/'g1_29dof_dex3.xml',args.scene,out/'g1_dex3_scene.xml');d=mujoco.MjData(m);state=RobotState(m,policy.metadata)
-    rootqa=state.root_qadr;rootva=state.root_vadr;heading=Rotation.from_euler('z',math.pi/2)
+    p.add_argument('--transfer',action='store_true',help='Use the screened Japanese modern transfer workcell')
+    p.add_argument('--splats',type=Path,help='Use head-mounted Warp RGB-D to localize both transfer markers')
+    p.add_argument('--warp-physics',action='store_true',help='Step the same Warp world used by the head camera')
+    p.add_argument('--transfer-program',type=Path,help='JSON program containing bounded pick and place actions')
+    p.add_argument('--source-offset',type=float,nargs=2,default=(0.,0.),metavar=('X','Y'))
+    p.add_argument('--destination-offset',type=float,nargs=2,default=(0.,0.),metavar=('X','Y'))
+    p.add_argument('--hide-marker',choices=('block','destination'))
+    p.add_argument('--empty-grasp',action='store_true',help='Keep the hand open for the held-object contrast')
+    p.add_argument('--structured-task',type=Path)
+    p.add_argument('--knowledge',type=Path)
+    p.add_argument('--workcell',type=Path,help='Screened workcell JSON for the selected scene')
+    p.add_argument('--workcell-index',type=int,default=0)
+    p.add_argument('--checkpoint-dir',type=Path,default=Path('checkpoints'))
+    p.add_argument('--diagnostic-reverse',action='store_true',help='Reverse the order of a raw two-object trial')
+    p.add_argument('--family',choices=('transfer','sort','ordered_stow','cross_workcell'),default='transfer')
+    args=p.parse_args();torch.set_num_threads(2);source=Path(__file__).resolve().parents[1]/'vendor/ScaleBFM';out=Path('outputs/controller/pick')/args.run_name;out.mkdir(parents=True,exist_ok=True)
+    if args.splats and not args.transfer:
+        p.error('--splats requires --transfer')
+    if args.warp_physics and not args.splats:
+        p.error('--warp-physics requires --splats')
+    if bool(args.structured_task) != bool(args.knowledge) or (
+            args.structured_task and not (args.transfer_program and args.splats)):
+        p.error('Structured execution requires a task, knowledge, transfer program and head RGB-D')
+    diagnostic_sequence=args.family in ('sort','ordered_stow') and not args.structured_task
+    if diagnostic_sequence and not (args.transfer and args.splats and args.transfer_program):
+        p.error('Multi-object diagnostics require head RGB-D and a transfer program')
+    if args.diagnostic_reverse and not diagnostic_sequence:
+        p.error('Diagnostic order applies to raw two-object trials')
+    cross_workcell=args.family=='cross_workcell'
+    if cross_workcell and not (args.transfer and args.splats):
+        p.error('Cross-workcell execution requires head RGB-D')
+    program=None
+    if args.transfer_program:
+        if not args.transfer:
+            p.error('--transfer-program requires --transfer')
+        from humanoid_skill_lab.skills.dex3_transfer import check_program
+        program=check_program(json.loads(args.transfer_program.read_text()))
+        if program['pick'] is not None:
+            pick=program['pick']
+            args.wrist_forward_offset=pick['forward_offset_m']
+            args.wrist_height_offset=pick['height_offset_m']
+            args.wrist_lateral_offset=pick['lateral_offset_m']
+        args.slow_grasp=True
+        args.pose_servo=True
+    enable_pick=program is None or program['pick'] is not None
+    enable_place=program is None or program['place'] is not None
+    sequenced=bool(args.structured_task or diagnostic_sequence)
+    dispatch_pick=enable_pick and not sequenced
+    dispatch_place=enable_place and not sequenced
+    dispatch_walk=cross_workcell and not args.structured_task
+    walk_duration=0.
+    walk_seconds=0.
+    lift_height=program['pick']['lift_m'] if program and enable_pick else .18
+    place_clearance=program['place']['release_clearance_m'] if program and enable_place else .027
+    place_lateral=program['place']['lateral_adjustment_m'] if program and enable_place else 0.
+    carry_seconds=program['place']['carry_seconds'] if program and enable_place else 3.
+    surface_fit=bool(program and enable_pick and program['pick'].get('surface_fit'))
+    retry=program['pick'].get('contact_retry') if program and enable_pick else None
+    if retry and not args.splats:
+        p.error('Contact retry requires fresh head RGB-D localization')
+    configure=None
+    yaw=math.pi/2
+    if args.transfer:
+        from humanoid_skill_lab.integrations.dex3_layout import (
+            WORKCELL_SEPARATION_M,add_workcell,screen_held_route,workpieces,
+        )
+        if args.navigate_first:
+            p.error('--transfer starts in the workcell')
+        if args.workcell:
+            workcell=json.loads(args.workcell.read_text())
+            if workcell['scene_fingerprint']!=scene_fingerprint(args.scene.parent)['sha256']:
+                p.error('Workcell fingerprint does not match the scene')
+            if workcell['status']!='ready' or not 0<=args.workcell_index<len(workcell['selected']):
+                p.error('Workcell screening found no cleared starts')
+            placement=workcell['selected'][args.workcell_index]
+            args.root_x,args.root_y,args.root_height=placement['position']
+            yaw=placement['yaw']
+        else:
+            args.root_x,args.root_y=5.16,.88
+        workcell_origin=np.array([args.root_x,args.root_y,0])
+        table_rotation=Rotation.from_euler('z',yaw-math.pi/2)
+        if cross_workcell:
+            scene_manifest=json.loads((args.scene.parent/'manifest.json').read_text())
+            route_clearance=screen_held_route(args.scene,scene_manifest,workcell_origin,table_rotation)
+            walk_delta=table_rotation.apply([WORKCELL_SEPARATION_M,0,0])
+            carry=program.get('carry') if program else None
+            if args.structured_task and carry is None:
+                p.error('Cross-workcell planning requires a versioned carry action')
+            carry=carry or {'speed_m_s':.12,'settle_seconds':2.}
+            walk_seconds=WORKCELL_SEPARATION_M/carry['speed_m_s']
+            walk_duration=walk_seconds+carry['settle_seconds']
+            args.slow_grasp=True
+            args.pose_servo=True
+        else:
+            walk_delta=np.zeros(3)
+        base_goal=workcell_origin[:2]+walk_delta[:2] if cross_workcell else None
+        if not np.isfinite([*args.source_offset,*args.destination_offset]).all() or max(
+                abs(value) for value in (*args.source_offset,*args.destination_offset))>.035:
+            p.error('Workcell offsets are limited to 3.5 cm per axis')
+        pieces=workpieces(workcell_origin,table_rotation,args.source_offset,args.destination_offset,args.family)
+        active=pieces[0]
+        destination=active.destination
+        args.block_x,args.block_y=active.source[:2]
+        minimum_seconds=25.+carry_seconds+walk_duration if enable_place else 19.+walk_duration
+        args.seconds=max(args.seconds,minimum_seconds)
+        def configure(spec):
+            add_workcell(spec,pieces,workcell_origin,table_rotation,args.family,args.hide_marker)
+    robotdir=source/'ScaleBridge/scalebridge/data/robot/g1_29dof';policy=ScaleBFM(source,args.checkpoint_dir/'scalebfm_m.pt',args.checkpoint_dir/'scalebfm_m_metadata.json',robotdir/'g1_29dof.xml',out,device=args.device)
+    m=build_robot_scene(robotdir/'g1_29dof_dex3.xml',args.scene,out/'g1_dex3_scene.xml',head_camera=True,configure=configure);d=mujoco.MjData(m);state=RobotState(m,policy.metadata)
+    rootqa=state.root_qadr;rootva=state.root_vadr;heading=Rotation.from_euler('z',yaw)
     manifest=json.loads((args.scene.parent/'manifest.json').read_text())
     startroot=[*manifest['navigation']['start'],.76] if args.navigate_first else [args.root_x,args.root_y,args.root_height]
     startquat=[1,0,0,0] if args.navigate_first else heading.as_quat(scalar_first=True)
     d.qpos[rootqa:rootqa+3]=startroot;d.qpos[rootqa+3:rootqa+7]=startquat;d.qpos[state.qadr]=policy.metadata['default_dof_pos']
     blockjoint=m.joint('env_test_block_free').id;blockqa=m.jnt_qposadr[blockjoint];blockid=m.body('env_test_block').id
-    d.qpos[blockqa:blockqa+3]=[args.block_x,args.block_y,.766];d.qpos[blockqa+3:blockqa+7]=[1,0,0,0]
+    d.qpos[blockqa:blockqa+3]=[args.block_x,args.block_y,.716 if args.transfer else .766];d.qpos[blockqa+3:blockqa+7]=[1,0,0,0]
+    if args.transfer:
+        for item in pieces:
+            address=m.jnt_qposadr[m.joint(item.joint).id]
+            d.qpos[address:address+3]=item.source
+            d.qpos[address+3:address+7]=[1,0,0,0]
     # Explicit finger indexing; adding hand joints does not shift the BFM channels.
     fingerjoints=[i for i in range(m.njnt) if (m.joint(i).name or '').startswith(('left_hand_','right_hand_'))]
     fingers={m.joint(j).name:j for j in fingerjoints};actuators={int(m.actuator_trnid[i,0]):i for i in range(m.nu)}
@@ -48,8 +159,40 @@ def main():
     wristidx=policy.metadata['selected_body_names'].index('right_wrist_yaw_link');wristid=m.body('right_wrist_yaw_link').id
     # Right palm faces down, with the fingers extending toward +Y.
     grasp_rotation=Rotation.from_matrix(np.array([[0,0,-1],[1,0,0],[0,-1,0]]))
+    if args.transfer:
+        grasp_rotation=table_rotation*grasp_rotation
     slerp=Slerp([0,1],Rotation.from_quat(np.array([initial_quat[wristidx],grasp_rotation.as_quat(scalar_first=True)]),scalar_first=True))
-    grasp_wrist=initial_prop+np.array([args.wrist_lateral_offset,-args.wrist_forward_offset,args.wrist_height_offset]);pregrasp=grasp_wrist+[0,0,.12]
+    grasp_offset=np.array([args.wrist_lateral_offset,-args.wrist_forward_offset,args.wrist_height_offset])
+    if args.transfer:
+        grasp_offset=table_rotation.apply(grasp_offset)
+    grasp_wrist=initial_prop+grasp_offset
+    attempt_offset=grasp_offset.copy()
+    retry_events=[]
+    retry_ticks=0
+    attempted_retry=False
+    retry_delay=750
+    camera=None
+    visual_observations=[]
+    cycle_start=0
+    if args.transfer:
+        place_offset=grasp_offset+table_rotation.apply([place_lateral,0,place_clearance])
+        place_wrist=destination+place_offset
+        body_ids={item.name:m.body(item.body).id for item in pieces}
+        goal_ids={item.name:m.geom(item.pad_geom).id for item in pieces}
+        velocity_ids={item.name:m.jnt_dofadr[m.joint(item.joint).id] for item in pieces}
+        by_body={body:name for name,body in body_ids.items()}
+        samples={item.name:{key:[] for key in ('position','base_xy','hand_contact','thumb_contact',
+                                              'destination_contact','speed','angular_speed','collision')}
+                 for item in pieces}
+    if args.splats:
+        from PIL import Image
+        from humanoid_skill_lab.perception.dex3_workcell import locate_marker
+        from humanoid_skill_lab.perception.warp_scene import WarpSceneCamera, registered_splats
+        camera=WarpSceneCamera(m,d,'head_rgbd',registered_splats(args.splats,manifest['worldlabs_native_to_sim']),
+                               rgb_groups=(0,1,2),depth_groups=(0,1,2,5),
+                               contact_capacity=256 if args.warp_physics else None,
+                               constraint_capacity=1024 if args.warp_physics else None)
+        grasp_wrist=place_wrist=None
     path=None;pick_start=0.;navigation_error=None;navigation_success=not args.navigate_first;pick_initialized=not args.navigate_first
     nav_initial_pos=initial_pos.copy();nav_initial_quat=initial_quat.copy()
     if args.navigate_first:
@@ -66,6 +209,11 @@ def main():
             if bid<0:continue
             a=m.body_geomadr[bid];m.geom_rgba[a:a+m.body_geomnum[bid],3]=0
         renderer=mujoco.Renderer(m,height=600,width=800)
+    def walk_shift(t):
+        if not dispatch_walk:
+            return np.zeros(3)
+        return walk_delta*np.clip((t-17.)/walk_seconds,0,1)
+
     def targets(t):
         if args.navigate_first and (t<pick_start or not pick_initialized):
             distance=min(max(0,t-2)*args.navigation_speed,arc[-1]);xy=np.array([np.interp(distance,arc,path[:,j]) for j in range(2)])
@@ -77,19 +225,133 @@ def main():
             pos[0,2]=.76+np.clip((t-navigation_end)/2.,0,1)*(args.root_height-.76)
             quat=(Rotation.from_euler('z',yaw)*Rotation.from_quat(nav_initial_quat,scalar_first=True)).as_quat(scalar_first=True)
             return pos,quat,0.,0
-        t-=pick_start
+        t-=pick_start+(cycle_start+retry_ticks)*.02
         pos=initial_pos.copy();quat=initial_quat.copy()
-        if t<2:return pos,quat,0.,0
+        if t<2 or not dispatch_pick or grasp_wrist is None:return pos,quat,0.,0
+        pregrasp=grasp_wrist+[0,0,.12]
         reach_end,hold_end,descend_end,close_end=(7.,9.,12.,14.) if args.slow_grasp else (5.,5.,7.,9.)
         blend=np.clip((t-2)/(reach_end-2),0,1);pos[wristidx]=(1-blend)*initial_pos[wristidx]+blend*pregrasp
         quat[wristidx]=slerp([blend]).as_quat(scalar_first=True)[0]
         if t>hold_end:pos[wristidx]=pregrasp+np.clip((t-hold_end)/(descend_end-hold_end),0,1)*(grasp_wrist-pregrasp)
         close=float(np.clip((t-descend_end)/(close_end-descend_end),0,1))
-        if t>close_end:pos[wristidx]=grasp_wrist+[0,0,.18*np.clip((t-close_end)/3,0,1)]
+        if t>close_end:pos[wristidx]=grasp_wrist+[0,0,lift_height*np.clip((t-close_end)/3,0,1)]
+        pos+=walk_shift(t)
+        if args.transfer and dispatch_place and place_wrist is not None:
+            carry_start=close_end+3+walk_duration
+            approach_seconds=min(.5,carry_seconds) if cross_workcell else carry_seconds
+            carry=float(np.clip((t-carry_start)/approach_seconds,0,1))
+            carry_end=carry_start+approach_seconds
+            lowering_seconds=1.25 if cross_workcell else 2.
+            if t>carry_start:
+                hover=(grasp_wrist+walk_delta)*(1-carry)+place_wrist*carry
+                pos[wristidx]=hover+[0,0,lift_height*(1-np.clip((t-carry_end)/lowering_seconds,0,1))]
+            release_start=carry_end+lowering_seconds
+            release_duration=.6 if cross_workcell else 1.5
+            release=float(np.clip((t-release_start)/release_duration,0,1))
+            close*=1-release
+            if cross_workcell:
+                retreat=np.clip((t-release_start-.24)/1.3,0,1)
+                pos[wristidx]+=table_rotation.apply([0,-.055,.14])*retreat
+            else:
+                pos[wristidx,2]+=.13*np.clip((t-release_start-1.5)/2,0,1)
         return pos,quat,close,2
-    try:
-        for step in range(int((args.seconds+pick_start)/.02)):
+    def simulate():
+        nonlocal initial_pos,initial_quat,navigation_error,navigation_success,pick_initialized,slerp
+        nonlocal root_correction,wrist_correction,grasp_wrist,place_wrist
+        nonlocal max_prop_height,contact_frames,lift_contact_frames,fall
+        nonlocal retry_ticks,attempted_retry,attempt_offset
+        pad_observations=[]
+        grip_offsets=[]
+        cube_surfaces={}
+        pad_surfaces={}
+        cycles=len(pieces) if args.transfer else 1
+        nominal_steps=round(args.seconds/.02)
+        for step in range(round((args.seconds*cycles+pick_start)/.02)+(cycles*retry_delay if retry else 0)):
             t=step*.02
+            tick=step-cycle_start-retry_ticks
+            if retry and tick>=nominal_steps:
+                break
+            elapsed=tick*.02
+            if (retry and not attempted_retry and not args.empty_grasp and dispatch_pick
+                    and grasp_wrist is not None and tick==850
+                    and not all(samples[active.name]['thumb_contact'][-6:])):
+                attempted_retry=True
+                retry_ticks=retry_delay
+                tick-=retry_delay
+                elapsed=tick*.02
+                initial_pos[wristidx]=d.xpos[wristid]
+                initial_quat[wristidx]=d.xquat[wristid]
+                slerp=Slerp([0,1], Rotation.from_quat(
+                    [initial_quat[wristidx],grasp_rotation.as_quat(scalar_first=True)], scalar_first=True))
+                wrist_correction=np.zeros(3)
+                attempt_offset=grasp_offset+table_rotation.apply(
+                    [0,-retry['setback_delta_m'],retry['height_delta_m']])
+                cube_surfaces.pop(active.name,None)
+                grasp_wrist=None
+                retry_events.append({'object':active.name,'time_s':t,'reason':'lost_opposed_contact'})
+            elif (retry and attempted_retry and tick==850 and not sequenced
+                  and not all(samples[active.name]['thumb_contact'][-6:])):
+                break
+            closing_start=9. if args.slow_grasp else 5.
+            approaching=elapsed<closing_start and tick%15==0
+            transporting=args.transfer and enable_place and (17. if args.slow_grasp else 12.)<=elapsed<21.+walk_duration and step%30==0
+            boundary=sequenced and tick in (849,nominal_steps-1)
+            if camera and (approaching or transporting or boundary):
+                if not args.warp_physics:
+                    camera.update_kinematics(d)
+                rgb,depth=camera.render()
+                view=d.camera('head_rgbd')
+                marker_origins={marker:workcell_origin+offset
+                                for item in pieces for marker,offset in (
+                                    (item.block_marker,walk_shift(elapsed)),(item.pad_marker,walk_delta))}
+                points={marker:locate_marker(rgb,depth,view.xpos,view.xmat,m.cam_fovy[camera.camera],marker,
+                                             workcell=(origin,table_rotation))
+                        for marker,origin in marker_origins.items()}
+                if approaching and points[active.block_marker] is not None:
+                    block_point=points[active.block_marker]
+                    if surface_fit:
+                        fitted=locate_marker(rgb,depth,view.xpos,view.xmat,m.cam_fovy[camera.camera],
+                                             active.block_marker,workcell=(workcell_origin,table_rotation),
+                                             resting_cube=True)
+                        if fitted is not None:
+                            cube_surfaces.setdefault(active.name,[]).append(fitted)
+                        recent=cube_surfaces.get(active.name,[])[-5:]
+                        block_point=np.median(recent,axis=0) if recent else None
+                    if block_point is not None:
+                        grasp_wrist=block_point+attempt_offset-[0,0,.025]
+                if points[active.pad_marker] is not None and elapsed<18.+walk_duration:
+                    if cross_workcell:
+                        fitted=locate_marker(rgb,depth,view.xpos,view.xmat,m.cam_fovy[camera.camera],active.pad_marker,
+                                             workcell=(workcell_origin+walk_delta,table_rotation),full_pad=True)
+                        if fitted is not None:
+                            pad_observations.append(fitted)
+                    else:
+                        point=points[active.pad_marker]
+                        if surface_fit:
+                            fitted=locate_marker(rgb,depth,view.xpos,view.xmat,m.cam_fovy[camera.camera],
+                                                 active.pad_marker,workcell=(workcell_origin,table_rotation),
+                                                 full_pad=True)
+                            if fitted is not None:
+                                pad_surfaces.setdefault(active.name,[]).append(fitted)
+                            recent=pad_surfaces.get(active.name,[])[-5:]
+                            point=np.median(recent,axis=0) if recent else None
+                        if point is not None:
+                            candidate=point+place_offset
+                            if approaching or place_wrist is None or np.linalg.norm(candidate-place_wrist)<.025:
+                                place_wrist=candidate
+                if cross_workcell and 17.+walk_seconds-.9<=elapsed<=17.+walk_duration:
+                    block=points[active.block_marker]
+                    if block is not None:
+                        wrist_to_block=d.xpos[wristid]-(block-[0,0,.025])
+                        if np.linalg.norm(wrist_to_block-grasp_offset)<.09:
+                            grip_offsets.append(wrist_to_block)
+                if cross_workcell and pad_observations:
+                    pad=np.median(pad_observations[-5:],axis=0)
+                    held_offset=np.median(grip_offsets[-3:],axis=0) if grip_offsets else grasp_offset
+                    place_wrist=pad+held_offset+table_rotation.apply([place_lateral,0,place_clearance])
+                visual_observations.append(dict(time_s=t,**{key:value.tolist() if value is not None else None for key,value in points.items()}))
+                Image.fromarray(rgb).save(out/f'head_{step:04d}.png')
+                np.save(out/f'head_{step:04d}_depth_m.npy',depth)
             if args.navigate_first and t>=pick_start and not pick_initialized:
                 navigation_error=float(np.linalg.norm(d.qpos[rootqa:rootqa+2]-path[-1]));navigation_success=navigation_error<.15
                 if not navigation_success:break
@@ -102,27 +364,61 @@ def main():
             future=[targets(t+k*.02) for k in policy.metadata['future_idx']]
             futurepos=np.array([x[0] for x in future]);futurequat=np.array([x[1] for x in future])
             if args.pose_servo and t>=pick_start:
-                root_error=np.array([args.root_x,args.root_y,args.settled_root_height])-rp
+                root_error=np.array([args.root_x,args.root_y,args.settled_root_height])+walk_shift(elapsed)-rp
                 root_correction=np.clip(root_correction+.6*root_error*.02,-.10,.10)
                 futurepos[:,0]+=root_correction
                 reach_end=7. if args.slow_grasp else 5.
-                if t-pick_start>reach_end+.25:
+                if elapsed-pick_start>reach_end+.25:
                     wrist_error=pos[wristidx]-d.xpos[wristid]
                     wrist_correction=np.clip(wrist_correction+.8*wrist_error*.02,-.10,.10)
                     futurepos[:,wristidx]+=wrist_correction
                 servo_rows.append(np.r_[t,root_correction,wrist_correction])
             localpos=rr.inv().apply((futurepos-rp).reshape(-1,3)).reshape(futurepos.shape);localquat=(rr.inv()*Rotation.from_quat(futurequat.reshape(-1,4),scalar_first=True)).as_quat(scalar_first=True).reshape(futurequat.shape)
             target,_=policy.act(d.qpos[rootqa+3:rootqa+7],d.qvel[rootva+3:rootva+6],d.qpos[state.qadr],d.qvel[state.vadr],localpos,localquat,mode)
-            current_parts=set()
+            current_parts=set();collision=0.
+            if args.transfer:
+                hand_parts={item.name:set() for item in pieces}
+                destination_contacts={item.name:False for item in pieces}
             for _ in range(4):
                 state.apply_pd(d,target)
                 for name,j in fingers.items():
-                    a=actuators[j];q=m.jnt_qposadr[j];v=m.jnt_dofadr[j];goal=desired_closed.get(name,0)*close
+                    finger_close=close
+                    if cross_workcell and dispatch_place and ('middle' in name or 'index' in name):
+                        release_at=17.+walk_duration+min(.5,carry_seconds)+1.25
+                        if elapsed>=release_at:
+                            finger_close=max(close,1.-np.clip((elapsed-release_at-.8)/.6,0,1))
+                    a=actuators[j];q=m.jnt_qposadr[j];v=m.jnt_dofadr[j];goal=desired_closed.get(name,0)*finger_close
+                    if args.empty_grasp and elapsed<17.:
+                        goal=0.
                     torque=6*(goal-d.qpos[q])-.15*d.qvel[v];lo,hi=m.actuator_ctrlrange[a];d.ctrl[a]=np.clip(torque,lo,hi)
-                mujoco.mj_step(m,d)
+                if args.warp_physics:
+                    camera.data.ctrl.assign(d.ctrl.astype(np.float32)[None])
+                    camera.mjw.step(camera.model,camera.data)
+                    camera.mjw.get_data_into(d,m,camera.data)
+                else:
+                    mujoco.mj_step(m,d)
                 for ci,c in enumerate(d.contact):
-                    bodies=[m.geom_bodyid[c.geom1],m.geom_bodyid[c.geom2]]
+                    bodies=[m.geom_bodyid[geom] for geom in c.geom]
                     body_names=[m.body(b).name or '' for b in bodies]
+                    if args.transfer:
+                        mujoco.mj_contactForce(m,d,ci,force)
+                        for index,body in enumerate(bodies):
+                            if body not in by_body:
+                                continue
+                            item_name=by_body[body]
+                            if goal_ids[item_name] in c.geom and force[0]>.05:
+                                destination_contacts[item_name]=True
+                            other_name=body_names[1-index]
+                            if other_name.startswith(('right_hand_','left_hand_')) and force[0]>.05:
+                                hand_parts[item_name].add(other_name)
+                        scene_pair=[b==0 or name.startswith('env_') for b,name in zip(bodies,body_names)]
+                        if scene_pair[0]!=scene_pair[1]:
+                            robot_body=body_names[scene_pair.index(False)]
+                            scene_geom=m.geom(c.geom[scene_pair.index(True)]).name
+                            allowed_floor=scene_geom.startswith('env_floor') and 'ankle_roll' in robot_body
+                            allowed_grasp=body_ids[active.name] in bodies and robot_body.startswith('right_hand_')
+                            if not (allowed_floor or allowed_grasp):
+                                collision=max(collision,float(force[0]))
                     env=[name for name in body_names if name.startswith('env_')]
                     if len(env)==1 and not env[0].startswith('env_floor') and env[0]!='env_test_block':
                         mujoco.mj_contactForce(m,d,ci,force)
@@ -130,23 +426,119 @@ def main():
                             phase='navigation' if t<pick_start else 'manipulation';key=' / '.join(body_names)
                             record=environment_contacts[phase].setdefault(key,dict(peak_force_n=0.,normal_impulse_ns=0.))
                             record['peak_force_n']=max(record['peak_force_n'],float(force[0]));record['normal_impulse_ns']+=float(force[0]*m.opt.timestep)
-                    if blockid not in bodies:continue
-                    other=bodies[1] if bodies[0]==blockid else bodies[0];name=m.body(other).name or ''
+                    current_block=body_ids[active.name] if args.transfer else blockid
+                    if current_block not in bodies:continue
+                    other=bodies[1] if bodies[0]==current_block else bodies[0];name=m.body(other).name or ''
                     if not name.startswith('right_hand_'):continue
                     mujoco.mj_contactForce(m,d,ci,force)
                     if force[0]>.05:current_parts.add(name)
-            prop=d.xpos[blockid].copy();height=float(prop[2]);max_prop_height=max(max_prop_height,height)
+            prop=d.xpos[body_ids[active.name] if args.transfer else blockid].copy()
+            height=float(prop[2]);max_prop_height=max(max_prop_height,height)
             if current_parts:contact_frames+=1;contact_parts.update(current_parts)
             if height>.88 and current_parts:lift_contact_frames+=1
             up=float(d.xmat[m.body('pelvis').id].reshape(3,3)[2,2]);error=float(np.linalg.norm(d.xpos[wristid]-pos[wristidx]))
             rows.append(np.r_[d.time,d.qpos[rootqa:rootqa+3],d.xpos[wristid],pos[wristidx],prop,error,len(current_parts),close])
             states.append(d.qpos.copy())
+            if args.transfer:
+                for item in pieces:
+                    telemetry=samples[item.name]
+                    velocity=velocity_ids[item.name]
+                    parts=hand_parts[item.name]
+                    right={name for name in parts if name.startswith('right_hand_')}
+                    telemetry['position'].append(d.xpos[body_ids[item.name]].copy())
+                    telemetry['base_xy'].append(d.qpos[rootqa:rootqa+2].copy())
+                    telemetry['hand_contact'].append(bool(parts))
+                    telemetry['thumb_contact'].append(any('thumb' in name for name in right) and any('thumb' not in name for name in right))
+                    telemetry['destination_contact'].append(destination_contacts[item.name])
+                    telemetry['speed'].append(float(np.linalg.norm(d.qvel[velocity:velocity+3])))
+                    telemetry['angular_speed'].append(float(np.linalg.norm(d.qvel[velocity+3:velocity+6])))
+                    telemetry['collision'].append(collision)
             if renderer is not None:
-                camera=mujoco.MjvCamera()
-                if t<pick_start:camera.lookat=[3.2,2.2,.65];camera.distance=6.2;camera.azimuth=95;camera.elevation=-52
-                else:camera.lookat=[args.block_x,args.block_y-.08,.80];camera.distance=1.55;camera.azimuth=-30;camera.elevation=-25
-                renderer.update_scene(d,camera=camera);frames.append(renderer.render().copy())
+                video_camera=mujoco.MjvCamera()
+                if t<pick_start:video_camera.lookat=[3.2,2.2,.65];video_camera.distance=6.2;video_camera.azimuth=95;video_camera.elevation=-52
+                else:video_camera.lookat=[args.block_x,args.block_y-.08,.80];video_camera.distance=1.55;video_camera.azimuth=-30;video_camera.elevation=-25
+                renderer.update_scene(d,camera=video_camera);frames.append(renderer.render().copy())
             if d.qpos[rootqa+2]<.20 or up<.25 or not np.isfinite(d.qpos).all():fall=True;break
+            if args.transfer and collision>150:
+                break
+            yield step+1
+    composition=None
+    task_spec=json.loads(args.structured_task.read_text()) if args.structured_task else None
+    try:
+        simulation=simulate()
+        if sequenced:
+            from humanoid_skill_lab.symbolic.dex3_execution import execute_transfer
+
+            last_step=0
+            started=False
+
+            def advance_until(limit, *, wait_for_grasp=False):
+                nonlocal last_step
+                for last_step in simulation:
+                    if last_step>=limit+retry_ticks:
+                        if (wait_for_grasp and retry and not attempted_retry and grasp_wrist is not None
+                                and not args.empty_grasp and not all(samples[active.name]['thumb_contact'][-6:])):
+                            continue
+                        return not fall
+                return False
+
+            def invoke_phase(skill,item):
+                nonlocal dispatch_pick,dispatch_place,dispatch_walk
+                nonlocal active,cycle_start,initial_pos,initial_quat,grasp_wrist,place_wrist,slerp
+                nonlocal wrist_correction,started
+                nonlocal retry_ticks,attempted_retry,attempt_offset
+                if skill=='pick':
+                    if started:
+                        cycle_start=last_step
+                        initial_pos=d.xpos[state.selected_bodies].copy()
+                        initial_pos[0]=initial_root
+                        initial_quat=d.xquat[state.selected_bodies].copy()
+                        slerp=Slerp([0,1],Rotation.from_quat(
+                            [initial_quat[wristidx],grasp_rotation.as_quat(scalar_first=True)],scalar_first=True))
+                        wrist_correction=np.zeros(3)
+                    active=item
+                    retry_ticks=0
+                    attempted_retry=False
+                    attempt_offset=grasp_offset.copy()
+                    grasp_wrist=place_wrist=None
+                    dispatch_pick=True
+                    dispatch_place=False
+                    started=True
+                    return advance_until(cycle_start+850,wait_for_grasp=True)
+                elif skill=='place':
+                    if active is not item:
+                        return False
+                    dispatch_place=True
+                    return advance_until(cycle_start+round(args.seconds/.02))
+                elif skill=='carry':
+                    if active is not item:
+                        return False
+                    dispatch_walk=True
+                    return advance_until(cycle_start+round((17.+walk_duration)/.02))
+                return False
+
+            advance_until(60)
+            if args.structured_task:
+                composition=execute_transfer(
+                    task_spec,json.loads(args.knowledge.read_text()),program,
+                    invoke_phase,samples,visual_observations,pieces,lambda:fall,base_goal=base_goal)
+            else:
+                from humanoid_skill_lab.evaluation.dex3_transfer import evaluate_transfer
+                order=reversed(pieces) if args.diagnostic_reverse else pieces
+                for item in order:
+                    for skill in ('pick','place'):
+                        if not invoke_phase(skill,item):
+                            break
+                        outcome=evaluate_transfer({**samples[item.name],'fall':fall},item.destination)
+                        if not (outcome['safe'] and 'lift' in outcome['gate_times_s']
+                                if skill=='pick' else outcome['success']):
+                            break
+                    else:
+                        continue
+                    break
+        else:
+            for _ in simulation:
+                pass
     finally:
         if renderer is not None:renderer.close()
     rows=np.array(rows);np.savetxt(out/'trajectory.csv',rows,delimiter=',',header='time,root_x,root_y,root_z,wrist_x,wrist_y,wrist_z,target_x,target_y,target_z,prop_x,prop_y,prop_z,wrist_error_m,hand_contact_parts,finger_close',comments='')
@@ -158,13 +550,61 @@ def main():
     report=dict(task='Dex3 pick benchmark',success=bool(navigation_success and not fall and lift_contact_frames>=50 and rows[-1,12]>.88),fall_detected=fall,
         simulated_seconds=float(d.time),max_prop_height_m=max_prop_height,final_prop_position_m=rows[-1,10:13].tolist(),hand_contact_seconds=contact_frames*.02,lifted_contact_seconds=lift_contact_frames*.02,contact_parts=sorted(contact_parts),
         mean_wrist_tracking_error_m=float(rows[:,13].mean()),final_wrist_tracking_error_m=float(rows[-1,13]),initial_robot_root_m=initial_root.tolist(),initial_benchmark_prop_m=initial_prop.tolist(),
-        mean_manipulation_wrist_error_m=float(rows[rows[:,0]>=pick_start+2,13].mean()),environment_contacts_above_1n=environment_contacts,
+        mean_manipulation_wrist_error_m=float(rows[rows[:,0]>=pick_start+2,13].mean()) if rows[-1,0]>=pick_start+2 else None,environment_contacts_above_1n=environment_contacts,
         scene_fingerprint=scene_fingerprint(args.scene.parent)['sha256'],benchmark_variant='Only added red test_block is reset to an accessible table edge; initial robot pose is set near it. Video-observed objects remain in place.',
         object_weld_or_external_force=False,root_teleport_during_execution=False,controller='Released 29-DoF BFM controls body; separate torque-limited Dex3 finger PD',
         task_space_servo=bool(args.pose_servo),state_access='Simulator root/wrist/object state; no visual perception policy',
         settings={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},limitations=['Exploratory scripted grasp, not a trained autonomous manipulation agent.','Scene dimensions and object physical properties are provisional.'])
     if args.navigate_first:report.update(agent='A* base approach -> lower -> BFM hand reach -> finger close -> lift and hold',navigation_success=navigation_success,navigation_goal_error_m=navigation_error,pick_start_seconds=float(pick_start),planned_path_m=path.tolist())
-    Path(f'reports/dex3_pick_{args.run_name}.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2),flush=True)
+    if args.transfer:
+        from humanoid_skill_lab.evaluation.dex3_transfer import evaluate_transfer
+        assessments={}
+        for item in pieces:
+            suffix='' if item.name=='cube' else '_'+item.name
+            samples[item.name]['fall']=fall
+            np.savez_compressed(out/f'transfer_telemetry{suffix}.npz',**samples[item.name])
+            assessments[item.name]=evaluate_transfer(samples[item.name],item.destination,base_goal=base_goal)
+        assessment=assessments['cube']
+        report.update(task=f'Dex3 {args.family}',success=all(result['success'] for result in assessments.values()),assessment=assessment,
+                      state_access='Head RGB-D object and destination localization; simulator robot proprioception' if camera else 'Simulator state diagnostic',
+                      physics='MuJoCo Warp' if args.warp_physics else 'MuJoCo CPU',
+                      destination_m=destination.tolist(), visual_observations=visual_observations)
+        if len(pieces)>1:
+            report['object_assessments']=assessments
+        if diagnostic_sequence:
+            report['diagnostic_sequence']=True
+        if cross_workcell:
+            report['held_route']={'minimum_clearance_m':route_clearance,
+                                  'base_goal_m':base_goal.tolist(),'length_m':float(np.linalg.norm(walk_delta))}
+        if program is not None:
+            from humanoid_skill_lab.skills.dex3_transfer import action_version
+            report['actions']={name:action_version(program,name) for name in ('pick','place','carry') if program.get(name) is not None}
+        if retry:
+            report['contact_retries']=retry_events
+        if composition is not None:
+            targets_required={item.name for item in pieces
+                              if f'object_in_region({item.name},{item.target})' in task_spec['goals']}
+            for goals in task_spec.get('ordered_goals',[]):
+                targets_required.update(item.name for item in pieces
+                                        if f'object_in_region({item.name},{item.target})' in goals)
+            untouched={}
+            for item in pieces:
+                if item.name in targets_required:
+                    continue
+                telemetry=samples[item.name]
+                positions=np.asarray(telemetry['position'])
+                maximum_displacement=float(np.linalg.norm(positions[:,:2]-positions[0,:2],axis=1).max())
+                untouched[item.name]={'max_xy_displacement_m':maximum_displacement,
+                                      'contact':any(telemetry['hand_contact']),
+                                      'preserved':maximum_displacement<.02 and not any(telemetry['hand_contact'])}
+            report['composition']=composition
+            report['required_objects']=sorted(targets_required)
+            report['untouched_objects']=untouched
+            report['success']=(bool(targets_required) and composition['status']=='success'
+                               and all(assessments[name]['success'] for name in targets_required)
+                               and all(row['preserved'] for row in untouched.values()))
+    report_path=out/'metrics.json' if args.transfer else Path(f'reports/dex3_pick_{args.run_name}.json')
+    report_path.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2),flush=True)
 
 
 if __name__=='__main__':main()

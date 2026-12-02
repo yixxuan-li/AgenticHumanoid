@@ -1,0 +1,717 @@
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (31 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/lhy/.cache/warp/1.19.0
+Module mujoco_warp._src.bvh 721f49a load on device 'cuda:0' took 0.66 ms  (cached)
+Module mujoco_warp._src.render_util 5047c53 load on device 'cuda:0' took 1.07 ms  (cached)
+Module _build_megakernel__locals___render_megakernel_7a8dc08a 82ba859 load on device 'cuda:0' took 0.62 ms  (cached)
+Module _build_megakernel__locals___render_megakernel_68dd832d ca21489 load on device 'cuda:0' took 29.02 ms  (cached)
+Module mujoco_warp._src.smooth 368b5b3 load on device 'cuda:0' took 1.34 ms  (cached)
+Module _nxn_broadphase__locals__kernel_0dcff9d2 0dcff9d load on device 'cuda:0' took 2.06 ms  (cached)
+Module _nxn_broadphase__locals__kernel_0dcff9d2 1c34f5a load on device 'cuda:0' took 1.61 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_42549147 4254914 load on device 'cuda:0' took 0.60 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_02463cfc 02463cf load on device 'cuda:0' took 0.68 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_f41e4f5a f41e4f5 load on device 'cuda:0' took 0.56 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_7763046b 7763046 load on device 'cuda:0' took 0.65 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_a4a908e3 a4a908e load on device 'cuda:0' took 0.59 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_d4d042b0 d4d042b load on device 'cuda:0' took 0.65 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_323ff4c6 323ff4c load on device 'cuda:0' took 0.70 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_b854ee44 b854ee4 load on device 'cuda:0' took 0.53 ms  (cached)
+Module mujoco_warp._src.constraint 9feb269 load on device 'cuda:0' took 0.77 ms  (cached)
+Module _friction_dof__locals__kernel_5605413f 5605413 load on device 'cuda:0' took 1.60 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_411cfc6a 411cfc6 load on device 'cuda:0' took 0.44 ms  (cached)
+Module _efc_contact_init__locals__kernel_80661557 8066155 load on device 'cuda:0' took 0.41 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_3a7d011e 3a7d011 load on device 'cuda:0' took 0.40 ms  (cached)
+Module _efc_contact_update__locals__kernel_08ca74ca 08ca74c load on device 'cuda:0' took 1.26 ms  (cached)
+Module _efc_nnz_overflow__locals__kernel_e3def241 e3def24 load on device 'cuda:0' took 1.04 ms  (cached)
+Module _transmission__locals__kernel_dea7390e dea7390 load on device 'cuda:0' took 0.47 ms  (cached)
+Module mujoco_warp._src.sensor 1d54d75 load on device 'cuda:0' took 0.53 ms  (cached)
+Module mujoco_warp._src.forward 3460a44 load on device 'cuda:0' took 0.85 ms  (cached)
+Module mujoco_warp._src.passive f8d2cbe load on device 'cuda:0' took 0.58 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_887f05a4 887f05a load on device 'cuda:0' took 0.61 ms  (cached)
+Module _qfrc_actuator__locals__kernel_cc8a1793 cc8a179 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _qfrc_smooth__locals__kernel_5d93552d 5d93552 load on device 'cuda:0' took 0.32 ms  (cached)
+Module _apply_ft_scatter__locals__kernel_7fdf9176 7fdf917 load on device 'cuda:0' took 0.80 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_bbb3b6d0 7e9304f load on device 'cuda:0' took 0.77 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_f882137d 331de5d load on device 'cuda:0' took 24.68 ms  (cached)
+Module _solve_init_dof__locals__kernel_1e37d009 1e37d00 load on device 'cuda:0' took 1.74 ms  (cached)
+Module mujoco_warp._src.solver 9038ac5 load on device 'cuda:0' took 0.46 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_8e00ef97 8e00ef9 load on device 'cuda:0' took 0.28 ms  (cached)
+Module mul_m_kernel__locals___mul_m_2eb0ef19 2eb0ef1 load on device 'cuda:0' took 0.28 ms  (cached)
+Module _update_constraint_efc__locals__kernel_c81c55ec c81c55e load on device 'cuda:0' took 0.28 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_6aed0c06 6aed0c0 load on device 'cuda:0' took 0.29 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_eeeb13da eeeb13d load on device 'cuda:0' took 0.26 ms  (cached)
+Module _update_gradient_grad__locals__kernel_6b3af6f7 6b3af6f load on device 'cuda:0' took 0.50 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_0514dd96 0514dd9 load on device 'cuda:0' took 0.33 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_dd7c8430 dd7c843 load on device 'cuda:0' took 0.47 ms  (cached)
+Module _update_gradient_cholesky_blocked__locals__kernel_fdd7a6ae f79314f load on device 'cuda:0' took 53.13 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_58dd9275 58dd927 load on device 'cuda:0' took 0.38 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_9f91b866 f880449 load on device 'cuda:0' took 0.48 ms  (cached)
+Module _solve_done__locals__kernel_f10f2c47 f10f2c4 load on device 'cuda:0' took 0.83 ms  (cached)
+Module mujoco_warp._src.derivative ec9c82d load on device 'cuda:0' took 1.03 ms  (cached)
+Module _qderiv_actuator_passive_actuation_sparse__locals__kernel_5819db2b 5819db2 load on device 'cuda:0' took 0.53 ms  (cached)
+Module _next_time_builder__locals___next_time_de44a9b2 de44a9b load on device 'cuda:0' took 0.59 ms  (cached)
+{
+  "task": "Dex3 transfer",
+  "success": true,
+  "fall_detected": false,
+  "simulated_seconds": 27.99830436706543,
+  "max_prop_height_m": 0.8968462347984314,
+  "final_prop_position_m": [
+    5.095948696136475,
+    1.3912527561187744,
+    0.7454385161399841
+  ],
+  "hand_contact_seconds": 10.94,
+  "lifted_contact_seconds": 2.38,
+  "contact_parts": [
+    "right_hand_index_1_link",
+    "right_hand_middle_1_link",
+    "right_hand_thumb_2_link"
+  ],
+  "mean_wrist_tracking_error_m": 0.03724071851687354,
+  "final_wrist_tracking_error_m": 0.009257962689743698,
+  "initial_robot_root_m": [
+    5.16,
+    0.88,
+    0.76
+  ],
+  "initial_benchmark_prop_m": [
+    5.26,
+    1.341,
+    0.716
+  ],
+  "mean_manipulation_wrist_error_m": 0.038309567064776985,
+  "environment_contacts_above_1n": {
+    "navigation": {},
+    "manipulation": {}
+  },
+  "scene_fingerprint": "c88cd38cc2d5d2896d99da60947098ec2dd11324ccadcaa5c12cbcd0efb67924",
+  "benchmark_variant": "Only added red test_block is reset to an accessible table edge; initial robot pose is set near it. Video-observed objects remain in place.",
+  "object_weld_or_external_force": false,
+  "root_teleport_during_execution": false,
+  "controller": "Released 29-DoF BFM controls body; separate torque-limited Dex3 finger PD",
+  "task_space_servo": true,
+  "state_access": "Head RGB-D object and destination localization; simulator robot proprioception",
+  "settings": {
+    "device": "cpu",
+    "video": false,
+    "seconds": 28.0,
+    "root_y": 0.88,
+    "wrist_forward_offset": 0.1,
+    "wrist_height_offset": 0.07,
+    "wrist_lateral_offset": 0.0,
+    "root_x": 5.16,
+    "root_height": 0.76,
+    "block_x": 5.26,
+    "block_y": 1.341,
+    "run_name": "contact_recovery/repeat40/japanese_modern_03",
+    "scene": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/japanese_modern/scene.xml",
+    "navigate_first": false,
+    "navigation_speed": 0.12,
+    "slow_grasp": true,
+    "pose_servo": true,
+    "settled_root_height": 0.78,
+    "transfer": true,
+    "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/japanese_modern/scene.spz",
+    "warp_physics": true,
+    "transfer_program": "/home/lhy/Yixuan/AgenticHumanoid/results/dex3/contact_recovery/repeat40/candidate_program.json",
+    "source_offset": [
+      -0.01,
+      -0.019
+    ],
+    "destination_offset": [
+      0.019,
+      0.008
+    ],
+    "hide_marker": null,
+    "empty_grasp": false,
+    "structured_task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/japanese_modern_03.json",
+    "knowledge": "/home/lhy/Yixuan/AgenticHumanoid/results/dex3/contact_recovery/repeat40/knowledge.json",
+    "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/japanese_modern/workcell.json",
+    "workcell_index": 0,
+    "checkpoint_dir": "outputs/dex3_repeat40_20261201/checkpoints",
+    "diagnostic_reverse": false,
+    "family": "transfer"
+  },
+  "limitations": [
+    "Exploratory scripted grasp, not a trained autonomous manipulation agent.",
+    "Scene dimensions and object physical properties are provisional."
+  ],
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 14.08,
+      "lift": 16.32,
+      "carry": 18.72,
+      "release": 24.76,
+      "stabilize": 25.5
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 15.828852653503418,
+    "max_lift_m": 0.18177473545074463,
+    "final_xy_error_m": 0.023452102728471334
+  },
+  "physics": "MuJoCo Warp",
+  "destination_m": [
+    5.099,
+    1.3679999999999999,
+    0.72
+  ],
+  "visual_observations": [
+    {
+      "time_s": 0.0,
+      "block": [
+        5.259718613357674,
+        1.3403681763322834,
+        0.7410000161764838
+      ],
+      "destination": [
+        5.099087299065356,
+        1.3565311390501704,
+        0.7199999663455489
+      ]
+    },
+    {
+      "time_s": 0.3,
+      "block": [
+        5.2600417827690285,
+        1.3391773690717694,
+        0.7404382377199419
+      ],
+      "destination": [
+        5.098835873885374,
+        1.3600794102576552,
+        0.7199999810759989
+      ]
+    },
+    {
+      "time_s": 0.6,
+      "block": [
+        5.259742144700111,
+        1.3389229932469844,
+        0.7404382288711658
+      ],
+      "destination": [
+        5.0981073427796035,
+        1.3603234294558515,
+        0.7199999792443653
+      ]
+    },
+    {
+      "time_s": 0.9,
+      "block": [
+        5.260256934860622,
+        1.3391816869744142,
+        0.7404382276275244
+      ],
+      "destination": [
+        5.0982310896611915,
+        1.3598821140997914,
+        0.7199999774503288
+      ]
+    },
+    {
+      "time_s": 1.2,
+      "block": [
+        5.259711324719708,
+        1.3382936970750374,
+        0.7404382313714215
+      ],
+      "destination": [
+        5.0981166729264675,
+        1.3593289491481717,
+        0.7199999771889122
+      ]
+    },
+    {
+      "time_s": 1.5,
+      "block": [
+        5.260537490762078,
+        1.3381333279131211,
+        0.7404382252661461
+      ],
+      "destination": [
+        5.098149046768779,
+        1.3598566993863286,
+        0.7199999809535094
+      ]
+    },
+    {
+      "time_s": 1.8,
+      "block": [
+        5.259394280526825,
+        1.3382965886633804,
+        0.7404382288279525
+      ],
+      "destination": [
+        5.098491615336454,
+        1.359376212775897,
+        0.7199999802290767
+      ]
+    },
+    {
+      "time_s": 2.1,
+      "block": [
+        5.259262053149137,
+        1.3389242910978274,
+        0.7404382385935209
+      ],
+      "destination": [
+        5.098872330620168,
+        1.3597740949686434,
+        0.7199999828969432
+      ]
+    },
+    {
+      "time_s": 2.4,
+      "block": [
+        5.2597361794809245,
+        1.34060869131865,
+        0.7404382396691096
+      ],
+      "destination": [
+        5.098515284556534,
+        1.357656722225663,
+        0.7199999815952003
+      ]
+    },
+    {
+      "time_s": 2.7,
+      "block": [
+        5.25955856830304,
+        1.3388746169261343,
+        0.7404382350484183
+      ],
+      "destination": [
+        5.098767235672238,
+        1.360806935097372,
+        0.71999998360914
+      ]
+    },
+    {
+      "time_s": 3.0,
+      "block": [
+        5.2598236829668785,
+        1.3368491772583653,
+        0.7404382480658733
+      ],
+      "destination": [
+        5.098588683996036,
+        1.3583634197860976,
+        0.7199999869870636
+      ]
+    },
+    {
+      "time_s": 3.3000000000000003,
+      "block": [
+        5.259996558865867,
+        1.338068703419591,
+        0.7404382446013624
+      ],
+      "destination": [
+        5.099105155367394,
+        1.3598697210733117,
+        0.7199999866647908
+      ]
+    },
+    {
+      "time_s": 3.6,
+      "block": [
+        5.260148081107504,
+        1.3386069949793153,
+        0.7404382475818737
+      ],
+      "destination": [
+        5.09977503367854,
+        1.3571431973790131,
+        0.71999998263507
+      ]
+    },
+    {
+      "time_s": 3.9,
+      "block": [
+        5.259667821300444,
+        1.338429469363006,
+        0.7404382481500814
+      ],
+      "destination": [
+        5.100113160461273,
+        1.3574090222326822,
+        0.7199999868265294
+      ]
+    },
+    {
+      "time_s": 4.2,
+      "block": [
+        5.259914301507807,
+        1.3365590663768923,
+        0.7404382396220679
+      ],
+      "destination": [
+        5.098464102220365,
+        1.3598800390660446,
+        0.7199999850882796
+      ]
+    },
+    {
+      "time_s": 4.5,
+      "block": [
+        5.259750809834045,
+        1.3388603739734872,
+        0.7404382461555801
+      ],
+      "destination": [
+        5.10045847654331,
+        1.3586700703325647,
+        0.7199999864503221
+      ]
+    },
+    {
+      "time_s": 4.8,
+      "block": [
+        5.2595783380419245,
+        1.3407605532146107,
+        0.7404382486363377
+      ],
+      "destination": [
+        5.098563350780383,
+        1.3596672574555315,
+        0.719999987134782
+      ]
+    },
+    {
+      "time_s": 5.1000000000000005,
+      "block": [
+        5.260227029892526,
+        1.3371413812875956,
+        0.7404382438298046
+      ],
+      "destination": [
+        5.100195229378746,
+        1.3599332129273105,
+        0.7199999877352697
+      ]
+    },
+    {
+      "time_s": 5.4,
+      "block": [
+        5.258989848475904,
+        1.3397071600122317,
+        0.7404382394240853
+      ],
+      "destination": [
+        5.097774490199057,
+        1.3596935800659358,
+        0.7199999901124459
+      ]
+    },
+    {
+      "time_s": 5.7,
+      "block": [
+        5.259666541669674,
+        1.3364659592338555,
+        0.7404382369566067
+      ],
+      "destination": [
+        5.099831882055202,
+        1.3589590595179173,
+        0.7199999892954736
+      ]
+    },
+    {
+      "time_s": 6.0,
+      "block": [
+        5.259992354053774,
+        1.3369000344594497,
+        0.7404382392710307
+      ],
+      "destination": [
+        5.099842454284418,
+        1.3578204400806249,
+        0.7199999902817867
+      ]
+    },
+    {
+      "time_s": 6.3,
+      "block": [
+        5.2587774643581175,
+        1.3400447398449815,
+        0.7404382350091765
+      ],
+      "destination": [
+        5.100037958686926,
+        1.3580660858395954,
+        0.719999989161193
+      ]
+    },
+    {
+      "time_s": 6.6000000000000005,
+      "block": [
+        5.2590677742466445,
+        1.339526795194457,
+        0.7404382441177841
+      ],
+      "destination": [
+        5.098339834159344,
+        1.358413427845837,
+        0.7199999906067349
+      ]
+    },
+    {
+      "time_s": 6.9,
+      "block": [
+        5.260125066158999,
+        1.336527082455109,
+        0.7404382376569959
+      ],
+      "destination": [
+        5.099277003154014,
+        1.3583872255817395,
+        0.7199999911457611
+      ]
+    },
+    {
+      "time_s": 7.2,
+      "block": [
+        5.259350058702019,
+        1.3381165245068358,
+        0.7404382319601618
+      ],
+      "destination": [
+        5.100427315484499,
+        1.3588821484581304,
+        0.7199999881160876
+      ]
+    },
+    {
+      "time_s": 7.5,
+      "block": [
+        5.25533031773462,
+        1.3392573945242299,
+        0.7404382411690507
+      ],
+      "destination": [
+        5.100294465148239,
+        1.3586480526168438,
+        0.7199999855000684
+      ]
+    },
+    {
+      "time_s": 7.8,
+      "block": [
+        5.252086443745318,
+        1.3367852454129874,
+        0.7404382320607636
+      ],
+      "destination": [
+        5.100373385141048,
+        1.3589455099985934,
+        0.7199999841148237
+      ]
+    },
+    {
+      "time_s": 8.1,
+      "block": [
+        5.24948007709154,
+        1.3371775336583205,
+        0.7404382357246945
+      ],
+      "destination": [
+        5.10026788106176,
+        1.3591105814048663,
+        0.7199999841283501
+      ]
+    },
+    {
+      "time_s": 8.4,
+      "block": [
+        5.2473070125094825,
+        1.33738306456143,
+        0.7404382357761485
+      ],
+      "destination": [
+        5.100991014395209,
+        1.359028734218676,
+        0.71999998426065
+      ]
+    },
+    {
+      "time_s": 8.700000000000001,
+      "block": [
+        5.2487698211773415,
+        1.3382263633028209,
+        0.7404382364352591
+      ],
+      "destination": [
+        5.100204465447059,
+        1.3592055227297697,
+        0.7199999824677935
+      ]
+    },
+    {
+      "time_s": 16.98,
+      "block": [
+        5.223817304078794,
+        1.3547934074167771,
+        0.8757283846427517
+      ],
+      "destination": [
+        5.100450311511797,
+        1.3588531192048166,
+        0.7199999839868836
+      ]
+    },
+    {
+      "time_s": 17.400000000000002,
+      "block": [
+        5.209592171712686,
+        1.3548966950858314,
+        0.8918388507534214
+      ],
+      "destination": [
+        5.100332458660213,
+        1.3586814271573835,
+        0.7199999814958189
+      ]
+    },
+    {
+      "time_s": 18.0,
+      "block": [
+        5.173079299543786,
+        1.355046086088385,
+        0.9014011866768006
+      ],
+      "destination": [
+        5.101100100288416,
+        1.3589900374094046,
+        0.7199999852655172
+      ]
+    },
+    {
+      "time_s": 18.6,
+      "block": [
+        5.138731887639086,
+        1.3549901836206013,
+        0.9073257323817858
+      ],
+      "destination": [
+        5.1006381085836106,
+        1.359234160803054,
+        0.7199999854257515
+      ]
+    },
+    {
+      "time_s": 19.2,
+      "block": [
+        5.10159593781132,
+        1.3507096999492427,
+        0.9100223650167538
+      ],
+      "destination": [
+        5.0897979118130685,
+        1.348404215150785,
+        0.7199999823637284
+      ]
+    },
+    {
+      "time_s": 19.8,
+      "block": null,
+      "destination": [
+        5.072300299899845,
+        1.3348321810985844,
+        0.719999979601204
+      ]
+    },
+    {
+      "time_s": 20.400000000000002,
+      "block": null,
+      "destination": [
+        5.053386780626375,
+        1.3251162945119166,
+        0.719999977666858
+      ]
+    },
+    {
+      "time_s": 27.98,
+      "block": null,
+      "destination": [
+        5.058163664172554,
+        1.3308599443151636,
+        0.7199999751390791
+      ]
+    }
+  ],
+  "actions": {
+    "pick": {
+      "skill": "pick",
+      "version": 9,
+      "parameters": {
+        "forward_offset_m": 0.1,
+        "height_offset_m": 0.07,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true,
+        "contact_retry": {
+          "setback_delta_m": 0.02,
+          "height_delta_m": -0.01
+        }
+      },
+      "sha256": "53d601ab760c505f1f5a2088251dbef90a373baf008d501ac929e6ec83dc3fdd"
+    },
+    "place": {
+      "skill": "place",
+      "version": 9,
+      "parameters": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": -0.012,
+        "carry_seconds": 3.0
+      },
+      "sha256": "28493846ed2f13fb2daf3027d3809bd36c3212dce0fa6acb4358e5888640d65a"
+    },
+    "carry": {
+      "skill": "carry",
+      "version": 9,
+      "parameters": {
+        "speed_m_s": 0.14,
+        "settle_seconds": 0.4
+      },
+      "sha256": "09229c7b632f9bf8a7b09b1d61342a493655fa5d0ca3e6398c1aeeaed086441c"
+    }
+  },
+  "contact_retries": [],
+  "composition": {
+    "status": "success",
+    "steps": [
+      {
+        "skill": "pick",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      },
+      {
+        "skill": "place",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      }
+    ],
+    "screen": {
+      "status": "feasible",
+      "steps": 2
+    }
+  },
+  "required_objects": [
+    "cube"
+  ],
+  "untouched_objects": {}
+}

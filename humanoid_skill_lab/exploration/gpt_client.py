@@ -26,10 +26,10 @@ class GPTClient:
                              http_client=httpx.Client(trust_env=config.get("trust_env", True)))
         self.config = config
 
-    def propose(self, context, frames, output, demonstration_frames=()):
+    def propose(self, context, frames, output, demonstration_frames=(), *, system_prompt=None):
         output = Path(output)
         output.mkdir(parents=True, exist_ok=False)
-        system = ("You improve bounded Unitree G1 skill programs from actual ScaleBFM/MuJoCo execution. "
+        system = system_prompt or ("You improve bounded Unitree G1 skill programs from actual ScaleBFM/MuJoCo execution. "
                   "Return one JSON object containing failure_hypothesis, skill, rule, next_experiment, expected_observation. "
                   "Use ONLY the provided skill schema and permitted primitive interface. Do not change evaluator, scene, "
                   "controller, or claim success without physics evidence. Rule status must be candidate and evidence must be the empty JSON object {}, never an array []. "
@@ -44,12 +44,14 @@ class GPTClient:
         content = [{"type": "text", "text": json.dumps(context, allow_nan=False)}]
         for frame in frames[:4]:
             encoded = base64.b64encode(Path(frame).read_bytes()).decode()
-            content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,"+encoded, "detail": "low"}})
+            mime = "image/png" if Path(frame).suffix.lower() == ".png" else "image/jpeg"
+            content.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,"+encoded, "detail": "low"}})
         if demonstration_frames:
-            content.append({"type":"text","text":"Synthetic human demonstration. Advisory only. It may contain visual or physical errors and supplies no success evidence."})
-        for frame in demonstration_frames[:2]:
+            content.append({"type":"text","text":"Demonstration frames. Advisory only. It may contain visual or physical errors and supplies no success evidence."})
+        for frame in demonstration_frames[:3]:
             encoded = base64.b64encode(Path(frame).read_bytes()).decode()
-            content.append({"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,"+encoded, "detail": "low"}})
+            mime = "image/png" if Path(frame).suffix.lower() == ".png" else "image/jpeg"
+            content.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,"+encoded, "detail": "low"}})
         started = time.monotonic()
         attempts = []
         response = None
@@ -101,6 +103,12 @@ def worker(context_path, config_path, output):
     context = json.loads(Path(context_path).read_text())
     frames = context.pop("image_paths", [])
     demonstration_frames = context.get("synthetic_demonstration", {}).pop("image_paths", [])
+    online_frames = []
+    for demonstration in context.get("online_demonstrations", []):
+        paths = demonstration.pop("image_paths", [])
+        if paths:
+            online_frames.append(paths[len(paths) // 2])
+    demonstration_frames = (online_frames + demonstration_frames)[:3]
     try:
         GPTClient(config).propose(context, frames, output, demonstration_frames)
     except GPTError as error:

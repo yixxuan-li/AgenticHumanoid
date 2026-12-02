@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_extended_20261201/source/scripts/run_pick.py", line 568, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_extended_20261201/source/scripts/run_pick.py", line 113, in main
+    route_clearance=screen_held_route(args.scene,scene_manifest,workcell_origin,table_rotation)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_extended_20261201/source/humanoid_skill_lab/integrations/dex3_layout.py", line 112, in screen_held_route
+    raise ValueError("Cross-workcell route or arrival table overlaps scene obstacles")
+ValueError: Cross-workcell route or arrival table overlaps scene obstacles

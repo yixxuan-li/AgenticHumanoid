@@ -1,0 +1,39 @@
+{
+  "id": "freiburg3_long_office_household_protect_blue_3",
+  "cohort": "skill_reuse",
+  "scene": "freiburg3_long_office_household",
+  "family": "sort",
+  "success": true,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 14.08,
+      "lift": 16.34,
+      "carry": 18.54,
+      "release": 24.72,
+      "stabilize": 25.46
+    },
+    "cube2": {}
+  },
+  "operators": [
+    "pick",
+    "place"
+  ],
+  "first_failure": null,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_protect_blue_3/metrics.json",
+  "metrics_sha256": "0cafdac9e329656744fa36f5e56f65eba0d3ac2d2badc219646c6616feb884e9",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 0,
+  "task_specification": {
+    "instruction": "Place the red cube on the cyan pad. Leave the blue cube unchanged.",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": []
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_protect_blue_3",
+  "execution": "physics_executed",
+  "task_variant": "protect_blue"
+}

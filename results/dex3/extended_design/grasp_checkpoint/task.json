@@ -1,0 +1,11 @@
+{
+  "instruction": "Confirm a secure hold on the red cube before setting it on the cyan pad.",
+  "goals": [
+    "object_in_region(cube,pad)"
+  ],
+  "ordered_goals": [
+    [
+      "holding(right,cube)"
+    ]
+  ]
+}

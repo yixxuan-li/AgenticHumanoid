@@ -1,0 +1,119 @@
+{
+  "rules": [
+    {
+      "skill": "pick",
+      "skill_version": 3,
+      "preconditions": [
+        "visible(cube)"
+      ],
+      "add_effects": [
+        "holding(right,cube)"
+      ],
+      "delete_effects": [
+        "hand_free(right)"
+      ],
+      "status": "validated",
+      "evidence": {
+        "validation_success": [
+          "00_validation_pick",
+          "01_validation_pick",
+          "02_validation_pick"
+        ],
+        "contrastive_trials": [
+          {
+            "condition": "visible(cube)",
+            "only_changed_condition": true,
+            "present_success": true,
+            "absent_success": false,
+            "split": "validation",
+            "present": "00_validation_pick",
+            "absent": "03_contrast_pick"
+          }
+        ],
+        "coverage": 1.0,
+        "action_sha256": "fad4c2f4e683360249b11d21c4fe7fee88acd15337366b23ead00216753ea5d9"
+      }
+    },
+    {
+      "skill": "place",
+      "skill_version": 3,
+      "preconditions": [
+        "holding(right,cube)",
+        "visible(pad)"
+      ],
+      "add_effects": [
+        "object_in_region(cube,pad)",
+        "hand_free(right)"
+      ],
+      "delete_effects": [
+        "holding(right,cube)"
+      ],
+      "status": "validated",
+      "evidence": {
+        "validation_success": [
+          "04_validation_place",
+          "05_validation_place",
+          "06_validation_place"
+        ],
+        "contrastive_trials": [
+          {
+            "condition": "holding(right,cube)",
+            "only_changed_condition": true,
+            "present_success": true,
+            "absent_success": false,
+            "split": "validation",
+            "present": "04_validation_place",
+            "absent": "07_contrast_place"
+          },
+          {
+            "condition": "visible(pad)",
+            "only_changed_condition": true,
+            "present_success": true,
+            "absent_success": false,
+            "split": "validation",
+            "present": "04_validation_place",
+            "absent": "08_contrast_place"
+          }
+        ],
+        "coverage": 1.0,
+        "action_sha256": "972e1e56a6808a898ac6e4b55ef93332c1e6879e4cd0caaf849d4b6310a8b36a"
+      }
+    },
+    {
+      "skill": "carry",
+      "skill_version": 3,
+      "preconditions": [
+        "holding(right,cube)"
+      ],
+      "add_effects": [
+        "robot_at(destination)",
+        "visible(pad)"
+      ],
+      "delete_effects": [
+        "robot_at(source)"
+      ],
+      "status": "validated",
+      "evidence": {
+        "validation_success": [
+          "carry_validation_0",
+          "carry_validation_1",
+          "carry_validation_2"
+        ],
+        "contrastive_trials": [
+          {
+            "condition": "holding(right,cube)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present_success": true,
+            "absent_success": false,
+            "present": "carry_validation_0",
+            "absent": "carry_without_holding"
+          }
+        ],
+        "coverage": 1.0,
+        "action_sha256": "22044fa2a533c6d6c97f79122a8b42667a2c36a78003e8c24af1cb97dbb8430d"
+      }
+    }
+  ],
+  "sha256": "d30e1d22e86ecc6f620403909c81c174ab54bf72d4130452c648579bca3d134c"
+}

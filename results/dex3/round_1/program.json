@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "pick": {
+    "forward_offset_m": 0.1,
+    "height_offset_m": 0.07,
+    "lateral_offset_m": 0.0,
+    "lift_m": 0.18
+  },
+  "place": {
+    "release_clearance_m": 0.027,
+    "lateral_adjustment_m": -0.012,
+    "carry_seconds": 3.0
+  },
+  "carry": {
+    "speed_m_s": 0.14,
+    "settle_seconds": 0.4
+  }
+}

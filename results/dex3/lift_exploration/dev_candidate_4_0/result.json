@@ -1,0 +1,23 @@
+{
+  "scene": "coastal",
+  "assessment": {
+    "success": false,
+    "first_failed_gate": "carry",
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 14.06,
+      "lift": 16.56
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 17.249746322631836,
+    "max_lift_m": 0.13617241382598877,
+    "final_xy_error_m": 0.18617658372636567
+  },
+  "contact_parts": [
+    "right_hand_index_1_link",
+    "right_hand_middle_1_link",
+    "right_hand_thumb_2_link"
+  ],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_4_0/metrics.json",
+  "metrics_sha256": "652c1d1f830222728b33c80e236a42ff708bc1bcffc421d5a99fff9ced24ffc0"
+}

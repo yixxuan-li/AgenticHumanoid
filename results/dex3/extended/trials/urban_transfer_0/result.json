@@ -1,0 +1,34 @@
+{
+  "id": "urban_transfer_0",
+  "cohort": "same_task_unseen",
+  "scene": "urban",
+  "family": "transfer",
+  "success": false,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 13.9,
+      "lift": 16.38
+    }
+  },
+  "operators": [
+    "pick"
+  ],
+  "first_failure": "carry",
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/urban_transfer_0/metrics.json",
+  "metrics_sha256": "d0c7e27c77d3745476e6e14795c7a9956d0c6a01199545c3f54345630b320474",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 2,
+  "task_specification": {
+    "instruction": "pick the red cube and place it on the cyan destination",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": []
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/urban_transfer_0",
+  "execution": "physics_executed",
+  "task_variant": "transfer"
+}

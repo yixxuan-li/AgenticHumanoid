@@ -1,0 +1,53 @@
+{
+  "id": "coastal_08",
+  "scene": "coastal",
+  "baseline_success": false,
+  "baseline_first_failure": "carry",
+  "success": true,
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.92,
+      "lift": 16.38,
+      "carry": 18.62,
+      "release": 24.400000000000002,
+      "stabilize": 25.14
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 16.305681228637695,
+    "max_lift_m": 0.17527711391448975,
+    "final_xy_error_m": 0.03972178260755815
+  },
+  "safety": true,
+  "retries": 0,
+  "seconds": 27.99830436706543,
+  "composition": {
+    "status": "success",
+    "steps": [
+      {
+        "skill": "pick",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      },
+      {
+        "skill": "place",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      }
+    ],
+    "screen": {
+      "status": "feasible",
+      "steps": 2
+    }
+  },
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_08/metrics.json",
+  "metrics_sha256": "b4b3ae36cbce96c64326abc5e9c34746f1a4dfa50fe9c2d23aba1752a932551e"
+}

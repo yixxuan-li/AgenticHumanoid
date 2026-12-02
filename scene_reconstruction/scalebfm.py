@@ -36,7 +36,7 @@ def load_export_helpers(source):
     return namespace
 
 
-def build_robot_scene(robot_path,scene_path,output):
+def build_robot_scene(robot_path,scene_path,output, *, head_camera=False, configure=None):
     import mujoco
     robot_path=robot_path.resolve();scene_path=scene_path.resolve();output=output.resolve();output.parent.mkdir(parents=True,exist_ok=True)
     robot=mujoco.MjSpec.from_file(str(robot_path));scene=mujoco.MjSpec.from_file(str(scene_path))
@@ -64,6 +64,11 @@ def build_robot_scene(robot_path,scene_path,output):
     if scene.memory > 0:
         robot.memory=max(robot.memory,scene.memory)
         robot.nstack=-1
+    if head_camera:
+        from humanoid_skill_lab.perception.head_mount import add_dex3_head_camera
+        add_dex3_head_camera(robot)
+    if configure is not None:
+        configure(robot)
     model=robot.compile()
     # Save references relative to the composed XML so the repository is movable.
     import os

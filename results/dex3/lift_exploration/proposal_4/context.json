@@ -1,0 +1,335 @@
+{
+  "trial_feedback": [
+    {
+      "label": "dev_baseline",
+      "pick": {
+        "forward_offset_m": 0.1,
+        "height_offset_m": 0.07,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "trials": [
+        {
+          "scene": "coastal",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.96
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 16.648639678955078,
+            "max_lift_m": 0.021791160106658936,
+            "final_xy_error_m": 0.17802882369742995
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_baseline_0/metrics.json",
+          "metrics_sha256": "e4330be32eedbc178cef7e87607d40d33866e2bc961d509ea40157cd19c6035f"
+        },
+        {
+          "scene": "urban",
+          "assessment": {
+            "success": true,
+            "first_failed_gate": null,
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.9,
+              "lift": 16.34,
+              "carry": 18.38,
+              "release": 24.560000000000002,
+              "stabilize": 25.3
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 15.248754501342773,
+            "max_lift_m": 0.17646503448486328,
+            "final_xy_error_m": 0.024444085874512966
+          },
+          "contact_parts": [
+            "right_hand_index_1_link",
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_baseline_1/metrics.json",
+          "metrics_sha256": "d496901a58f765362a1bed5b7b0e6a43f1f05dc196103d1890e4f7f63606e5a2"
+        },
+        {
+          "scene": "freiburg2_desk",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.92
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 17.25157356262207,
+            "max_lift_m": 0.045891761779785156,
+            "final_xy_error_m": 0.2460939596070282
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_baseline_2/metrics.json",
+          "metrics_sha256": "6c96677336e36ecc50db016383842646a65569c8251333738a84859f1e2af43a"
+        }
+      ]
+    },
+    {
+      "label": "dev_candidate_1",
+      "pick": {
+        "forward_offset_m": 0.1,
+        "height_offset_m": 0.058,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "trials": [
+        {
+          "scene": "coastal",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.92
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 16.848398208618164,
+            "max_lift_m": 0.004034876823425293,
+            "final_xy_error_m": 0.19234845320190688
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_1_0/metrics.json",
+          "metrics_sha256": "35237adb9965fc947f85530942a84a28ddc90d4a7df6a06c521dd63b010d0e26"
+        },
+        {
+          "scene": "urban",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 14.08
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 20.1486759185791,
+            "max_lift_m": 0.008827745914459229,
+            "final_xy_error_m": 0.22959543728772397
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_1_1/metrics.json",
+          "metrics_sha256": "96943df75caad88cbbb00929ad8aa664ccc6290f4db6d6f549bb9009ddcd5b58"
+        },
+        {
+          "scene": "freiburg2_desk",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.98
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 16.714590072631836,
+            "max_lift_m": 0.0016061067581176758,
+            "final_xy_error_m": 0.24603007859894474
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_1_2/metrics.json",
+          "metrics_sha256": "a7af1dee6e9db9898498892d63bc355c5923331b03411975114bacc31bfe022f"
+        }
+      ]
+    },
+    {
+      "label": "dev_candidate_2",
+      "pick": {
+        "forward_offset_m": 0.115,
+        "height_offset_m": 0.068,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "trials": [
+        {
+          "scene": "coastal",
+          "assessment": {
+            "success": true,
+            "first_failed_gate": null,
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.92,
+              "lift": 16.42,
+              "carry": 18.740000000000002,
+              "release": 24.92,
+              "stabilize": 25.66
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 15.968729019165039,
+            "max_lift_m": 0.18007487058639526,
+            "final_xy_error_m": 0.015190730524973458
+          },
+          "contact_parts": [
+            "right_hand_index_1_link",
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_2_0/metrics.json",
+          "metrics_sha256": "b955e98864f6bbc0461816b6eac1c61b3b69e3c112f8b26b57d3148f996663ea"
+        },
+        {
+          "scene": "urban",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.96
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 15.582062721252441,
+            "max_lift_m": 0.0013730525970458984,
+            "final_xy_error_m": 0.24378335710437374
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_2_1/metrics.json",
+          "metrics_sha256": "adea7907954c6d923c06639f5fff85eb9681a8dbb7ae98b6e83d9dcd2e617c12"
+        },
+        {
+          "scene": "freiburg2_desk",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.94
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 16.886737823486328,
+            "max_lift_m": 0.0031812191009521484,
+            "final_xy_error_m": 0.24658576160252568
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_2_2/metrics.json",
+          "metrics_sha256": "050cbb5490283e2bbe7caecb8927a4723b726ab5ce1b475dc611223cf83876a6"
+        }
+      ]
+    },
+    {
+      "label": "dev_candidate_3",
+      "pick": {
+        "forward_offset_m": 0.135,
+        "height_offset_m": 0.073,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "trials": [
+        {
+          "scene": "coastal",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 14.26
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 15.371825218200684,
+            "max_lift_m": 0.0029268264770507812,
+            "final_xy_error_m": 0.1925890911528106
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_3_0/metrics.json",
+          "metrics_sha256": "b2fac3811741c9c9eef54f05447cb00a08e8a265796b8bfb7c74d38713d63d15"
+        },
+        {
+          "scene": "urban",
+          "assessment": {
+            "success": false,
+            "first_failed_gate": "lift",
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.94
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 15.216734886169434,
+            "max_lift_m": 0.001656651496887207,
+            "final_xy_error_m": 0.24965635984980655
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_3_1/metrics.json",
+          "metrics_sha256": "679017e23a0181fdefe0af5ade1df1140e7cb14fe0c04aeaac6f69eca4ad3c27"
+        },
+        {
+          "scene": "freiburg2_desk",
+          "assessment": {
+            "success": true,
+            "first_failed_gate": null,
+            "pick_success": false,
+            "gate_times_s": {
+              "grasp": 13.92,
+              "lift": 16.28,
+              "carry": 18.44,
+              "release": 23.94,
+              "stabilize": 24.68
+            },
+            "safe": true,
+            "peak_unintended_contact_n": 14.357494354248047,
+            "max_lift_m": 0.18501347303390503,
+            "final_xy_error_m": 0.02015755115667589
+          },
+          "contact_parts": [
+            "right_hand_middle_1_link",
+            "right_hand_thumb_2_link"
+          ],
+          "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_3_2/metrics.json",
+          "metrics_sha256": "062eaee2483bb9781da5db9f7041e7041e5e8c551fda9439a69f817addeddbf7"
+        }
+      ]
+    }
+  ],
+  "units": "meters",
+  "choices": {
+    "A": {
+      "forward_offset_m": 0.12,
+      "height_offset_m": 0.06,
+      "lateral_offset_m": 0.0,
+      "lift_m": 0.18,
+      "surface_fit": true
+    },
+    "B": {
+      "forward_offset_m": 0.14,
+      "height_offset_m": 0.06,
+      "lateral_offset_m": 0.0,
+      "lift_m": 0.18,
+      "surface_fit": true
+    }
+  }
+}

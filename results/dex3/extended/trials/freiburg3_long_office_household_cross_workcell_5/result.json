@@ -1,0 +1,22 @@
+{
+  "id": "freiburg3_long_office_household_cross_workcell_5",
+  "cohort": "skill_reuse",
+  "scene": "freiburg3_long_office_household",
+  "family": "cross_workcell",
+  "success": false,
+  "safe": null,
+  "subgoals": {},
+  "operators": [],
+  "first_failure": "held_route_screen",
+  "shared_reference_operators": [],
+  "workcell_index": 0,
+  "task_specification": {
+    "instruction": "Pick up the small red cube and place it on the cyan destination on the other worktable.",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": []
+  },
+  "execution": "blocked_held_route",
+  "task_variant": "cross_workcell"
+}

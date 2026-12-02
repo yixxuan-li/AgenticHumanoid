@@ -4,22 +4,22 @@ from humanoid_skill_lab.types import Observation, Pose
 
 
 class OnboardCamera:
-    """Simulated torso RGB-D camera; extrinsics use proprioceptive camera pose.
+    """Simulated onboard RGB-D camera with proprioceptive extrinsics.
 
     Optical coordinates: right/down/forward. Installation is an experimental
     configuration, not a claim of calibrated physical G1 hardware placement.
     """
-    def __init__(self, model, width=320, height=240, object_bodies=None):
+    def __init__(self, model, width=320, height=240, object_bodies=None, *, camera_name="onboard"):
         self.model = model
         self.object_bodies = {"object": "env_cube", "target": "env_target"} if object_bodies is None else object_bodies
         self.width, self.height = width, height
-        self.cid = model.camera("onboard").id
+        self.cid = model.camera(camera_name).id
         self.renderer = mujoco.Renderer(model, height=height, width=width)
         f = height / (2*np.tan(np.deg2rad(model.cam_fovy[self.cid])/2))
         self.intrinsics = np.array([[f, 0, (width-1)/2], [0, f, (height-1)/2], [0, 0, 1.]])
 
     def observe(self, data, mode):
-        self.renderer.update_scene(data, camera="onboard")
+        self.renderer.update_scene(data, camera=self.cid)
         rgb = self.renderer.render().copy()
         self.renderer.enable_depth_rendering()
         depth = self.renderer.render().copy()

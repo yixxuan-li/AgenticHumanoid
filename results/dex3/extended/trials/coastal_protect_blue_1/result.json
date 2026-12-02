@@ -1,0 +1,39 @@
+{
+  "id": "coastal_protect_blue_1",
+  "cohort": "skill_reuse",
+  "scene": "coastal",
+  "family": "sort",
+  "success": true,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 14.06,
+      "lift": 16.34,
+      "carry": 18.54,
+      "release": 24.72,
+      "stabilize": 25.46
+    },
+    "cube2": {}
+  },
+  "operators": [
+    "pick",
+    "place"
+  ],
+  "first_failure": null,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/coastal_protect_blue_1/metrics.json",
+  "metrics_sha256": "4b5e3333f82cdabdb9070043ecb1af4273b883856ce30a866bdaa24675b77113",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 0,
+  "task_specification": {
+    "instruction": "Place the red cube on the cyan pad. Leave the blue cube unchanged.",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": []
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/coastal_protect_blue_1",
+  "execution": "physics_executed",
+  "task_variant": "protect_blue"
+}

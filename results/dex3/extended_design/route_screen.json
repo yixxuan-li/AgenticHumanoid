@@ -1,0 +1,18 @@
+{
+  "japanese_modern_1": "Cross-workcell route or arrival table overlaps scene obstacles",
+  "japanese_modern_2": "Cross-workcell route or arrival table overlaps scene obstacles",
+  "japanese_modern": [
+    {
+      "index": 0,
+      "clearance_m": 0.8
+    }
+  ],
+  "freiburg2_desk_0": "Cross-workcell route or arrival table overlaps scene obstacles",
+  "freiburg2_desk_1": "Cross-workcell route or arrival table overlaps scene obstacles",
+  "freiburg2_desk_2": "Cross-workcell route or arrival table overlaps scene obstacles",
+  "freiburg2_desk": [],
+  "freiburg3_long_office_household_0": "Cross-workcell route or arrival table overlaps scene obstacles",
+  "freiburg3_long_office_household_1": "Cross-workcell route or arrival table overlaps scene obstacles",
+  "freiburg3_long_office_household_2": "Cross-workcell route or arrival table overlaps scene obstacles",
+  "freiburg3_long_office_household": []
+}

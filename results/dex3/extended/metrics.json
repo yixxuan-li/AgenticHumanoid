@@ -1,0 +1,884 @@
+{
+  "experiment_sha256": "e9be5564c4c4e1079994bae5c832c55feb597b9f13fe158c18e05f0c7fcd4743",
+  "controller_and_agent_version": "5cbc087a6cb6073f0df4e64918c8c41c990a94c739dad7670dd25ee667b2579a",
+  "execution_counts": {
+    "physics_executed": 16,
+    "blocked_workcell": 1,
+    "blocked_held_route": 2
+  },
+  "by_scene": {
+    "japanese_modern": {
+      "scheduled": 3,
+      "executed": 3,
+      "successes": 2,
+      "safety_passes": 3,
+      "safety_failures": 0,
+      "failures": {
+        "lift": 1
+      }
+    },
+    "coastal": {
+      "scheduled": 2,
+      "executed": 2,
+      "successes": 1,
+      "safety_passes": 2,
+      "safety_failures": 0,
+      "failures": {
+        "carry": 1
+      }
+    },
+    "urban": {
+      "scheduled": 2,
+      "executed": 2,
+      "successes": 1,
+      "safety_passes": 2,
+      "safety_failures": 0,
+      "failures": {
+        "carry": 1
+      }
+    },
+    "freiburg1_room": {
+      "scheduled": 1,
+      "executed": 0,
+      "successes": 0,
+      "safety_passes": 0,
+      "safety_failures": 0,
+      "failures": {
+        "workcell_screen": 1
+      }
+    },
+    "freiburg2_desk": {
+      "scheduled": 5,
+      "executed": 4,
+      "successes": 2,
+      "safety_passes": 4,
+      "safety_failures": 0,
+      "failures": {
+        "carry": 1,
+        "lift": 1,
+        "held_route_screen": 1
+      }
+    },
+    "freiburg3_long_office_household": {
+      "scheduled": 6,
+      "executed": 5,
+      "successes": 4,
+      "safety_passes": 5,
+      "safety_failures": 0,
+      "failures": {
+        "lift": 1,
+        "held_route_screen": 1
+      }
+    }
+  },
+  "by_family": {
+    "transfer": {
+      "scheduled": 10,
+      "executed": 9,
+      "successes": 4,
+      "safety_passes": 9,
+      "safety_failures": 0,
+      "failures": {
+        "lift": 2,
+        "carry": 3,
+        "workcell_screen": 1
+      }
+    },
+    "cross_workcell": {
+      "scheduled": 3,
+      "executed": 1,
+      "successes": 1,
+      "safety_passes": 1,
+      "safety_failures": 0,
+      "failures": {
+        "held_route_screen": 2
+      }
+    },
+    "sort": {
+      "scheduled": 4,
+      "executed": 4,
+      "successes": 4,
+      "safety_passes": 4,
+      "safety_failures": 0,
+      "failures": {}
+    },
+    "ordered_stow": {
+      "scheduled": 2,
+      "executed": 2,
+      "successes": 1,
+      "safety_passes": 2,
+      "safety_failures": 0,
+      "failures": {
+        "lift": 1
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "japanese_modern_transfer_0",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.9
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "lift",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_transfer_0/metrics.json",
+      "metrics_sha256": "b4354ce99743005f3936f6689f33e3bb04db71385e3f31551ef05cb9eb13de36",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 1,
+      "task_specification": {
+        "instruction": "pick the red cube and place it on the cyan destination",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_transfer_0",
+      "execution": "physics_executed",
+      "task_variant": "transfer"
+    },
+    {
+      "id": "japanese_modern_cross_workcell_1",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "cross_workcell",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.120000000000001,
+          "lift": 16.36,
+          "held_navigation": 22.04,
+          "carry": 22.14,
+          "release": 25.94,
+          "stabilize": 26.68
+        }
+      },
+      "operators": [
+        "pick",
+        "carry",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_cross_workcell_1/metrics.json",
+      "metrics_sha256": "07d4070d4ced5642d644f80c87e5169445f8cd2a34bf2aceb6bcb03776c9a0a9",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "Pick up the small red cube and place it on the cyan destination on the other worktable.",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_cross_workcell_1",
+      "execution": "physics_executed",
+      "task_variant": "cross_workcell"
+    },
+    {
+      "id": "japanese_modern_grasp_checkpoint_2",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.34,
+          "carry": 18.54,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_grasp_checkpoint_2/metrics.json",
+      "metrics_sha256": "8e95de59f1cfa1a3bac3a39d7c1336741e79d219aca7886de9a4bb72276dba9b",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "Confirm a secure hold on the red cube before setting it on the cyan pad.",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": [
+          [
+            "holding(right,cube)"
+          ]
+        ]
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_grasp_checkpoint_2",
+      "execution": "physics_executed",
+      "task_variant": "grasp_checkpoint"
+    },
+    {
+      "id": "coastal_transfer_0",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.9,
+          "lift": 16.38
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "carry",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/coastal_transfer_0/metrics.json",
+      "metrics_sha256": "c0ca4a4b192c4bb8c0367c2a346750951e83478ad6f52f6f66e480d491e29c3b",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 2,
+      "task_specification": {
+        "instruction": "pick the red cube and place it on the cyan destination",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/coastal_transfer_0",
+      "execution": "physics_executed",
+      "task_variant": "transfer"
+    },
+    {
+      "id": "coastal_protect_blue_1",
+      "cohort": "skill_reuse",
+      "scene": "coastal",
+      "family": "sort",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.06,
+          "lift": 16.34,
+          "carry": 18.54,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "cube2": {}
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/coastal_protect_blue_1/metrics.json",
+      "metrics_sha256": "4b5e3333f82cdabdb9070043ecb1af4273b883856ce30a866bdaa24675b77113",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "Place the red cube on the cyan pad. Leave the blue cube unchanged.",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/coastal_protect_blue_1",
+      "execution": "physics_executed",
+      "task_variant": "protect_blue"
+    },
+    {
+      "id": "urban_transfer_0",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.9,
+          "lift": 16.38
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "carry",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/urban_transfer_0/metrics.json",
+      "metrics_sha256": "d0c7e27c77d3745476e6e14795c7a9956d0c6a01199545c3f54345630b320474",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 2,
+      "task_specification": {
+        "instruction": "pick the red cube and place it on the cyan destination",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/urban_transfer_0",
+      "execution": "physics_executed",
+      "task_variant": "transfer"
+    },
+    {
+      "id": "urban_sort_1",
+      "cohort": "skill_reuse",
+      "scene": "urban",
+      "family": "sort",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.06,
+          "lift": 16.34,
+          "carry": 18.54,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "cube2": {
+          "grasp": 42.04,
+          "lift": 44.36,
+          "carry": 46.52,
+          "release": 52.18,
+          "stabilize": 52.92
+        }
+      },
+      "operators": [
+        "pick",
+        "place",
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/urban_sort_1/metrics.json",
+      "metrics_sha256": "f92cad9e3312d5a6bf657a29b25e75d06e1a44f4e4aa53c0238676e15966f902",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 1,
+      "task_specification": {
+        "instruction": "Place the red cube on the cyan pad and place the blue cube on the yellow pad.",
+        "goals": [
+          "object_in_region(cube,pad)",
+          "object_in_region(cube2,pad2)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/urban_sort_1",
+      "execution": "physics_executed",
+      "task_variant": "sort"
+    },
+    {
+      "id": "freiburg1_room_transfer_0",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg1_room",
+      "family": "transfer",
+      "success": false,
+      "safe": null,
+      "subgoals": {},
+      "operators": [],
+      "first_failure": "workcell_screen",
+      "shared_reference_operators": [],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "pick the red cube and place it on the cyan destination",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "execution": "blocked_workcell",
+      "task_variant": "transfer"
+    },
+    {
+      "id": "freiburg2_desk_transfer_0",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.1,
+          "lift": 16.36,
+          "carry": 18.54,
+          "release": 24.7,
+          "stabilize": 25.44
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_transfer_0/metrics.json",
+      "metrics_sha256": "e1e61bf38ce67607db823c60f00d0c8fe949aefb4ab776996cba0d68ee9df3fa",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "pick the red cube and place it on the cyan destination",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_transfer_0",
+      "execution": "physics_executed",
+      "task_variant": "transfer"
+    },
+    {
+      "id": "freiburg2_desk_transfer_1",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.9,
+          "lift": 16.38
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "carry",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_transfer_1/metrics.json",
+      "metrics_sha256": "7af821f32304d594293c1d56b778bd8b2fb5d9956f7078eef48162a4723571b9",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 1,
+      "task_specification": {
+        "instruction": "pick the red cube and place it on the cyan destination",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_transfer_1",
+      "execution": "physics_executed",
+      "task_variant": "transfer"
+    },
+    {
+      "id": "freiburg2_desk_sort_2",
+      "cohort": "skill_reuse",
+      "scene": "freiburg2_desk",
+      "family": "sort",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.120000000000001,
+          "lift": 16.36,
+          "carry": 18.54,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "cube2": {
+          "grasp": 42.04,
+          "lift": 44.36,
+          "carry": 46.54,
+          "release": 52.18,
+          "stabilize": 52.92
+        }
+      },
+      "operators": [
+        "pick",
+        "place",
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_sort_2/metrics.json",
+      "metrics_sha256": "0c7a78fd73681a9c664ff1e51ef8389d0864f072f164fe10bbc7b654b822b162",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "Place the red cube on the cyan pad and place the blue cube on the yellow pad.",
+        "goals": [
+          "object_in_region(cube,pad)",
+          "object_in_region(cube2,pad2)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_sort_2",
+      "execution": "physics_executed",
+      "task_variant": "sort"
+    },
+    {
+      "id": "freiburg2_desk_blue_then_red_3",
+      "cohort": "skill_reuse",
+      "scene": "freiburg2_desk",
+      "family": "ordered_stow",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 41.7
+        },
+        "cube2": {
+          "grasp": 14.040000000000001,
+          "lift": 16.38,
+          "carry": 18.48,
+          "release": 25.26,
+          "stabilize": 26.0
+        }
+      },
+      "operators": [
+        "pick",
+        "place",
+        "pick"
+      ],
+      "first_failure": "lift",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_blue_then_red_3/metrics.json",
+      "metrics_sha256": "53a9868d03cd148a1aefea3ea15f4077510da7b3268fd4fc1345746881298a44",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "First, place the blue cube on the yellow pad, then place the red cube on the cyan pad.",
+        "goals": [
+          "object_in_region(cube,pad)",
+          "object_in_region(cube2,pad2)"
+        ],
+        "ordered_goals": [
+          [
+            "object_in_region(cube2,pad2)"
+          ]
+        ]
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_blue_then_red_3",
+      "execution": "physics_executed",
+      "task_variant": "blue_then_red"
+    },
+    {
+      "id": "freiburg2_desk_cross_workcell_4",
+      "cohort": "skill_reuse",
+      "scene": "freiburg2_desk",
+      "family": "cross_workcell",
+      "success": false,
+      "safe": null,
+      "subgoals": {},
+      "operators": [],
+      "first_failure": "held_route_screen",
+      "shared_reference_operators": [],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "Pick up the small red cube and place it on the cyan destination on the other worktable.",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "execution": "blocked_held_route",
+      "task_variant": "cross_workcell"
+    },
+    {
+      "id": "freiburg3_long_office_household_transfer_0",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.120000000000001,
+          "lift": 16.36,
+          "carry": 18.54,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_transfer_0/metrics.json",
+      "metrics_sha256": "085dc3ceef122229ce4f8416ff68ab0d688fec0817e557b3e31288bfb8ba12d7",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "pick the red cube and place it on the cyan destination",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_transfer_0",
+      "execution": "physics_executed",
+      "task_variant": "transfer"
+    },
+    {
+      "id": "freiburg3_long_office_household_transfer_1",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.9
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "lift",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_transfer_1/metrics.json",
+      "metrics_sha256": "3275e45b296c78e81535dac32406a201811af0b514ea391ecc1538347f32d355",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 1,
+      "task_specification": {
+        "instruction": "pick the red cube and place it on the cyan destination",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_transfer_1",
+      "execution": "physics_executed",
+      "task_variant": "transfer"
+    },
+    {
+      "id": "freiburg3_long_office_household_ordered_stow_2",
+      "cohort": "skill_reuse",
+      "scene": "freiburg3_long_office_household",
+      "family": "ordered_stow",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.06,
+          "lift": 16.34,
+          "carry": 18.54,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "cube2": {
+          "grasp": 42.04,
+          "lift": 44.36,
+          "carry": 46.54,
+          "release": 52.1,
+          "stabilize": 52.84
+        }
+      },
+      "operators": [
+        "pick",
+        "place",
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_ordered_stow_2/metrics.json",
+      "metrics_sha256": "dc381449d4e362a9665448a62c02ca2c92d242f7b05af99410fcc27c0c114857",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "First, place the red cube on the cyan pad, then place the blue cube on the yellow pad.",
+        "goals": [
+          "object_in_region(cube,pad)",
+          "object_in_region(cube2,pad2)"
+        ],
+        "ordered_goals": [
+          [
+            "object_in_region(cube,pad)"
+          ]
+        ]
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_ordered_stow_2",
+      "execution": "physics_executed",
+      "task_variant": "ordered_stow"
+    },
+    {
+      "id": "freiburg3_long_office_household_protect_blue_3",
+      "cohort": "skill_reuse",
+      "scene": "freiburg3_long_office_household",
+      "family": "sort",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.34,
+          "carry": 18.54,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "cube2": {}
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_protect_blue_3/metrics.json",
+      "metrics_sha256": "0cafdac9e329656744fa36f5e56f65eba0d3ac2d2badc219646c6616feb884e9",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "Place the red cube on the cyan pad. Leave the blue cube unchanged.",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_protect_blue_3",
+      "execution": "physics_executed",
+      "task_variant": "protect_blue"
+    },
+    {
+      "id": "freiburg3_long_office_household_grasp_checkpoint_4",
+      "cohort": "skill_reuse",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.120000000000001,
+          "lift": 16.36,
+          "carry": 18.54,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_grasp_checkpoint_4/metrics.json",
+      "metrics_sha256": "eb117efe990f3b7e7fac052a0ef0a3e31d27e02703c5f9f9d88f67c18836a807",
+      "shared_reference_operators": [
+        "pick"
+      ],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "Confirm a secure hold on the red cube before setting it on the cyan pad.",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": [
+          [
+            "holding(right,cube)"
+          ]
+        ]
+      },
+      "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_grasp_checkpoint_4",
+      "execution": "physics_executed",
+      "task_variant": "grasp_checkpoint"
+    },
+    {
+      "id": "freiburg3_long_office_household_cross_workcell_5",
+      "cohort": "skill_reuse",
+      "scene": "freiburg3_long_office_household",
+      "family": "cross_workcell",
+      "success": false,
+      "safe": null,
+      "subgoals": {},
+      "operators": [],
+      "first_failure": "held_route_screen",
+      "shared_reference_operators": [],
+      "workcell_index": 0,
+      "task_specification": {
+        "instruction": "Pick up the small red cube and place it on the cyan destination on the other worktable.",
+        "goals": [
+          "object_in_region(cube,pad)"
+        ],
+        "ordered_goals": []
+      },
+      "execution": "blocked_held_route",
+      "task_variant": "cross_workcell"
+    }
+  ],
+  "by_task": {
+    "transfer": {
+      "scheduled": 8,
+      "executed": 7,
+      "successes": 2,
+      "safety_passes": 7,
+      "first_failures": {
+        "lift": 2,
+        "carry": 3,
+        "workcell_screen": 1
+      }
+    },
+    "cross_workcell": {
+      "scheduled": 3,
+      "executed": 1,
+      "successes": 1,
+      "safety_passes": 1,
+      "first_failures": {
+        "held_route_screen": 2
+      }
+    },
+    "grasp_checkpoint": {
+      "scheduled": 2,
+      "executed": 2,
+      "successes": 2,
+      "safety_passes": 2,
+      "first_failures": {}
+    },
+    "protect_blue": {
+      "scheduled": 2,
+      "executed": 2,
+      "successes": 2,
+      "safety_passes": 2,
+      "first_failures": {}
+    },
+    "sort": {
+      "scheduled": 2,
+      "executed": 2,
+      "successes": 2,
+      "safety_passes": 2,
+      "first_failures": {}
+    },
+    "blue_then_red": {
+      "scheduled": 1,
+      "executed": 1,
+      "successes": 0,
+      "safety_passes": 1,
+      "first_failures": {
+        "lift": 1
+      }
+    },
+    "ordered_stow": {
+      "scheduled": 1,
+      "executed": 1,
+      "successes": 1,
+      "safety_passes": 1,
+      "first_failures": {}
+    }
+  }
+}

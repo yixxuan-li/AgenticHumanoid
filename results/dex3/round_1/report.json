@@ -1,0 +1,380 @@
+{
+  "freeze_sha256": "638ba7e219f41d158703c2f47119b2eede065ddf9753ebd0879bdcb43fb7d2da",
+  "cohorts": {
+    "same_task_reference": {
+      "trials": 3,
+      "successes": 1,
+      "full_success_rate": 0.3333333333333333,
+      "safe": 3,
+      "unsafe": 0,
+      "safety_unmeasured": 0,
+      "failure_stages": {
+        "lift": 1,
+        "release": 1
+      }
+    },
+    "same_task_unseen": {
+      "trials": 6,
+      "successes": 2,
+      "full_success_rate": 0.3333333333333333,
+      "safe": 6,
+      "unsafe": 0,
+      "safety_unmeasured": 0,
+      "failure_stages": {
+        "lift": 2,
+        "carry": 1,
+        "grasp": 1
+      }
+    },
+    "skill_reuse": {
+      "trials": 4,
+      "successes": 2,
+      "full_success_rate": 0.5,
+      "safe": 4,
+      "unsafe": 0,
+      "safety_unmeasured": 0,
+      "failure_stages": {
+        "grasp": 2
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "japanese_modern_0",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.42,
+          "lift": 16.52,
+          "carry": 18.740000000000002,
+          "release": 23.06,
+          "stabilize": 25.060000000000002
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/japanese_modern_0/metrics.json",
+      "metrics_sha256": "840d93ed04fafbf715683817031d3c7cf09f3b77696e8463c9fd5166286eec47",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "japanese_modern_1",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.3
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "lift",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/japanese_modern_1/metrics.json",
+      "metrics_sha256": "bb89ee9e466fac3d06ee6d4a5d1a68a11fa075a0205e17d14d554d09da938039",
+      "shared_reference_operators": [
+        "pick"
+      ]
+    },
+    {
+      "id": "japanese_modern_2",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.06,
+          "lift": 16.38,
+          "carry": 18.7
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": "release",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/japanese_modern_2/metrics.json",
+      "metrics_sha256": "18f486895a8f59a8c36f353f456d6c5e914cbc124b9af0d62a0badfe010fa2f5",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "coastal_0",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.36,
+          "lift": 16.5,
+          "carry": 18.72,
+          "release": 23.06,
+          "stabilize": 25.04
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/coastal_0/metrics.json",
+      "metrics_sha256": "9c25c03f1570622d55e6e48c9e16aaa7f072b9284fd88de2cce1d9a25abe0501",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "coastal_1",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.24
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "lift",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/coastal_1/metrics.json",
+      "metrics_sha256": "d513ec297a72c96cc4ea943a5c18e094b876caf236f05a5c4fb54a281f9d982b",
+      "shared_reference_operators": [
+        "pick"
+      ]
+    },
+    {
+      "id": "coastal_2",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.32,
+          "lift": 16.48,
+          "carry": 18.7,
+          "release": 23.06,
+          "stabilize": 25.080000000000002
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/coastal_2/metrics.json",
+      "metrics_sha256": "ed0b25cc0096e43686ee1286fdf103e2915f9985d9817db21a9a75d81a0eb1b9",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "urban_0",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.46
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "carry",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/urban_0/metrics.json",
+      "metrics_sha256": "f12e8b527dd51d283f28def17dbb5422afa77401ff06511c15a6eb206dc84c03",
+      "shared_reference_operators": [
+        "pick"
+      ]
+    },
+    {
+      "id": "urban_1",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {}
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "grasp",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/urban_1/metrics.json",
+      "metrics_sha256": "39be9cc12e53775ffa784d96da33bac361da7465a2e579295bf56b1bf600280d",
+      "shared_reference_operators": [
+        "pick"
+      ]
+    },
+    {
+      "id": "urban_2",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.9
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "lift",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/urban_2/metrics.json",
+      "metrics_sha256": "b739308b12c248a1d516ad4d918408b97fb6e0ec78b84dbca0ba1410326a094a",
+      "shared_reference_operators": [
+        "pick"
+      ]
+    },
+    {
+      "id": "reuse_ordered_stow_0",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "ordered_stow",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {},
+        "cube2": {
+          "grasp": 13.92,
+          "lift": 16.42,
+          "carry": 18.52,
+          "release": 23.0,
+          "stabilize": 24.78
+        }
+      },
+      "operators": [
+        "pick",
+        "place",
+        "pick"
+      ],
+      "first_failure": "grasp",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/reuse_ordered_stow_0/metrics.json",
+      "metrics_sha256": "c75e6d9fb1e93f2021d8cc84fc9f4ba262126f8787a5535c4133fbe339f9ab40",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "reuse_ordered_stow_1",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "ordered_stow",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {},
+        "cube2": {
+          "grasp": 13.88,
+          "lift": 16.4,
+          "carry": 18.8,
+          "release": 23.04,
+          "stabilize": 24.88
+        }
+      },
+      "operators": [
+        "pick",
+        "place",
+        "pick"
+      ],
+      "first_failure": "grasp",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/reuse_ordered_stow_1/metrics.json",
+      "metrics_sha256": "db7c30b932401b6ec21027f34ae5ff51f63e5f291dd2164d923df85fe34c98ed",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "reuse_sort_0",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "sort",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {},
+        "cube2": {
+          "grasp": 13.96,
+          "lift": 16.38,
+          "carry": 18.52,
+          "release": 23.86,
+          "stabilize": 24.6
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/reuse_sort_0/metrics.json",
+      "metrics_sha256": "bce4e3d8c437897c377a30ecbf615acd0451bbe9788a72c6926088c174b6cb4d",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "reuse_sort_1",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "sort",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {},
+        "cube2": {
+          "grasp": 13.88,
+          "lift": 16.4,
+          "carry": 18.82,
+          "release": 23.88,
+          "stabilize": 24.62
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/reuse_sort_1/metrics.json",
+      "metrics_sha256": "c79a5fc39b09f8b9603e5981ab6c4e11dd75a9103d6380454e48b740ecefed23",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    }
+  ]
+}

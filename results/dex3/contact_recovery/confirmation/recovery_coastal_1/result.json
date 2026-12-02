@@ -1,0 +1,29 @@
+{
+  "arm": "recovery",
+  "case": "coastal_1",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.88,
+      "lift": 31.52,
+      "carry": 34.0,
+      "release": 39.7,
+      "stabilize": 40.44
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 20.231679916381836,
+    "max_lift_m": 0.18563103675842285,
+    "final_xy_error_m": 0.025871628066131556
+  },
+  "retries": [
+    {
+      "object": "cube",
+      "time_s": 17.0,
+      "reason": "lost_opposed_contact"
+    }
+  ],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/confirmation/recovery_coastal_1/metrics.json",
+  "metrics_sha256": "368a13e7ad3e1d3a6ec44674eca5de4cd4c2f64c60842ad915ae1981299e8125"
+}

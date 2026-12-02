@@ -1,0 +1,9 @@
+{
+  "instruction": "Pick the small blue cube and place it on the yellow destination.",
+  "goals": [
+    "object_in_region(cube,pad)"
+  ],
+  "ordered_goals": [
+    "object_in_region(cube,pad)"
+  ]
+}

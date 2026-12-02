@@ -1,0 +1,43 @@
+{
+  "scene_fingerprint": "5afcec37b3c44e1fc7aa17bb069fcd5da32a44a2b4ef635d010e049731c89840",
+  "candidates": 37965,
+  "selected": [
+    {
+      "position": [
+        8.36,
+        6.2,
+        0.76
+      ],
+      "yaw": 0.0,
+      "clearance_m": 0.37947331922020555,
+      "floor_distance_p90_m": 0.009157626983243423
+    },
+    {
+      "position": [
+        7.08,
+        6.28,
+        0.76
+      ],
+      "yaw": 2.356194490192345,
+      "clearance_m": 0.34409301068170506,
+      "floor_distance_p90_m": 0.01084949164740336
+    },
+    {
+      "position": [
+        7.72,
+        6.5600000000000005,
+        0.76
+      ],
+      "yaw": 0.7853981633974483,
+      "clearance_m": 0.4019950248448356,
+      "floor_distance_p90_m": 0.012951211688876852
+    }
+  ],
+  "status": "ready",
+  "physics_executed": false,
+  "screen": "0.4m robot envelope + full authored table footprint against 1.4m occupancy; observed floor support within 0.25m for 90% of robot envelope",
+  "limitations": [
+    "2D screen must be followed by actual robot/prop preflight and dynamics.",
+    "Static furniture remains fixed and approximate."
+  ]
+}

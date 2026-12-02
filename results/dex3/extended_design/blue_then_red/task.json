@@ -1,0 +1,12 @@
+{
+  "instruction": "First, place the blue cube on the yellow pad, then place the red cube on the cyan pad.",
+  "goals": [
+    "object_in_region(cube,pad)",
+    "object_in_region(cube2,pad2)"
+  ],
+  "ordered_goals": [
+    [
+      "object_in_region(cube2,pad2)"
+    ]
+  ]
+}

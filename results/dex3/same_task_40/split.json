@@ -1,0 +1,676 @@
+{
+  "program": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/program.json",
+  "knowledge": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/knowledge.json",
+  "acceptance": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/acceptance.json",
+  "model": "/home/lhy/.cache/huggingface/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203",
+  "scenes": {
+    "japanese_modern": {
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/scene.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/workcell.json"
+    },
+    "coastal": {
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/coastal/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/coastal/scene.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/coastal/workcell.json"
+    },
+    "urban": {
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/urban/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/urban/scene.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/urban/workcell.json"
+    },
+    "freiburg2_desk": {
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/robustness_20261125/freiburg2_desk/scene/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/robustness_20261125/freiburg2_desk/atlas/splats/refinedSplats_2000000.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/results/dex3/scene_screening/freiburg2_desk.json"
+    },
+    "freiburg3_long_office_household": {
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/robustness_20261125/freiburg3_long_office_household/scene/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/robustness_20261125/freiburg3_long_office_household/atlas/splats/refinedSplats_2000000.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/results/dex3/scene_screening/freiburg3_long_office_household.json"
+    }
+  },
+  "cases": [
+    {
+      "id": "japanese_modern_01",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "japanese_modern_02",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.017,
+        0.011
+      ],
+      "destination_offset": [
+        -0.012,
+        0.016
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "japanese_modern_03",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "japanese_modern_04",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.003,
+        0.019
+      ],
+      "destination_offset": [
+        -0.019,
+        -0.007
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "japanese_modern_05",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "japanese_modern_06",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.015,
+        0.006
+      ],
+      "destination_offset": [
+        -0.015,
+        -0.019
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "japanese_modern_07",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "japanese_modern_08",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.026,
+        0.013
+      ],
+      "destination_offset": [
+        -0.008,
+        -0.015
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "coastal_01",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "coastal_02",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.017,
+        0.011
+      ],
+      "destination_offset": [
+        -0.012,
+        0.016
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "coastal_03",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "coastal_04",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.003,
+        0.019
+      ],
+      "destination_offset": [
+        -0.019,
+        -0.007
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "coastal_05",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "coastal_06",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.015,
+        0.006
+      ],
+      "destination_offset": [
+        -0.015,
+        -0.019
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "coastal_07",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "coastal_08",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.026,
+        0.013
+      ],
+      "destination_offset": [
+        -0.008,
+        -0.015
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "urban_01",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "urban_02",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.017,
+        0.011
+      ],
+      "destination_offset": [
+        -0.012,
+        0.016
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "urban_03",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "urban_04",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.003,
+        0.019
+      ],
+      "destination_offset": [
+        -0.019,
+        -0.007
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "urban_05",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "urban_06",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.015,
+        0.006
+      ],
+      "destination_offset": [
+        -0.015,
+        -0.019
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "urban_07",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "urban_08",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.026,
+        0.013
+      ],
+      "destination_offset": [
+        -0.008,
+        -0.015
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "freiburg2_desk_01",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "freiburg2_desk_02",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.017,
+        0.011
+      ],
+      "destination_offset": [
+        -0.012,
+        0.016
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "freiburg2_desk_03",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "freiburg2_desk_04",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.003,
+        0.019
+      ],
+      "destination_offset": [
+        -0.019,
+        -0.007
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "freiburg2_desk_05",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "freiburg2_desk_06",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.015,
+        0.006
+      ],
+      "destination_offset": [
+        -0.015,
+        -0.019
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "freiburg2_desk_07",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "freiburg2_desk_08",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.026,
+        0.013
+      ],
+      "destination_offset": [
+        -0.008,
+        -0.015
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "freiburg3_long_office_household_01",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "freiburg3_long_office_household_02",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.017,
+        0.011
+      ],
+      "destination_offset": [
+        -0.012,
+        0.016
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "freiburg3_long_office_household_03",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "freiburg3_long_office_household_04",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        -0.003,
+        0.019
+      ],
+      "destination_offset": [
+        -0.019,
+        -0.007
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "freiburg3_long_office_household_05",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "freiburg3_long_office_household_06",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.015,
+        0.006
+      ],
+      "destination_offset": [
+        -0.015,
+        -0.019
+      ],
+      "workcell_index": 1
+    },
+    {
+      "id": "freiburg3_long_office_household_07",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "freiburg3_long_office_household_08",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/task_transfer/task.json",
+      "source_offset": [
+        0.026,
+        0.013
+      ],
+      "destination_offset": [
+        -0.008,
+        -0.015
+      ],
+      "workcell_index": 1
+    }
+  ],
+  "same_task_only": true
+}

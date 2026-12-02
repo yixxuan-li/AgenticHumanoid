@@ -1,0 +1,19 @@
+{
+  "arm": "baseline",
+  "case": "coastal_1",
+  "assessment": {
+    "success": false,
+    "first_failed_gate": "lift",
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.88
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 15.309353828430176,
+    "max_lift_m": 0.004610717296600342,
+    "final_xy_error_m": 0.17680211369386184
+  },
+  "retries": [],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/confirmation/baseline_coastal_1/metrics.json",
+  "metrics_sha256": "e9460ac199ff5b26004f08c7561c4645f1022b65bad9ead78b09b9d5e2a5b5f1"
+}

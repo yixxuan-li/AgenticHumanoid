@@ -1,0 +1,12 @@
+{
+  "scene_fingerprint": "d768dae94c3f7b060872fdf90942294ff1d938fc485eb77b58fefc3db2d75226",
+  "candidates": 0,
+  "selected": [],
+  "status": "blocked_no_observed_clear_workcell",
+  "physics_executed": false,
+  "screen": "0.4m robot envelope + full authored table footprint against 1.4m occupancy; observed floor support within 0.25m for 90% of robot envelope",
+  "limitations": [
+    "2D screen must be followed by actual robot/prop preflight and dynamics.",
+    "Static furniture remains fixed and approximate."
+  ]
+}

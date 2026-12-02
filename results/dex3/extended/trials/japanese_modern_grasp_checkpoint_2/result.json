@@ -1,0 +1,42 @@
+{
+  "id": "japanese_modern_grasp_checkpoint_2",
+  "cohort": "skill_reuse",
+  "scene": "japanese_modern",
+  "family": "transfer",
+  "success": true,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 14.08,
+      "lift": 16.34,
+      "carry": 18.54,
+      "release": 24.72,
+      "stabilize": 25.46
+    }
+  },
+  "operators": [
+    "pick",
+    "place"
+  ],
+  "first_failure": null,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_grasp_checkpoint_2/metrics.json",
+  "metrics_sha256": "8e95de59f1cfa1a3bac3a39d7c1336741e79d219aca7886de9a4bb72276dba9b",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 0,
+  "task_specification": {
+    "instruction": "Confirm a secure hold on the red cube before setting it on the cyan pad.",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": [
+      [
+        "holding(right,cube)"
+      ]
+    ]
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_grasp_checkpoint_2",
+  "execution": "physics_executed",
+  "task_variant": "grasp_checkpoint"
+}

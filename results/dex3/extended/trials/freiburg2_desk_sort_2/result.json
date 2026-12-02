@@ -1,0 +1,48 @@
+{
+  "id": "freiburg2_desk_sort_2",
+  "cohort": "skill_reuse",
+  "scene": "freiburg2_desk",
+  "family": "sort",
+  "success": true,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 14.120000000000001,
+      "lift": 16.36,
+      "carry": 18.54,
+      "release": 24.72,
+      "stabilize": 25.46
+    },
+    "cube2": {
+      "grasp": 42.04,
+      "lift": 44.36,
+      "carry": 46.54,
+      "release": 52.18,
+      "stabilize": 52.92
+    }
+  },
+  "operators": [
+    "pick",
+    "place",
+    "pick",
+    "place"
+  ],
+  "first_failure": null,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_sort_2/metrics.json",
+  "metrics_sha256": "0c7a78fd73681a9c664ff1e51ef8389d0864f072f164fe10bbc7b654b822b162",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 0,
+  "task_specification": {
+    "instruction": "Place the red cube on the cyan pad and place the blue cube on the yellow pad.",
+    "goals": [
+      "object_in_region(cube,pad)",
+      "object_in_region(cube2,pad2)"
+    ],
+    "ordered_goals": []
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg2_desk_sort_2",
+  "execution": "physics_executed",
+  "task_variant": "sort"
+}

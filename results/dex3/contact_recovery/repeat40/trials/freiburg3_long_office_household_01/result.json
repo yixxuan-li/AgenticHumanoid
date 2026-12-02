@@ -1,0 +1,53 @@
+{
+  "id": "freiburg3_long_office_household_01",
+  "scene": "freiburg3_long_office_household",
+  "baseline_success": true,
+  "baseline_first_failure": null,
+  "success": true,
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 14.1,
+      "lift": 16.34,
+      "carry": 18.8,
+      "release": 24.72,
+      "stabilize": 25.46
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 16.21881675720215,
+    "max_lift_m": 0.18452948331832886,
+    "final_xy_error_m": 0.02716595366663298
+  },
+  "safety": true,
+  "retries": 0,
+  "seconds": 27.99830436706543,
+  "composition": {
+    "status": "success",
+    "steps": [
+      {
+        "skill": "pick",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      },
+      {
+        "skill": "place",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      }
+    ],
+    "screen": {
+      "status": "feasible",
+      "steps": 2
+    }
+  },
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_01/metrics.json",
+  "metrics_sha256": "2b58079fa36c324bc5282072b5fda34d43a34071708cb3f2f1eab2477fa27cc2"
+}

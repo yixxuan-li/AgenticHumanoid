@@ -50,10 +50,24 @@ class Experiment:
         self.registry = Registry(self.output / "registry")
         self.history = deepcopy(config.get("prior_development_feedback", []))
         self.demonstration = None
-        if config.get("synthetic_demonstration"):
+        self.online_demonstrations = []
+        if config.get("demonstration_manifest") and config.get("synthetic_demonstration"):
+            raise ValueError("Choose one demonstration input")
+        if config.get("demonstration_manifest"):
+            from .demonstration import load_demonstration_manifest
+            self.demonstration = load_demonstration_manifest(config["demonstration_manifest"])
+        elif config.get("synthetic_demonstration"):
             from .demonstration import prepare_synthetic_demonstration
             self.demonstration = prepare_synthetic_demonstration(config["synthetic_demonstration"], self.output / "demonstration")
+        if self.demonstration:
             write_json(self.output / "demonstration.json", self.demonstration)
+        if config.get("demonstration_providers"):
+            from .demonstration import load_demonstration_manifest
+            from .demonstration_providers import generate_keyframe, retrieve_video
+            providers = {"retrieved_video": retrieve_video, "generated_keyframes": generate_keyframe}
+            for index, provider in enumerate(config["demonstration_providers"]):
+                manifest = providers[provider["kind"]](provider, self.output / f"online_demo_{index:02d}")
+                self.online_demonstrations.append(load_demonstration_manifest(manifest))
         write_json(self.output / "experiment.json", config)
 
     def run_set(self, skill, knowledge, split, label):
@@ -128,10 +142,13 @@ class Experiment:
                        "image_paths": [str(frames[0].resolve()), str(frames[len(frames)//2].resolve()), str(frames[-1].resolve())]}
             if self.demonstration:
                 context["synthetic_demonstration"] = self.demonstration
+            if self.online_demonstrations:
+                context["online_demonstrations"] = deepcopy(self.online_demonstrations)
             # UTF-8 bytes bound text token count conservatively; reserve 4096
             # tokens per low-detail image plus fixed system/message overhead.
             # Stop rather than submitting an unbounded prompt as history grows.
             image_count = len(context["image_paths"]) + len((self.demonstration or {}).get("image_paths", []))
+            image_count += sum(len(demo["image_paths"]) for demo in self.online_demonstrations)
             prompt_upper_bound = len(json.dumps(context, ensure_ascii=False).encode())+4096*image_count+2048
             attempts_reserved = min(llm.get("retries",0)+1, self.config["max_api_calls"]-self.api_calls)
             if not replay_path and self.tokens+(prompt_upper_bound+llm.get("max_output_tokens",5000))*attempts_reserved > self.config["max_tokens"]:

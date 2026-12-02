@@ -1,0 +1,2176 @@
+{
+  "freeze_sha256": "548fa1035ca1d9c8ec6bb6678215b676921e56a1ece3a9de623d2af23ed62263",
+  "by_scene": {
+    "japanese_modern": {
+      "trials": 8,
+      "baseline": 5,
+      "recovery": 7,
+      "safe": 8,
+      "retried": 3,
+      "regressions": 1,
+      "rescues": 3
+    },
+    "coastal": {
+      "trials": 8,
+      "baseline": 4,
+      "recovery": 8,
+      "safe": 8,
+      "retried": 3,
+      "regressions": 0,
+      "rescues": 4
+    },
+    "urban": {
+      "trials": 8,
+      "baseline": 6,
+      "recovery": 8,
+      "safe": 8,
+      "retried": 3,
+      "regressions": 0,
+      "rescues": 2
+    },
+    "freiburg2_desk": {
+      "trials": 8,
+      "baseline": 4,
+      "recovery": 7,
+      "safe": 8,
+      "retried": 3,
+      "regressions": 0,
+      "rescues": 3
+    },
+    "freiburg3_long_office_household": {
+      "trials": 8,
+      "baseline": 5,
+      "recovery": 7,
+      "safe": 8,
+      "retried": 4,
+      "regressions": 0,
+      "rescues": 2
+    },
+    "total": {
+      "trials": 40,
+      "baseline": 24,
+      "recovery": 37,
+      "safe": 40,
+      "retried": 16,
+      "regressions": 1,
+      "rescues": 14
+    }
+  },
+  "trials": [
+    {
+      "id": "japanese_modern_01",
+      "scene": "japanese_modern",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.08,
+          "lift": 16.34,
+          "carry": 18.8,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.221628189086914,
+        "max_lift_m": 0.18455034494400024,
+        "final_xy_error_m": 0.027173439235665512
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_01/metrics.json",
+      "metrics_sha256": "a49ff67dc5bab1a44e1191b198ecf05febc99131896a1db04219e9f28389c99a"
+    },
+    {
+      "id": "japanese_modern_02",
+      "scene": "japanese_modern",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 31.5,
+          "carry": 33.9,
+          "release": 39.74,
+          "stabilize": 40.480000000000004
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 18.493608474731445,
+        "max_lift_m": 0.17621392011642456,
+        "final_xy_error_m": 0.020238754575831033
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_02/metrics.json",
+      "metrics_sha256": "40f7d07eae7362f6bdbe81fa439a74656cd9a3b6b7b530ec9fb3c2758a3221bd"
+    },
+    {
+      "id": "japanese_modern_03",
+      "scene": "japanese_modern",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.08,
+          "lift": 16.32,
+          "carry": 18.72,
+          "release": 24.76,
+          "stabilize": 25.5
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.828852653503418,
+        "max_lift_m": 0.18177473545074463,
+        "final_xy_error_m": 0.023452102728471334
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_03/metrics.json",
+      "metrics_sha256": "d91fd6b2bc7ae8d44cb67aedae5ddf3ee81c05709ba52d6ad09f45e38c878eac"
+    },
+    {
+      "id": "japanese_modern_04",
+      "scene": "japanese_modern",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.9,
+          "lift": 31.52,
+          "carry": 33.72,
+          "release": 39.7,
+          "stabilize": 40.44
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 27.748397827148438,
+        "max_lift_m": 0.17738127708435059,
+        "final_xy_error_m": 0.02253290916111138
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_04/metrics.json",
+      "metrics_sha256": "109d4f5f18a6363b2ca85977d4131220437f3cd17254115e4e160e52020e4249"
+    },
+    {
+      "id": "japanese_modern_05",
+      "scene": "japanese_modern",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.040000000000001,
+          "lift": 16.34,
+          "carry": 18.56,
+          "release": 24.76,
+          "stabilize": 25.5
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.280316352844238,
+        "max_lift_m": 0.1805596947669983,
+        "final_xy_error_m": 0.02142080863700817
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_05/metrics.json",
+      "metrics_sha256": "040e84083ec83f027fbd85d58dc8ae54f83d795518fc52f9f52b391a85b95df5"
+    },
+    {
+      "id": "japanese_modern_06",
+      "scene": "japanese_modern",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 16.4,
+          "carry": 33.44,
+          "release": 39.660000000000004,
+          "stabilize": 40.4
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 19.2113094329834,
+        "max_lift_m": 0.18041056394577026,
+        "final_xy_error_m": 0.02361323668936027
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_06/metrics.json",
+      "metrics_sha256": "74136a5101c029d7c59a8365881ffbb26218cf942d86cee6c6b3c32babc7fdb4"
+    },
+    {
+      "id": "japanese_modern_07",
+      "scene": "japanese_modern",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.14,
+          "lift": 16.36,
+          "carry": 18.44,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.45640754699707,
+        "max_lift_m": 0.17963486909866333,
+        "final_xy_error_m": 0.022008891195057133
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_07/metrics.json",
+      "metrics_sha256": "67352947b32d8aa4845ee6033aca90d7dff159a5d083a9642956cbad24133234"
+    },
+    {
+      "id": "japanese_modern_08",
+      "scene": "japanese_modern",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": false,
+      "assessment": {
+        "success": false,
+        "first_failed_gate": "carry",
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.9,
+          "lift": 16.4
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.302204132080078,
+        "max_lift_m": 0.14781111478805542,
+        "final_xy_error_m": 0.1575187992876595
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "action_failed",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_08/metrics.json",
+      "metrics_sha256": "7844911bf76db34d7d8b726c0feec0830d48bebc0403d5fe51dc3a90c61731c2"
+    },
+    {
+      "id": "coastal_01",
+      "scene": "coastal",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.040000000000001,
+          "lift": 16.34,
+          "carry": 18.8,
+          "release": 24.7,
+          "stabilize": 25.44
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.218687057495117,
+        "max_lift_m": 0.18458819389343262,
+        "final_xy_error_m": 0.027182336901958214
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_01/metrics.json",
+      "metrics_sha256": "7cd820d2ce4bf46599565784fddab62757a88bb09de6420441a1695bffe66734"
+    },
+    {
+      "id": "coastal_02",
+      "scene": "coastal",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 31.5,
+          "carry": 33.92,
+          "release": 39.72,
+          "stabilize": 40.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 18.50171661376953,
+        "max_lift_m": 0.1754286289215088,
+        "final_xy_error_m": 0.021063263615904437
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_02/metrics.json",
+      "metrics_sha256": "3b37b668b168e388593f6292b5423c79d92e00c77dcb36f94b917fa5fe7efa05"
+    },
+    {
+      "id": "coastal_03",
+      "scene": "coastal",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.08,
+          "lift": 16.32,
+          "carry": 18.72,
+          "release": 24.76,
+          "stabilize": 25.5
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.829412460327148,
+        "max_lift_m": 0.18178021907806396,
+        "final_xy_error_m": 0.023490341526199575
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_03/metrics.json",
+      "metrics_sha256": "7649cd7542a3b4d42b0036a04366e00dbefc938c6265c7e0664e607109598cdf"
+    },
+    {
+      "id": "coastal_04",
+      "scene": "coastal",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 31.52,
+          "carry": 33.72,
+          "release": 39.7,
+          "stabilize": 40.44
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 27.674802780151367,
+        "max_lift_m": 0.17726284265518188,
+        "final_xy_error_m": 0.022692678739530972
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_04/metrics.json",
+      "metrics_sha256": "cd7b330d3ab52c8c9990571479f3546bd7d6ff24c3722f06e1a89842c1dfb2cb"
+    },
+    {
+      "id": "coastal_05",
+      "scene": "coastal",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.040000000000001,
+          "lift": 16.34,
+          "carry": 18.56,
+          "release": 24.76,
+          "stabilize": 25.5
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.283512115478516,
+        "max_lift_m": 0.1805536150932312,
+        "final_xy_error_m": 0.021438551630050158
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_05/metrics.json",
+      "metrics_sha256": "e1346c200e0ceeebb6c7130f3250d8ceaa3d198f15b6758044e477fda917849b"
+    },
+    {
+      "id": "coastal_06",
+      "scene": "coastal",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.94,
+          "lift": 31.5,
+          "carry": 33.54,
+          "release": 39.64,
+          "stabilize": 40.38
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 21.131486892700195,
+        "max_lift_m": 0.1818150281906128,
+        "final_xy_error_m": 0.02363181156846623
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_06/metrics.json",
+      "metrics_sha256": "5e43b92117ef9aea7c576bbc2a72b278517111bab5d6fd00d3682fb59e495b24"
+    },
+    {
+      "id": "coastal_07",
+      "scene": "coastal",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.14,
+          "lift": 16.36,
+          "carry": 18.44,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.456348419189453,
+        "max_lift_m": 0.17964595556259155,
+        "final_xy_error_m": 0.022000651944062158
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_07/metrics.json",
+      "metrics_sha256": "1d0a40518b322847ec68ba06f5178be85912026b4b10db69e0b94519def246ac"
+    },
+    {
+      "id": "coastal_08",
+      "scene": "coastal",
+      "baseline_success": false,
+      "baseline_first_failure": "carry",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 16.38,
+          "carry": 18.62,
+          "release": 24.400000000000002,
+          "stabilize": 25.14
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.305681228637695,
+        "max_lift_m": 0.17527711391448975,
+        "final_xy_error_m": 0.03972178260755815
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/coastal_08/metrics.json",
+      "metrics_sha256": "b4b3ae36cbce96c64326abc5e9c34746f1a4dfa50fe9c2d23aba1752a932551e"
+    },
+    {
+      "id": "urban_01",
+      "scene": "urban",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.9,
+          "lift": 31.48,
+          "carry": 34.04,
+          "release": 39.82,
+          "stabilize": 40.56
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 19.020273208618164,
+        "max_lift_m": 0.18559467792510986,
+        "final_xy_error_m": 0.021776771892326265
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_01/metrics.json",
+      "metrics_sha256": "ae0af018a9d9576029d88bdee7f79fbc9c2bac7b22a0e58c59f3c3599521fb7f"
+    },
+    {
+      "id": "urban_02",
+      "scene": "urban",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.120000000000001,
+          "lift": 16.36,
+          "carry": 18.62,
+          "release": 24.66,
+          "stabilize": 25.400000000000002
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.678550720214844,
+        "max_lift_m": 0.17639881372451782,
+        "final_xy_error_m": 0.021400330246404125
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_02/metrics.json",
+      "metrics_sha256": "110de32caccdf21b35ed464b7c1b516903c5f3940482616e27def0f581b6e593"
+    },
+    {
+      "id": "urban_03",
+      "scene": "urban",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.88,
+          "lift": 31.5,
+          "carry": 33.84,
+          "release": 39.82,
+          "stabilize": 40.56
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 30.317380905151367,
+        "max_lift_m": 0.18260371685028076,
+        "final_xy_error_m": 0.020486326433048832
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_03/metrics.json",
+      "metrics_sha256": "2e2c488b3533c2d6bfc4a6c2f683519d5a750d3e594a296823dde3082c3a42d4"
+    },
+    {
+      "id": "urban_04",
+      "scene": "urban",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.1,
+          "lift": 16.38,
+          "carry": 18.48,
+          "release": 24.68,
+          "stabilize": 25.42
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.34359359741211,
+        "max_lift_m": 0.17817312479019165,
+        "final_xy_error_m": 0.024276570190949004
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_04/metrics.json",
+      "metrics_sha256": "f433d791c22890b6648648f577fd16816519922be487995de226d9b9f13f0234"
+    },
+    {
+      "id": "urban_05",
+      "scene": "urban",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.88,
+          "lift": 16.34,
+          "carry": 18.740000000000002,
+          "release": 24.76,
+          "stabilize": 25.5
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.274202346801758,
+        "max_lift_m": 0.17793405055999756,
+        "final_xy_error_m": 0.02306532145430552
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_05/metrics.json",
+      "metrics_sha256": "8a952371cc3d3b3d34324fd6d835a84540ea489ba9df273caa8e94848ee007ce"
+    },
+    {
+      "id": "urban_06",
+      "scene": "urban",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.14,
+          "lift": 16.36,
+          "carry": 18.38,
+          "release": 24.64,
+          "stabilize": 25.38
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.33865737915039,
+        "max_lift_m": 0.18125712871551514,
+        "final_xy_error_m": 0.02891031761718625
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_06/metrics.json",
+      "metrics_sha256": "e20ff35a0531083be2981711c56ba9a32402b99b690080c0121c922a0952ddbc"
+    },
+    {
+      "id": "urban_07",
+      "scene": "urban",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 16.38,
+          "carry": 33.78,
+          "release": 39.64,
+          "stabilize": 40.38
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 25.75564956665039,
+        "max_lift_m": 0.18078142404556274,
+        "final_xy_error_m": 0.02176550514125454
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_07/metrics.json",
+      "metrics_sha256": "bdae1a178a66fb7f4e1ef14eb22073708346421b48b1d54d2c736604248db593"
+    },
+    {
+      "id": "urban_08",
+      "scene": "urban",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.1,
+          "lift": 16.38,
+          "carry": 18.38,
+          "release": 24.7,
+          "stabilize": 25.44
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.021018981933594,
+        "max_lift_m": 0.18192386627197266,
+        "final_xy_error_m": 0.0259784123021586
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_08/metrics.json",
+      "metrics_sha256": "a976eb6390c9e10fbda3d24a8ea9745628f8eaa141119d33ccfa1ababa44ceb7"
+    },
+    {
+      "id": "freiburg2_desk_01",
+      "scene": "freiburg2_desk",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.06,
+          "lift": 16.34,
+          "carry": 18.8,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.220951080322266,
+        "max_lift_m": 0.18460458517074585,
+        "final_xy_error_m": 0.027071244677222474
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg2_desk_01/metrics.json",
+      "metrics_sha256": "3f4324131216e6df3a962c94efcb228a7045d82a45147de36615439934cf1f6c"
+    },
+    {
+      "id": "freiburg2_desk_02",
+      "scene": "freiburg2_desk",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 31.5,
+          "carry": 33.92,
+          "release": 39.72,
+          "stabilize": 40.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 18.42521858215332,
+        "max_lift_m": 0.17518186569213867,
+        "final_xy_error_m": 0.02123744518881293
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg2_desk_02/metrics.json",
+      "metrics_sha256": "96c64a2b3d7099ae02c91202f7b086ea0694bc3c1b2c49161663ed3584deb26a"
+    },
+    {
+      "id": "freiburg2_desk_03",
+      "scene": "freiburg2_desk",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.08,
+          "lift": 16.32,
+          "carry": 18.72,
+          "release": 24.76,
+          "stabilize": 25.5
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.917628288269043,
+        "max_lift_m": 0.1815483570098877,
+        "final_xy_error_m": 0.02360667854407388
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg2_desk_03/metrics.json",
+      "metrics_sha256": "e814e27aceae579c92d7013c272ddf247191bc8fc8d75ebd1d0645e55574c8c0"
+    },
+    {
+      "id": "freiburg2_desk_04",
+      "scene": "freiburg2_desk",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": false,
+      "assessment": {
+        "success": false,
+        "first_failed_gate": "stabilize",
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 31.44,
+          "carry": 33.76,
+          "release": 38.06
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 33.02302551269531,
+        "max_lift_m": 0.1764262318611145,
+        "final_xy_error_m": 0.04529100215918657
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "action_failed",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg2_desk_04/metrics.json",
+      "metrics_sha256": "d417ccb09d4f562b214d8169373cf65001573109d7c3b00b5464a3412a69154a"
+    },
+    {
+      "id": "freiburg2_desk_05",
+      "scene": "freiburg2_desk",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.1,
+          "lift": 16.34,
+          "carry": 18.56,
+          "release": 24.76,
+          "stabilize": 25.5
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.282917022705078,
+        "max_lift_m": 0.18028539419174194,
+        "final_xy_error_m": 0.02153215041450907
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg2_desk_05/metrics.json",
+      "metrics_sha256": "823661914a88c04dad6cd6be410dcbb670ce762f995d8b4ae11ce949585396bd"
+    },
+    {
+      "id": "freiburg2_desk_06",
+      "scene": "freiburg2_desk",
+      "baseline_success": false,
+      "baseline_first_failure": "carry",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 31.44,
+          "carry": 33.42,
+          "release": 39.24,
+          "stabilize": 39.980000000000004
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 34.37336349487305,
+        "max_lift_m": 0.18811219930648804,
+        "final_xy_error_m": 0.040584545071723
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg2_desk_06/metrics.json",
+      "metrics_sha256": "e63775d443979eeae91679f428e3743073b6af09120a77c56e5e56701ddc6dbe"
+    },
+    {
+      "id": "freiburg2_desk_07",
+      "scene": "freiburg2_desk",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.1,
+          "lift": 16.36,
+          "carry": 18.44,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.46964454650879,
+        "max_lift_m": 0.17981499433517456,
+        "final_xy_error_m": 0.021947772773738005
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg2_desk_07/metrics.json",
+      "metrics_sha256": "426a427f1db5dd31e3583b660065572d340a1828976b93ff97c730a64dd59874"
+    },
+    {
+      "id": "freiburg2_desk_08",
+      "scene": "freiburg2_desk",
+      "baseline_success": false,
+      "baseline_first_failure": "carry",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 16.38,
+          "carry": 18.6,
+          "release": 24.38,
+          "stabilize": 25.12
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.30140495300293,
+        "max_lift_m": 0.1757427453994751,
+        "final_xy_error_m": 0.03940258433464406
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg2_desk_08/metrics.json",
+      "metrics_sha256": "e02b51fddf4db2c46d28f7597d4a81a87eb54fbfbf4f13e0aa00b30da3ab63b8"
+    },
+    {
+      "id": "freiburg3_long_office_household_01",
+      "scene": "freiburg3_long_office_household",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.1,
+          "lift": 16.34,
+          "carry": 18.8,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.21881675720215,
+        "max_lift_m": 0.18452948331832886,
+        "final_xy_error_m": 0.02716595366663298
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_01/metrics.json",
+      "metrics_sha256": "2b58079fa36c324bc5282072b5fda34d43a34071708cb3f2f1eab2477fa27cc2"
+    },
+    {
+      "id": "freiburg3_long_office_household_02",
+      "scene": "freiburg3_long_office_household",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 31.52,
+          "carry": 33.92,
+          "release": 39.72,
+          "stabilize": 40.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 19.448759078979492,
+        "max_lift_m": 0.17507141828536987,
+        "final_xy_error_m": 0.02134590471536214
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_02/metrics.json",
+      "metrics_sha256": "4df3de96fd3bb606cf3aa577a03d173852e1f1724c4c4f96ceb68da61e835ec9"
+    },
+    {
+      "id": "freiburg3_long_office_household_03",
+      "scene": "freiburg3_long_office_household",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.08,
+          "lift": 16.32,
+          "carry": 18.72,
+          "release": 24.76,
+          "stabilize": 25.5
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.831665992736816,
+        "max_lift_m": 0.18161845207214355,
+        "final_xy_error_m": 0.023468827129777693
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_03/metrics.json",
+      "metrics_sha256": "6e47a1e1cd46ca0a393a684dbe9a136161108598126a8e96116e8d378b27fce2"
+    },
+    {
+      "id": "freiburg3_long_office_household_04",
+      "scene": "freiburg3_long_office_household",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": false,
+      "assessment": {
+        "success": false,
+        "first_failed_gate": "stabilize",
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 31.44,
+          "carry": 33.76,
+          "release": 38.06
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 31.642038345336914,
+        "max_lift_m": 0.1757410764694214,
+        "final_xy_error_m": 0.04545886224979935
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "action_failed",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_04/metrics.json",
+      "metrics_sha256": "07b393dbd956cd25b20b058be09fe1717df42e10e5bf0f4d0a097ba26658535e"
+    },
+    {
+      "id": "freiburg3_long_office_household_05",
+      "scene": "freiburg3_long_office_household",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.040000000000001,
+          "lift": 16.34,
+          "carry": 18.56,
+          "release": 24.740000000000002,
+          "stabilize": 25.48
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 15.28412914276123,
+        "max_lift_m": 0.18030041456222534,
+        "final_xy_error_m": 0.02155937134818975
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_05/metrics.json",
+      "metrics_sha256": "e1ffef8c1c6f89aca9b51bfda5de39af7906cd81ea687c30a323f62595a04593"
+    },
+    {
+      "id": "freiburg3_long_office_household_06",
+      "scene": "freiburg3_long_office_household",
+      "baseline_success": false,
+      "baseline_first_failure": "lift",
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.92,
+          "lift": 16.4,
+          "carry": 33.42,
+          "release": 39.660000000000004,
+          "stabilize": 40.4
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 19.52655029296875,
+        "max_lift_m": 0.1804218888282776,
+        "final_xy_error_m": 0.02391792197004637
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_06/metrics.json",
+      "metrics_sha256": "671a2738e27b400849481112d5bd67bd45ce19514233198e7f8a121e5694c260"
+    },
+    {
+      "id": "freiburg3_long_office_household_07",
+      "scene": "freiburg3_long_office_household",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.14,
+          "lift": 16.36,
+          "carry": 18.44,
+          "release": 24.72,
+          "stabilize": 25.46
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.466745376586914,
+        "max_lift_m": 0.17968976497650146,
+        "final_xy_error_m": 0.022007415851039838
+      },
+      "safety": true,
+      "retries": 0,
+      "seconds": 27.99830436706543,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_07/metrics.json",
+      "metrics_sha256": "91501684b96435ba6281db55046ea785bd628731be3d94cffbf0735e11287865"
+    },
+    {
+      "id": "freiburg3_long_office_household_08",
+      "scene": "freiburg3_long_office_household",
+      "baseline_success": true,
+      "baseline_first_failure": null,
+      "success": true,
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 13.94,
+          "lift": 31.46,
+          "carry": 33.52,
+          "release": 39.300000000000004,
+          "stabilize": 40.04
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 33.27398681640625,
+        "max_lift_m": 0.18668055534362793,
+        "final_xy_error_m": 0.03900424114089765
+      },
+      "safety": true,
+      "retries": 1,
+      "seconds": 42.99998092651367,
+      "composition": {
+        "status": "success",
+        "steps": [
+          {
+            "skill": "pick",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          },
+          {
+            "skill": "place",
+            "version": 9,
+            "bindings": {
+              "object": "cube",
+              "target": "pad"
+            }
+          }
+        ],
+        "screen": {
+          "status": "feasible",
+          "steps": 2
+        }
+      },
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/freiburg3_long_office_household_08/metrics.json",
+      "metrics_sha256": "e756ac6eb3bff02ac9889a4e3ea18d569e5ae6f6cb538983a99bc2d07a2eeaf9"
+    }
+  ]
+}

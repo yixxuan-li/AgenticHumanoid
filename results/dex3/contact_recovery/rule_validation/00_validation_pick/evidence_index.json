@@ -1,0 +1,67 @@
+{
+  "trial": "00_validation_pick",
+  "program": {
+    "version": 9,
+    "pick": {
+      "forward_offset_m": 0.1,
+      "height_offset_m": 0.07,
+      "lateral_offset_m": 0.0,
+      "lift_m": 0.18,
+      "surface_fit": true,
+      "contact_retry": {
+        "setback_delta_m": 0.02,
+        "height_delta_m": -0.01
+      }
+    },
+    "place": null,
+    "carry": {
+      "speed_m_s": 0.14,
+      "settle_seconds": 0.4
+    }
+  },
+  "assessment": {
+    "success": false,
+    "first_failed_gate": "carry",
+    "pick_success": true,
+    "gate_times_s": {
+      "grasp": 14.120000000000001,
+      "lift": 16.36
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 16.530405044555664,
+    "max_lift_m": 0.15333950519561768,
+    "final_xy_error_m": 0.1875332336505886
+  },
+  "scene": "c88cd38cc2d5d2896d99da60947098ec2dd11324ccadcaa5c12cbcd0efb67924",
+  "physics": "MuJoCo Warp",
+  "source_offset_m": [
+    0.004,
+    0.003
+  ],
+  "destination_offset_m": [
+    0.003,
+    -0.002
+  ],
+  "first_observation": {
+    "time_s": 0.0,
+    "block": [
+      5.273780019818773,
+      1.3608941040114872,
+      0.7410000245836161
+    ],
+    "destination": [
+      5.082990168668542,
+      1.3468691918169786,
+      0.7199999711206858
+    ]
+  },
+  "localization_observations": 30,
+  "contact_parts": [
+    "right_hand_index_1_link",
+    "right_hand_middle_1_link",
+    "right_hand_thumb_2_link"
+  ],
+  "wrist_error_m": 0.0479310340541368,
+  "program_file_sha256": "38b92e85423aef55396fa7d259acc5d3a472047b5e769940eb4a6429cbb467f7",
+  "evidence_sha256": "a7567e5648261cbf38172036f504f7a514110463aaae0c8fabecacba7eba0790"
+}

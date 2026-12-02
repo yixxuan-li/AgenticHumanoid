@@ -1,0 +1,575 @@
+{
+  "freeze_sha256": "6ef34bd11a4d7c675c17fa7d3dd8071860b60926206765dbb0779823f0de1c80",
+  "cohorts": {
+    "same_task_reference": {
+      "trials": 4,
+      "successes": 4,
+      "full_success_rate": 1.0,
+      "safe": 4,
+      "unsafe": 0,
+      "safety_unmeasured": 0,
+      "failure_stages": {}
+    },
+    "same_task_unseen": {
+      "trials": 16,
+      "successes": 14,
+      "full_success_rate": 0.875,
+      "safe": 16,
+      "unsafe": 0,
+      "safety_unmeasured": 0,
+      "failure_stages": {
+        "lift": 2
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "japanese_modern_01",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.34,
+          "carry": 18.8,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/japanese_modern_01/metrics.json",
+      "metrics_sha256": "8f255c7374f9e4965d3c908868322a3235275e5f8d69ba542fe712fc2050802c",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "japanese_modern_03",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.06,
+          "lift": 16.32,
+          "carry": 18.72,
+          "release": 24.76,
+          "stabilize": 25.5
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/japanese_modern_03/metrics.json",
+      "metrics_sha256": "553193d6c3035468268b88c58f06c1c6c88d09527f585962ebaa67103acbab51",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "japanese_modern_05",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.040000000000001,
+          "lift": 16.34,
+          "carry": 18.56,
+          "release": 24.76,
+          "stabilize": 25.5
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/japanese_modern_05/metrics.json",
+      "metrics_sha256": "ced300247cb02d30983e8f3aa51df938360183413639809c4e01ab4677641a7d",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "japanese_modern_07",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.120000000000001,
+          "lift": 16.36,
+          "carry": 18.44,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/japanese_modern_07/metrics.json",
+      "metrics_sha256": "a160483c9d43416f2fbe1216e5317756ace6fc9f803a6bd724c0008702657813",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "coastal_01",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.34,
+          "carry": 18.8,
+          "release": 24.7,
+          "stabilize": 25.44
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/coastal_01/metrics.json",
+      "metrics_sha256": "6f92d512686eeeba437852a6b9c5b9a038aac1e4ab3582489957cd96ca4b1a31",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "coastal_03",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.06,
+          "lift": 16.32,
+          "carry": 18.72,
+          "release": 24.76,
+          "stabilize": 25.5
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/coastal_03/metrics.json",
+      "metrics_sha256": "91e88fed4ee1e5940c67a25aa6c954ae3886c645bea8ab40c9706721ac39853b",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "coastal_05",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.040000000000001,
+          "lift": 16.34,
+          "carry": 18.56,
+          "release": 24.76,
+          "stabilize": 25.5
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/coastal_05/metrics.json",
+      "metrics_sha256": "6634ed556fa00c0b968e697dead40a806bcf068cbf734a77447060e2598b9365",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "coastal_07",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.14,
+          "lift": 16.36,
+          "carry": 18.44,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/coastal_07/metrics.json",
+      "metrics_sha256": "81d2bacbb916965435db4c360018e6c4c50333e816b63930ee57716d940760f6",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "urban_01",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.9
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "lift",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/urban_01/metrics.json",
+      "metrics_sha256": "0ee2bab9e29f86a2d5a359ee63f3e0a21f0dd59ad0d60752b2b063b5187da51d",
+      "shared_reference_operators": [
+        "pick"
+      ]
+    },
+    {
+      "id": "urban_03",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "success": false,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.88
+        }
+      },
+      "operators": [
+        "pick"
+      ],
+      "first_failure": "lift",
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/urban_03/metrics.json",
+      "metrics_sha256": "eae8390618f4acdba894ec8d5dd7e50b95ba72542592e9173c7feb8fc03a1b8c",
+      "shared_reference_operators": [
+        "pick"
+      ]
+    },
+    {
+      "id": "urban_05",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.9,
+          "lift": 16.34,
+          "carry": 18.76,
+          "release": 24.76,
+          "stabilize": 25.5
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/urban_05/metrics.json",
+      "metrics_sha256": "6b80b00b65619780d644c7c2d8652f1b06b0f83b2c2aa8698dd464e2c5d5b120",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "urban_07",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 13.92,
+          "lift": 16.38,
+          "carry": 18.78,
+          "release": 24.62,
+          "stabilize": 25.36
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/urban_07/metrics.json",
+      "metrics_sha256": "71437f7240f1284966a288baead9451061267677307fb45231d2b1a929292fb0",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "freiburg2_desk_01",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.1,
+          "lift": 16.34,
+          "carry": 18.8,
+          "release": 24.7,
+          "stabilize": 25.44
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/freiburg2_desk_01/metrics.json",
+      "metrics_sha256": "3d3a52e865ea1e4a12893c6b55fd3f4c80803e98deef0068fa5368bd1d3b0fa3",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "freiburg2_desk_03",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.32,
+          "carry": 18.72,
+          "release": 24.76,
+          "stabilize": 25.5
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/freiburg2_desk_03/metrics.json",
+      "metrics_sha256": "72be8f4f6f4309ab447fcea951abbc720a02f136f4181d140efd7a0466b7cc2e",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "freiburg2_desk_05",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.040000000000001,
+          "lift": 16.34,
+          "carry": 18.56,
+          "release": 24.740000000000002,
+          "stabilize": 25.48
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/freiburg2_desk_05/metrics.json",
+      "metrics_sha256": "ae381191c4a67a4379936fca0da24b7e1bcd6e1c6b8627ac9415efc3130e277c",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "freiburg2_desk_07",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.36,
+          "carry": 18.44,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/freiburg2_desk_07/metrics.json",
+      "metrics_sha256": "9c84392726ade21db19d800d79980198403b9127d4d485b3c9f00083f945717b",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "freiburg3_long_office_household_01",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.34,
+          "carry": 18.8,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/freiburg3_long_office_household_01/metrics.json",
+      "metrics_sha256": "86f47a60985e834c6b612868db8b0e1a70097583ade08a367e3f2973c6721dca",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "freiburg3_long_office_household_03",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.08,
+          "lift": 16.32,
+          "carry": 18.72,
+          "release": 24.76,
+          "stabilize": 25.5
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/freiburg3_long_office_household_03/metrics.json",
+      "metrics_sha256": "9fb63e22283ff6d4fe6263e9f1191f4b52b2c601840ab33d0a51e1bc72eee45e",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "freiburg3_long_office_household_05",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.040000000000001,
+          "lift": 16.34,
+          "carry": 18.56,
+          "release": 24.740000000000002,
+          "stabilize": 25.48
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/freiburg3_long_office_household_05/metrics.json",
+      "metrics_sha256": "462b970abd9f8af80b86731706748a54b6e8403d12d4c213c5ada806510d15de",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    },
+    {
+      "id": "freiburg3_long_office_household_07",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "success": true,
+      "safe": true,
+      "subgoals": {
+        "cube": {
+          "grasp": 14.06,
+          "lift": 16.36,
+          "carry": 18.44,
+          "release": 24.72,
+          "stabilize": 25.46
+        }
+      },
+      "operators": [
+        "pick",
+        "place"
+      ],
+      "first_failure": null,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/source/outputs/controller/pick/dex3_repeat40_shard_0/freiburg3_long_office_household_07/metrics.json",
+      "metrics_sha256": "898967f638ccd4dd31a2d6ea9c61ae8af610c5913d1d03be8812a3905fa20e21",
+      "shared_reference_operators": [
+        "pick",
+        "place"
+      ]
+    }
+  ]
+}

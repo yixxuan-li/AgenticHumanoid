@@ -1,0 +1,40 @@
+{
+  "id": "japanese_modern_cross_workcell_1",
+  "cohort": "skill_reuse",
+  "scene": "japanese_modern",
+  "family": "cross_workcell",
+  "success": true,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 14.120000000000001,
+      "lift": 16.36,
+      "held_navigation": 22.04,
+      "carry": 22.14,
+      "release": 25.94,
+      "stabilize": 26.68
+    }
+  },
+  "operators": [
+    "pick",
+    "carry",
+    "place"
+  ],
+  "first_failure": null,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_cross_workcell_1/metrics.json",
+  "metrics_sha256": "07d4070d4ced5642d644f80c87e5169445f8cd2a34bf2aceb6bcb03776c9a0a9",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 0,
+  "task_specification": {
+    "instruction": "Pick up the small red cube and place it on the cyan destination on the other worktable.",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": []
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_cross_workcell_1",
+  "execution": "physics_executed",
+  "task_variant": "cross_workcell"
+}

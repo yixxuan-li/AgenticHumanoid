@@ -1,0 +1,25 @@
+{
+  "scene": "freiburg2_desk",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.92,
+      "lift": 16.28,
+      "carry": 18.44,
+      "release": 23.94,
+      "stabilize": 24.68
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 14.357494354248047,
+    "max_lift_m": 0.18501347303390503,
+    "final_xy_error_m": 0.02015755115667589
+  },
+  "contact_parts": [
+    "right_hand_middle_1_link",
+    "right_hand_thumb_2_link"
+  ],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_3_2/metrics.json",
+  "metrics_sha256": "062eaee2483bb9781da5db9f7041e7041e5e8c551fda9439a69f817addeddbf7"
+}

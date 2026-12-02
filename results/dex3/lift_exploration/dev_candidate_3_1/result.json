@@ -1,0 +1,21 @@
+{
+  "scene": "urban",
+  "assessment": {
+    "success": false,
+    "first_failed_gate": "lift",
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.94
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 15.216734886169434,
+    "max_lift_m": 0.001656651496887207,
+    "final_xy_error_m": 0.24965635984980655
+  },
+  "contact_parts": [
+    "right_hand_middle_1_link",
+    "right_hand_thumb_2_link"
+  ],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/dev_candidate_3_1/metrics.json",
+  "metrics_sha256": "679017e23a0181fdefe0af5ade1df1140e7cb14fe0c04aeaac6f69eca4ad3c27"
+}

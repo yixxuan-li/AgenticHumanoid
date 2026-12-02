@@ -1,0 +1,7 @@
+{
+  "raw_order": [
+    "object_in_region(cube,pad)"
+  ],
+  "ordered_goals": [],
+  "reason": "Canonicalize milestone groups and omit action hints implied by the goal"
+}

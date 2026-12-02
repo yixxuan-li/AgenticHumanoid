@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "id": "japanese_modern_02",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/japanese_modern_02.json",
+      "source_offset": [
+        -0.017,
+        0.011
+      ],
+      "destination_offset": [
+        -0.012,
+        0.016
+      ],
+      "workcell_index": 1,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "5a981ff3d9b379b6737a491b5850921b4c35fec16b5df05fa886519956606e90"
+    },
+    {
+      "id": "japanese_modern_05",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/japanese_modern_05.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "40cce8b29d6d7bc5c749c7d71a1767ce0621e1a3390287e651d6f94cd1708754"
+    },
+    {
+      "id": "coastal_04",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/coastal_04.json",
+      "source_offset": [
+        -0.003,
+        0.019
+      ],
+      "destination_offset": [
+        -0.019,
+        -0.007
+      ],
+      "workcell_index": 1,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "51738db3d55a5f14ae29ac94b342188f1377ce7eabee8fd30e7f7296ccd18e29"
+    },
+    {
+      "id": "urban_01",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/urban_01.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "2f170e2be3c92f2ce5c7c520d6bb1fa6bf3831ced1798fb53345bed86b92c3e4"
+    },
+    {
+      "id": "freiburg2_desk_06",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg2_desk_06.json",
+      "source_offset": [
+        0.015,
+        0.006
+      ],
+      "destination_offset": [
+        -0.015,
+        -0.019
+      ],
+      "workcell_index": 1,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "01dd1fe9349d6d65292cfc46f514b90383093a3a2a799f903d22ad5377943eb8"
+    },
+    {
+      "id": "freiburg3_long_office_household_06",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg3_long_office_household_06.json",
+      "source_offset": [
+        0.015,
+        0.006
+      ],
+      "destination_offset": [
+        -0.015,
+        -0.019
+      ],
+      "workcell_index": 1,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "5780472e129cd3e5bb534aec95ae31666404e7b23cb8545d7a61a8fe3eb393e8"
+    }
+  ],
+  "baseline_freeze": "c6c1f0a11de32619500c0caa4dfe6a05a22a2ad5e016166ca9d728e9fbd6bcd1",
+  "runner_sha256": "13c1d2355054b7d49e646cc6a7ece8ef319f6512cd2a9e010039c601c45ade14",
+  "schema_sha256": "57addcbb085573bdf8b55286c0915f16555a5c4a4810f3260194cfdfab61eaa9"
+}

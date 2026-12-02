@@ -1,0 +1,750 @@
+{
+  "reference": {
+    "demonstrations": [
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/retrieved_transfer_demo/demonstration.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/generated_transfer_demo_v2/demonstration.json"
+    ],
+    "runs": {
+      "transfer": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/reference_transfer/metrics.json",
+      "sort": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/reference_sort/metrics.json",
+      "ordered_stow": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/reference_ordered_stow/metrics.json",
+      "cross_workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v2/reference_cross_workcell/metrics.json"
+    },
+    "knowledge_sha256": "c0bbda62cc1ad482cee1aff8f58393257bc9b9673d24ea4bbea6539adb46d284",
+    "program_sha256": "de3bc26b5ea6209e16c021bb5a82fb6e5a01d6aa7feec455eaca6258eada4962"
+  },
+  "source_commit": "940286706dee778dfd1dc716de2718951c2f9d19",
+  "source_files": {
+    "humanoid_skill_lab/__init__.py": "68a473be0881cd86189f086d6a554e92c8c4ff41068546d0d7d1ff043e984ce1",
+    "humanoid_skill_lab/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "humanoid_skill_lab/cli.py": "d3f2add933fd774746f51ea98bc0b4ef22ee3c3b6c0d7654a3b5d02264869675",
+    "humanoid_skill_lab/configs/ablation_fixed.json": "bde09fb6f3746df3eea114187e9ccfa6a64dfdfd0bcb00836b961ad77095885e",
+    "humanoid_skill_lab/configs/ablation_joint.json": "c1bffd10eba20e938df571b20f2512c53fce46c68da95b54b17883855972e631",
+    "humanoid_skill_lab/configs/ablation_skill_only.json": "35af2cc929b19bd4997c0a725a0a4eef488d4a570ff850d138c59510f6380275",
+    "humanoid_skill_lab/configs/ablation_symbolic_only.json": "10e9a7d2158eb6f7198c93b268aafbc6a522d66e8171917925799175d832cf87",
+    "humanoid_skill_lab/configs/body_height.json": "78579f84ed30b404ababd8594fedeaefd400ef326001eb824b99c58ff5695b83",
+    "humanoid_skill_lab/configs/experiment.json": "1246282b9f2ce8bb496dcd59c52201e6c330fcfe81f78c47a4b3be1e43ce790d",
+    "humanoid_skill_lab/configs/experiment_onboard.json": "113e36cd393522c77dedeea8f84f1cc414e03d48ede0d5209262fc4787c0cd72",
+    "humanoid_skill_lab/configs/experiment_onboard_occlusion.json": "218c919f05920d3322ba83ac87c4f5370047214c62917dcc90dfbcbbe80f42ee",
+    "humanoid_skill_lab/configs/llm.json": "b6ed574890a397885b25608ad9a354d05098dac2879a0b0168888f3f1a6fdc72",
+    "humanoid_skill_lab/configs/push.json": "d3e3819ec881d552feac6eb726a9caf3bd91c370f8876d27956db4b887290c38",
+    "humanoid_skill_lab/configs/push_calibrated.json": "79801a758034dc75faf20c96c5edca8b4f95d1cad4f639fc38adbeb184483d12",
+    "humanoid_skill_lab/configs/reach.json": "656faef72a5ed8540a60611a8c047622a033dd0fba8cba614c5364855cc400dd",
+    "humanoid_skill_lab/configs/real_robot_disabled.json": "e316656a2001f7257329b93d025691808e82a32b452c5c81384e86c8996f8577",
+    "humanoid_skill_lab/configs/scene_positions.json": "b08983bda525e85294db6d2f1e210c417a8335cb0a2795974deaa089732660b1",
+    "humanoid_skill_lab/configs/stand.json": "1e47553cd87217ff04ec99a1038ea3afebc0e9000d191e3779f3a118e929ff9f",
+    "humanoid_skill_lab/configs/turn.json": "368e92cb6d0dabfdd714961d1b9f0f1195b1774cd715278ee424bbe323df2079",
+    "humanoid_skill_lab/configs/upstream_files.json": "9d16f52f90dd53ca4acfc4f32e209c4b020e74bffab3a71e229e198e270c8ee6",
+    "humanoid_skill_lab/diagnostics.py": "a2b843b60a2037a328a7d3ac30f4f19a6ce654a4f5cc2aaae74f8a1d4a0cb5f5",
+    "humanoid_skill_lab/evaluation/__init__.py": "82c13214e1928422c892c71c23516544e4cdd8538841e1664be941c4a753dddc",
+    "humanoid_skill_lab/evaluation/control.py": "c7dd1f99d7da59181e2b3b42793efdac0d446cd3648aa88004efb78122ade79b",
+    "humanoid_skill_lab/evaluation/dex3_transfer.py": "54937edd4edc9a571ba1e35bb109fe56c982e94264bf10268a0b00bc06ca0140",
+    "humanoid_skill_lab/evaluation/oracle.py": "f500d327aec31dd589f7adbe07df4e9f583846f101a025abde34217f6ec2f7e7",
+    "humanoid_skill_lab/exploration/__init__.py": "a1fed54864fca2c8baa2afb107cd372a3332c7ea187e1d2272ae011c0dfd65b7",
+    "humanoid_skill_lab/exploration/curriculum.py": "cc056b41cbf589e838538d11eb5a9910bade46b94e8f7c1d33c7fc6e50989efd",
+    "humanoid_skill_lab/exploration/demonstration.py": "c3b500b74971b0c9498026c14c734873e7cb6c6bd5eb55a82ec61803b0581306",
+    "humanoid_skill_lab/exploration/demonstration_providers.py": "7886351d04283abb2d2ca38b63f79c3fe8e38cfcbbf63aa52967ebafb9e9e394",
+    "humanoid_skill_lab/exploration/experiment.py": "ea62a0bf1458fc906474172d7c895cfca2c0498d92a6000c5566fbdb1475daae",
+    "humanoid_skill_lab/exploration/gpt_client.py": "06e22aabaa9b43de5ea48bd5339e408489f656a4a1d991abad70d41fbf0dbf4d",
+    "humanoid_skill_lab/exploration/local_vision.py": "39b2a1c91f52d2efad1dba355629ada4c7603572649c8dd0d171ecceb5a51474",
+    "humanoid_skill_lab/exploration/promotion.py": "b9b729522d01015ac9ceb3c6d68f4966686956b8f33eb76fe575287a91fbfdaa",
+    "humanoid_skill_lab/exploration/proposer.py": "ee06e9fffeb2ccd889cfb5b7d9d3eda435ee2f768723adcf035e728a610b2710",
+    "humanoid_skill_lab/instructions.py": "c22594c6e8c14529954045f529da1e7708c4330a5d326060f2d34247895bfd41",
+    "humanoid_skill_lab/integrations/__init__.py": "fbf4439e468096daefc041215a263768667b665f540948d3ab300ba8829d0e94",
+    "humanoid_skill_lab/integrations/dex3_layout.py": "65177c49a9e14d5ce43fea10a97f4bf3c9ad8fa7856d7ea20d0559efcf49a845",
+    "humanoid_skill_lab/integrations/project_commands.py": "5039e56c79eb4853e1fab102e51f0eba8de97d601ca0c96a71b1189384ebd10c",
+    "humanoid_skill_lab/integrations/reconstructed_scene.py": "423def1d757198db85470b676bd355ca8594c7b24ace66629a58abab3b5c5088",
+    "humanoid_skill_lab/integrations/scalebridge/__init__.py": "61ff6bb0b5ea2c52a238278ad903e5e725d783ddf3cd5feb2b2602f24a977397",
+    "humanoid_skill_lab/integrations/scalebridge/backend.py": "f5c34795255efe1abe4995121a3bdaf95b92db47f816c4dacc89f56eaadb2a21",
+    "humanoid_skill_lab/integrations/scalebridge/reference_provider.py": "7ccfd10aba622f7da1e11a29f6d476c6802fcee3dbd0dc36ce6d7dcd0fb298e7",
+    "humanoid_skill_lab/integrations/screened_workcell.py": "c6ffd35d2d9243320f96728409a08876395ea0f4068349dc581f69fd80327057",
+    "humanoid_skill_lab/integrations/task_scene.py": "71f326ecc479c0409493a4e6826e5619a173e19d1a70acb7c8c16a04a51d1715",
+    "humanoid_skill_lab/perception/__init__.py": "55ac8142ba92131a86997159f1919a0156a93b406cf0ffa224b4c1ae1b917fb2",
+    "humanoid_skill_lab/perception/dex3_workcell.py": "031c63bf0d14f5cbc16d3e6503c71acc15f02bd63dcf91852eebda401155fe4a",
+    "humanoid_skill_lab/perception/gaussian_rgb.py": "5ffba6990ab0fa9ee97a11e71e7d10367daf9ad376ac223033f4c3452f8c2a8a",
+    "humanoid_skill_lab/perception/head_mount.py": "0301763c350bf81954dc68f9f7c5f5b4b88f0dc3de67dcfc497a304fc881534e",
+    "humanoid_skill_lab/perception/onboard_camera.py": "c3d58c32125b7bbd6648b316a36456d64da91589384f3c4cede380d6e1779a34",
+    "humanoid_skill_lab/perception/state_estimator.py": "3a4292179f7057aa2804221e36f9108a2e51143471583773b26de84f3c02bb11",
+    "humanoid_skill_lab/perception/warp_scene.py": "4477f9de8bc945c65b66a0a2e84a81aeebdbf46f2b6643261a7bbc265d3a5523",
+    "humanoid_skill_lab/provenance.py": "1abcf7a6615369a0e45876d8e3f26abe94895bc3b4c17a8a914651f1543252fd",
+    "humanoid_skill_lab/reporting.py": "2c44a4856770507710c4bc73934618b7d9ff22dadbaf064233c5303d41c57bf0",
+    "humanoid_skill_lab/runner.py": "10490ce12baff57aa1e9d60bc6ee65e7d6969734f2530e28cfd9a970917cba6c",
+    "humanoid_skill_lab/scenes/tabletop.xml": "f8082c65ea38271a1f4d0f742f7ee695ba0af36e69be4d8ddcb604481a56807b",
+    "humanoid_skill_lab/skills/__init__.py": "dcd47a337bc501377b6c05d601209c2a5aab98fb063990f470681d1d944393d3",
+    "humanoid_skill_lab/skills/dex3_transfer.py": "e3fcfb26546a97155f7c6ddd72472d9d3c99ab992003c9080e7c2e371e4ffeb0",
+    "humanoid_skill_lab/skills/primitives.py": "be4fa928e520a12fae5873c90ac80033fae26cd36c80ad84736ca70ba209fff0",
+    "humanoid_skill_lab/skills/protocol.py": "36b9d0961073bcd84d33d17e95146e6eb8a83473e747d53dfdbf2e82831291b3",
+    "humanoid_skill_lab/skills/runtime.py": "26d502dc9a78bdb3bda8ae3856dfe02174efe29145c8e4b19e394b1365715e3a",
+    "humanoid_skill_lab/skills/schema.py": "71b418404d17f68ab7d3a14d1d53de4c15a324dd7459863d060cbe3517c0428d",
+    "humanoid_skill_lab/symbolic/__init__.py": "de573fae37ed9a37536fcbb7ca15ad7e9f53df1b58ad43871f9bdb026cd638a9",
+    "humanoid_skill_lab/symbolic/dex3_execution.py": "8bbf1ea9085f71c14f33b64a8b01dc1e9d558663e7aac2d00b77b5bd399d3a87",
+    "humanoid_skill_lab/symbolic/execution.py": "820c32de86cbc4f558fde666bfc2119b42bee79a8d6ff815f2e11a132e908b4e",
+    "humanoid_skill_lab/symbolic/graph.py": "c8301d93b1bfecf357ab2eb1900ecc47814e4668f0355fab468e97c510c6e471",
+    "humanoid_skill_lab/symbolic/knowledge.py": "2ae8556eb765881a0c3f9708dee21212b5c98fa11b55f7c6a69b1e5941f9398c",
+    "humanoid_skill_lab/symbolic/planner.py": "28c128170007f3dbce174169915e196e2dc6a551b2775a8e56ea0f382595c2e2",
+    "humanoid_skill_lab/symbolic/predicates.py": "ea00d362af030b41d7df1ffa0af7d0e713c9d0d0a71815834310f066a5175e44",
+    "humanoid_skill_lab/symbolic/tasks.py": "2255ee324fd648f9a41f9a0acfb8e82adeb517682921851d06a615d0639b472b",
+    "humanoid_skill_lab/tests/test_composition_execution.py": "f19ce0b9e1015138500e204446838d61d2bac25e8d17f0dfcd8808410e4c76d1",
+    "humanoid_skill_lab/tests/test_curriculum.py": "45a337f0a3736426180a5264fb496c42e792862376c79dc05df6581a104d930f",
+    "humanoid_skill_lab/tests/test_dex3_transfer_evidence.py": "2e9c96fa8cfdec38550586024934c51ea67b854b99d406a949b64866510135f3",
+    "humanoid_skill_lab/tests/test_evaluator.py": "310ff263870e752a4c041413f7581351532df47b76248cbbcbe182dc01ded42a",
+    "humanoid_skill_lab/tests/test_gpt_boundary.py": "e4ef8c0cd38c10134e34a2701e02fc067108c3b656feb242516f4655dd848774",
+    "humanoid_skill_lab/tests/test_merged_scene.py": "628c8002e7f0564237c558f044eb77b39054c52e809c528b1cc39fb2635a5a5b",
+    "humanoid_skill_lab/tests/test_programs.py": "2757d5bb2dab0a7d766111a7b754af456d47f8326ba0a5c2602786cc77cc8272",
+    "humanoid_skill_lab/tests/test_promotion.py": "ef277365de9face514db9da0bc2433b4fad8a43ae1c3245a86c67e28c9698a76",
+    "humanoid_skill_lab/tests/test_references.py": "4cab7912e58467d4f81d70a4e30e081fc9d3da6094457cd280edb64b5f92398a",
+    "humanoid_skill_lab/tests/test_scene_tasks.py": "327b47bdb9013358af0b721d1e786ab74606d80cf9aa3647d386503a4c99da3a",
+    "humanoid_skill_lab/tests/test_skill_protocol.py": "28cde2a2855e71f2c7c6e347cc654faf50c87f767b42c0ccadfc3d646caa137e",
+    "humanoid_skill_lab/tests/test_symbolic.py": "56373451fdece4a9d9d1eac54c1a7c29d8fa8a0a857284c201552a43cb9e952e",
+    "humanoid_skill_lab/types.py": "65565e6d4b9d4ff802a2b1830324231c3c36d508bd28c2b307dc2d6ec3eade38",
+    "pyproject.toml": "fcaaa40cf2d4ff1e04c9147c9fb46792766e265225b14933275503bbdc3e4430",
+    "scene_reconstruction/__init__.py": "1d4db147d3642590746c2411402e9d949a18e053dde02698f0e9afe3fb382164",
+    "scene_reconstruction/atlas_viewer.html": "8ac7a5ebde7449b7fa67b4b0472112ec8af198e06791a8f0eb0298f2073827d2",
+    "scene_reconstruction/export.py": "5168c69ffbd77b96637bb7d6fd0fdd4a6df4bdcac63783797412ef770ebf89df",
+    "scene_reconstruction/layout.py": "0e7106f01eca8cc786686c511ea7ef66c83389629c1ff2da6bb033ba4d35248e",
+    "scene_reconstruction/navigation.py": "a45d0d082c4f39fbcd4cdcdbc949ae9844de9fb030930746ee810150d3901534",
+    "scene_reconstruction/provenance.py": "014b211bf177d9492d67c92491b21a36214997e9ece6bd21644b6f5c30717526",
+    "scene_reconstruction/scalebfm.py": "c7625e57831e23b1645129e040e626e9e87c7c94307d448a1064fe7cacc8ffd2",
+    "scene_reconstruction/spz.py": "34994a9e5eb274ea52a63e0dacdb7d5314a055b3dfea2dee5c27cc85e2c2c5c7",
+    "scripts/acquire_dex3_transfer.py": "c7d2d289b533812cd269e2af53f3423eb81dbd2a9c91fee4d9aa76d5a69f095f",
+    "scripts/benchmark_dex3_transfer.py": "540dc996b3878c50c575ab3559df70824ecf2c7a5bc5093e223d999bee6554fe",
+    "scripts/generate_dex3_task.py": "dfb09071354469d59e0621f9030cef3bf7e72151a60ef4a98670e28766a8ee77",
+    "scripts/prepare_dex3_comparison.py": "e62f4bf1566d2cdf56026659827293cda2e4adace0e650c9f2fc8d1152f82094",
+    "scripts/recheck_dex3_reference.py": "34e215bcef8597362c2833a57ccd897435ac8ee5f19142b48519dc768e83d5c8",
+    "scripts/run_pick.py": "667b98e4c24495ea0b5110357006285668d988e03e9bd719db12fc03325190ed",
+    "uv.lock": "b702ba1d454aa9a356c4bbd355d3d4e6d114c99fdf0835cbf8ed92bed99ce02c",
+    "vendor/ScaleBFM/ScaleBridge/README.md": "5ee2c7d7471a1c9e076744b1555f5c5561bd11931a6a5be085cb54dced7805d3",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/agent/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/agent/base_agent.py": "3a3c72addc5522d20617e7c9a8d9ad7fb5750fd4dc8146f9893b05cb1219a79d",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/agent/bfm_agent.py": "0a71f699623e4271b622bca65ad8843f0dac19d45f660b53fb4a7ad5ab8a5179",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/agent/base_agent.yaml": "518723fbb6a106e360cd18d8f6873b3a0944545726ce51626103dd3e55d79c83",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/agent/bfm_agent.yaml": "e5c9602b5dae433adb1182285bbe6c3a93f5a4eb36a7178ab4f5999994e39389",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/asset/g1_29dof.yaml": "fb669326d6395427b80e4f6fbaf2a0a2ee3d3e3cada1d3428b128676df8db529",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/asset/g1_29dof_dex3.yaml": "81b1bd5cc4a3e03f73578cc9580d67ae14ad2a988c0c93fcb44a7f3a17b11a79",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/base.yaml": "26d46a9058946b01376dfa041685ec30d573e0fa3a1f8250be38f88b32140ad2",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/env/base_env.yaml": "8c91e8ab4a6245d3807011ffd434a3f61d896b5dd9841bf57dd7aed9cef18438",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/env/motion_tracking.yaml": "4dfbd3a767e32242223c20cb8c545f974dfaa05d8f466f494dfd96b85320088e",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/env/motion_tracking_xsens.yaml": "231b171e9cd3008893556c9737619e42b7f18be67bf1eac59ebbf77be29e7615",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/observation/bfm.yaml": "b54f18900b22aaf8e2128122ac45dea9f8529c6d5e01e0c2c4694975da2710e9",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/simulator/base_simulator.yaml": "9acad637326f5ee1acce5cf9fd3c998f1d807c9f68d3b18c5bed04dc0135091a",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/simulator/mujoco_simulator.yaml": "61cfcabdeb7e65b1c200766ae47be0c8121fb5fdd28c155e25d743224c9c09f6",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/config/simulator/real_world.yaml": "010d987df23b641b0d82f9b06af03969bb2b1edcf769c4e52a0a29587edd61d5",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/motion/g1_29dof/squat.npz": "05f5c40bb20c2c4a84c4cbfa9faada498fdb7330b324da6c21f34966bb2fcc39",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/g1_29dof.xml": "ea4f2b64705b142b664f9a626491e60bfe9c902fc9e234762237b31fcf62a87d",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/g1_29dof_dex3.xml": "22303ac3f2aaafb97aa233d31ce1c45f83fbd1be8398b46c28ebf1b1a641ccbf",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/head_link.STL": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_ankle_pitch_link.STL": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_ankle_roll_link.STL": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_elbow_link.STL": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hand_index_0_link.STL": "efaabe6a8c850f628c55ab5ed8402757d5263262e8c32943f9bfbec4329d9a8a",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hand_index_1_link.STL": "926e5fc790ddbabf222e7b7ee5b790a45b090d27a4a87e558a5ba57516b6a805",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hand_middle_0_link.STL": "efaabe6a8c850f628c55ab5ed8402757d5263262e8c32943f9bfbec4329d9a8a",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hand_middle_1_link.STL": "926e5fc790ddbabf222e7b7ee5b790a45b090d27a4a87e558a5ba57516b6a805",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hand_palm_link.STL": "d48b0b1dbd2def01867de0840ed643e6ae8f4882fe81368540830448e2fba58f",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hand_thumb_0_link.STL": "c63f6a2e8d700940c172cfa8a5fab2d8c2785abc43bc258d3adf315ceb1fa653",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hand_thumb_1_link.STL": "ba3d13e21e8ed1e4885bdbf562326abdae41964c0fee63eceeebebdcf5fff935",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hand_thumb_2_link.STL": "9985783981720896e54347dbcf9d8cbfb991a264ac4fa44cfc017dae1b83fdcd",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hip_pitch_link.STL": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hip_roll_link.STL": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_hip_yaw_link.STL": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_knee_link.STL": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_rubber_hand.STL": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_shoulder_pitch_link.STL": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_shoulder_roll_link.STL": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_shoulder_yaw_link.STL": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_wrist_pitch_link.STL": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_wrist_roll_link.STL": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_wrist_roll_rubber_hand.STL": "e81030abd023bd9e4a308ef376d814a2c12d684d8a7670c335bbd5cd7809c909",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/left_wrist_yaw_link.STL": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/logo_link.STL": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/pelvis.STL": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/pelvis_contour_link.STL": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_ankle_pitch_link.STL": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_ankle_roll_link.STL": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_elbow_link.STL": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hand_index_0_link.STL": "8bac717a5ff4c5a6f4ca839091ad935392859795a68a5a547bc5ecb3f196f40d",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hand_index_1_link.STL": "06a5f46b5705a1e54205fc01ed437d475e194a205b72ba78d00c8f26481237bb",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hand_middle_0_link.STL": "a02dd3c5b6747e76016f3a1cab27173fa218b0eb271570847be64d8a390022d1",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hand_middle_1_link.STL": "60ca1810b7b1371733556660e9e2167790355a83cad9ba55dbd236f2020a228a",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hand_palm_link.STL": "5e95f19c4daa3ed7f765d465ba763153d7a76e4c02cbe6d8c567cd67f89f1c1b",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hand_thumb_0_link.STL": "30f91ca9cccda42065c98cbe635ff87cd1e004b82d38888fd7e741cf0998d01d",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hand_thumb_1_link.STL": "acdd00f613ea4253229461e1367be5331e6631df49e1d40fe283c2bd4c66469f",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hand_thumb_2_link.STL": "36256d0253ae42e0652fbe3e3992b6ac9b5aefd839694ad39b4af143d4efa85f",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hip_pitch_link.STL": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hip_roll_link.STL": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_hip_yaw_link.STL": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_knee_link.STL": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_rubber_hand.STL": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_shoulder_pitch_link.STL": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_shoulder_roll_link.STL": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_shoulder_yaw_link.STL": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_wrist_pitch_link.STL": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_wrist_roll_link.STL": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_wrist_roll_rubber_hand.STL": "0729aff1ac4356f9314de13a46906267642e58bc47f0d8a7f17f6590a6242ccf",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/right_wrist_yaw_link.STL": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/torso_constraint_L_link.STL": "82be7f93e85b3d303a1d1e1847e2c916939bd61c424ed1ebd28691ec33909dd1",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/torso_constraint_L_rod_link.STL": "c10de1effa7ea797ac268006aa2a739036c7e1f326b2012d711ee2c20c5a6e96",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/torso_constraint_R_link.STL": "54ded433a3a0c76027365856fdbd55215643de88846f7d436598a4071e682725",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/torso_constraint_R_rod_link.STL": "cb83fd38a9f06c99e3f301c70f12d94ae770a8f0cf9501f83580a27f908990b4",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/torso_link.STL": "e96d023f0368a4e3450b86ca5d4f10227d8141156a373e7da8cb3c93266523e0",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/torso_link_23dof_rev_1_0.STL": "3cd0d56fde14b73c1623304684805029971c4f84b596f9914e823ca70a107fd2",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/torso_link_rev_1_0.STL": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/waist_constraint_L.STL": "8ebafdcb4de6871113f0ca2c356618d6e46b1d50f6c0bf9e37f47b9d8e100d99",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/waist_constraint_R.STL": "791902a291ffbd35ab97383b7b44ea5d975de7c80eef838797c970790b382ca9",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/waist_roll_link.STL": "34f0aa73f41131230be4d25876c944fdf6c24d62553f199ff8b980c15e8913df",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/waist_roll_link_rev_1_0.STL": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/waist_support_link.STL": "1fae9e1bb609848a1667d32eed8d6083ae443538a306843056a2a660f1b2926a",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/waist_yaw_link.STL": "2883f20e03f09b669b5b4ce10677ee6b5191c0934b584d7cbaef2d0662856ffb",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/meshes/waist_yaw_link_rev_1_0.STL": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/env/base_env.py": "77a8a7e3bc84f93356c4c32be2569f9657b028bf7ba0f0ef44b764edb3daaa0e",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/env/motion_tracking.py": "541025412bbfdcae49024f67aff85826da37be49fa758afb4e9f7811fa6d1649",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/env/motion_tracking_xsens.py": "31d07acd024f6fa46061d20b6c6e890e5b6c7b6c7c79ef28f71cbea298ca7f06",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/observation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/observation/components.py": "d4c0d691dec5101657237eab150d682e22ada37aedc795c4f7f682e3126d5cfd",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/run.py": "b44f8932cb103e2d0a776c7efcef5c05a2229c8f299933f76398b639ddcbf1a8",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/simulator/base_simulator.py": "7fefcb047b7ffdf531a485f6f56c93a8d9dbb75a3031078e7e11794a0bca2441",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/simulator/mujoco_simulator.py": "691d1f3947ef093461b25adaf7c7ff6156b4761149409b1ffc74d67037f9e145",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/simulator/real_world.py": "4b39c38d8193e814d2016a00c6da41e19bbae704c3cccf9e39f37e774a65db27",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/general_streamer/__init__.py": "ece3524539c05c017818c7070011a0ca0453943529d4a7c06f04e4b721091b80",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/general_streamer/data_buffer.py": "4ddb045bfc2ef3df229ae07d08eef57f15f6c96e49d6c644b4dc78c9379a40ba",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/general_streamer/online_client.py": "1fc03e61c9e69c278eebffa5eb70a78e5d98eb487611dd57ace99398498fafa2",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/general_streamer/receiver.py": "84a68a368a0d0668ce81d1ba0a588e932a0934b3f0e2c08f2d75e376fdbe81b4",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/merge_robot_object_xml.py": "d3f34d7e679101b3f803123bab6a9e3fb6416ea23378cf455a6c2537ef5c3bc2",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/torch_utils.py": "d1b61e42bfa9ddf8b000b3cb5a903aa7bd5d4f64e8f0d67dad468972a0030503",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_sender/raw_tracker_array.py": "2fe185b21424d2143c83f33f4b900c253385f3671ba2b41382f76cd4ea71a7b6",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_sender/tcp_send_raw_tracker_array.py": "f5a0b251196edb5ef4f98d305f08eff94ea304e51e03d9b63517fc6bba646b8d",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_sender/tcp_transport.py": "7ffd06a878d405949238c4c5ccecfed4d9feee3df01f7ab5e2283c0e8a523237",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_sender/tracker.py": "313bd89a45f18799e214fd638f5099c6b21824b65d697e3f7f385aa61778412c",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_sender/tracker_reader.py": "7f632a639a5bb449d86a9906b1c36185c79864a5c70037708a1b972f9b8db189",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_tracker/data_buffer.py": "846f023a7597f54d2a19ca047e335289937b23b3b8f244310442e25febd02ae1",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_tracker/online_client.py": "5d328432b7d77935dc0f0ec5240e75cf457eabfeb2f9540b73335c8a1f555515",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_tracker/processor.py": "21df89d624e23272c2d9cbcbd886d37fa71e934d39d7b099ab3a0b68b6c3397f",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/vive_tracker/receiver.py": "3b1cf2c9376563e7c4f7818fcab32dafa38b9ed8934c6b58978ea41ab9d66366",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/xsens_dataloader/__init__.py": "5452fd04b7f01c49da474eb8eeec0ac6f9038553811528570eeedaca0ade2e27",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/xsens_dataloader/data_buffer.py": "8bbfd23bc1c5ed39af816b05b0b1d3982aaa75c92bf89b9da4d99b02778c343b",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/xsens_dataloader/online_client.py": "a4e75c640d0672f3f50cb0e7963e46a49347fdeabfef220e4e092872224c62b0",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/xsens_dataloader/processor.py": "520dd73b0df8b6daa336331f287b0bdca63dec64775f38f4d981562028706f1b",
+    "vendor/ScaleBFM/ScaleBridge/scalebridge/utils/xsens_dataloader/receiver.py": "59991e637f06ba8506b0b396a710f88044716ecdcc9c218d4c70bd421d968543",
+    "vendor/ScaleBFM/ScaleBridge/setup.py": "f3e6172047e903e37afa782ec8a62e7f7ac3cfe9c8a255a45cf0ff0b01a172d5",
+    "vendor/ScaleBFM/ScaleTrack/scripts/pretrain/rsl_rl/play_export_check_humanoid_transformer.py": "cc95d2b63a211219b4e5f6911b6bf790c7a33754b81fc293c7f51c3b5e007154",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/__init__.py": "eca880a726873a075dc37aba1c4da3bfa8f7a19df45ed963964e864b48c6bfcc",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/algorithms/__init__.py": "0b2d49c2f0d67e9e3cfacfa016f682061a42f9120abb6431960658d8c8298583",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/algorithms/ppo.py": "fb8cf25c4113e9e143c26f79c02e6c6751750353ccfe97b3f6c108126a9939da",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/env/__init__.py": "8b187dca6d7ca5f9f4ab6a8c30218ca7bd6d3f952706526cad4ae156d1541870",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/env/vec_env.py": "bd6c436fa7cd68720e3fe0df936809a2a813c4ce31e018498d2e3a20ce99e831",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/modules/__init__.py": "62161cb9a54a1ce04f38deb06f4033c0aca4d80d8ca1111b0116670188978df0",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/modules/actor_critic.py": "b7877dff32f7bed2efc0f9bb10216c2058fd1f71a9174918c13d69d8d7667bde",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/modules/actor_critic_humanoid_transformer.py": "3495260c887c47640544f14db7cea00d05f5bfbffacbcb8e5793636977f38951",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/networks/__init__.py": "2dd3ede9cbefb061e5ff14caf47d962837ae1b76325d37490a519db7da1e0196",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/networks/humanoid_transformer.py": "0f09be3a6c5a7396ef7f28ea8a5365b9c723bb896eb4da71cc8809c840dccdec",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/networks/mlp.py": "80ec6f1f078a15f7a657e67a91369722547f91a1defc9d8aae9296ae8487fb3a",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/runners/__init__.py": "36f8e63c1d0eaa5724ba263ea4b55c726fd5e59402a04d84e4528328235cde69",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/runners/on_policy_runner.py": "9a9056682d6f4af236e2bb05a3fc07d4cb1a453ac35104087df1b1351907cff9",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/storage/__init__.py": "599a712105321c64423e65777d709ace050ef46d5f98b8791d697b9c4e55106e",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/storage/rollout_storage.py": "b008afedec52c30fad77e67e728da810385ca78b69920fd8af24de8ec0ab75ec",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/utils/__init__.py": "57d1926d619211b2c2fb19dc1797136e1a8415b6a84114ce1a69f671a08b6b72",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/utils/neptune_utils.py": "5dfecd0ee6ee4880e702e6858509ec76ae42f62db96f2535715bfd0f6357f280",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/utils/utils.py": "62372efd6b9c8015969c5efa0ae7f73fda45d3e39bf0a771aeabfe4f44526121",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/my_rsl_rl/utils/wandb_utils.py": "efdde442b3bc1f945991aeaa07918d741e993fce480dc172a9cb2966d3707e45",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/pyproject.toml": "5427dcc108de1d2537775540acdd539d65a2f31506ba992bc95e5bfeefb6f288",
+    "vendor/ScaleBFM/ScaleTrack/source/my_rsl_rl/setup.py": "8e3c32f233f82c6e4727085175e5d35ea375f5b1e390fe546a5e705ae6d83fdf",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/assets/robots/g1_29dof/configuration/g1_base.usd": "6d6f79bafe2c4c5af1f08e03b5a922815f874265c02c8ad2d4ef25fc5f3a57df",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/assets/robots/g1_29dof/configuration/g1_physics.usd": "dd1136ff98d799ee9f6b6202099cd95e8065679cdab463d81134c42a87982075",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/assets/robots/g1_29dof/configuration/g1_robot.usd": "5902a74d5a6ca1c3f602a5eb5d2d081ffa973bc09a38ca1a4418dddbe2c2f8b6",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/assets/robots/g1_29dof/configuration/g1_sensor.usd": "8926124366ae9f319200528495bc7dee6fcd2458118744c260da5c0b466c1b27",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/assets/robots/g1_29dof/g1_29dof.usda": "9cfa860938076be27b282467c075e9aa83892b82009b527863eb9e90c6d7c894",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/assets/robots/g1_29dof/g1_29dof.xml": "3773fff8e969da20c9c76ad82666a08877be04f94676911d913f33e981149f4c",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/robots/g1_29dof.py": "d167dc487ba795054603196142da2440c33f603104c2432f862dd93f21e346e2",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/__init__.py": "36a4f4b382bb6e2f91a7582ffc62b5585592c4dd687147bacab94cad822e0c61",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/config/__init__.py": "fac06b7d10d76561e72e471a8acfc996fc6937814d5934641298a5adec2832ba",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/config/g1_29dof/__init__.py": "22f7145a1c6a5ac4ee51ec744410faab1121afec00217d14b9bea0ddb39c81fb",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/config/g1_29dof/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/config/g1_29dof/agents/rsl_rl_ppo_cfg.py": "c8265e0ca17eea3e3e4f978b1edd252bde49776e0a43a04c2a3c006e7a7e0a89",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/config/g1_29dof/flat_env_cfg.py": "1ff66003674d34a322d806c926586509e8c18af72d95cdcc23a44851910290ba",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/mdp/__init__.py": "cb6d57c8e387ab7ce60dfb951204e7e44311cd5d4c01418106dfee596bb0be91",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/mdp/commands.py": "0c308592db461ac584c9b1f058a6ca495605eeb9a648aef5b1d2180d3e910c49",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/mdp/events.py": "f0f8e45112c174ddb764cd47230271643f8d186f5c05792ad35a2e04ac5968c2",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/mdp/observations.py": "64d4d962e8bdfd99e668983f523fa269b132d21fb487e5f98038e0b2631bcda0",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/mdp/rewards.py": "10821b802d48917a26ee608f57ffe112e1f426eecb9df0ad6c38c924ace414fb",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/mdp/terminations.py": "b47569d04928febe70a58c6b5ff2a18aa9ad39615ef8f171b475fbbbaef55717",
+    "vendor/ScaleBFM/ScaleTrack/source/scaletrack/scaletrack/tasks/tracking/tracking_env_cfg.py": "a741b0580d3e7b53b8b2370787557177cc655b8a336ed6e83e93481a248056e4",
+    "vendor/ScaleBFM/UPSTREAM_REVISION.json": "37e2abdb6f08d7493bbcec560d6ad1558f06191b22815046be034defa863a4df"
+  },
+  "checkpoint_sha256": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+  "metadata_sha256": "3024f18136314fade2676e22d6eafb1a8b2befa388da55b0885a53fcb1368d16",
+  "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "model_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+  "model_files": {
+    "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "config.json": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+    "generation_config.json": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "runtime": {
+    "python": "3.12.15",
+    "packages": {
+      "mujoco-core": "4.0.1",
+      "mujoco-warp": "4.0.1",
+      "warp-lang": "1.19.0",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.5.5",
+      "scipy": "1.17.0",
+      "transformers": "5.10.4",
+      "huggingface-hub": "1.16.1",
+      "safetensors": "0.8.0",
+      "Pillow": "12.3.0",
+      "imageio-ffmpeg": "0.6.0"
+    }
+  },
+  "scenes": {
+    "japanese_modern": {
+      "original": {
+        "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/scene.xml",
+        "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/scene.spz",
+        "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/workcell.json"
+      },
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/japanese_modern/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/japanese_modern/scene.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/japanese_modern/workcell.json",
+      "scene_sha256": "c88cd38cc2d5d2896d99da60947098ec2dd11324ccadcaa5c12cbcd0efb67924",
+      "splats_sha256": "f4bd3f1b88245a48cb9b1fd9e8017222c53b952de28e7990951d7314dc6b3090",
+      "workcell_sha256": "c798480b99f362ed071a5db9fb629f831e5c5681ff53b98bd1ab40cb6d6ba032",
+      "photo_ownership_sha256": "3ef9a776913926340df85b36cdb787a3fe7542060842d7fc46b5438be252a203"
+    },
+    "coastal": {
+      "original": {
+        "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/coastal/scene.xml",
+        "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/coastal/scene.spz",
+        "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/coastal/workcell.json"
+      },
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/coastal/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/coastal/scene.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/coastal/workcell.json",
+      "scene_sha256": "18e8b3c391956ca6ce54ac32a0792323806d8e8e400fdd910c45b7acf6addf27",
+      "splats_sha256": "9d6f8388aefe89f4e891280a44fe21a1b9401905a69e595fb11869d277ea09d5",
+      "workcell_sha256": "a96a9714f9f4fb789303178d785964d4568c4f3a63c483539d6c3cc3b422334f",
+      "photo_ownership_sha256": "3ef9a776913926340df85b36cdb787a3fe7542060842d7fc46b5438be252a203"
+    },
+    "urban": {
+      "original": {
+        "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/urban/scene.xml",
+        "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/urban/scene.spz",
+        "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/urban/workcell.json"
+      },
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/urban/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/urban/scene.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/urban/workcell.json",
+      "scene_sha256": "4dd3cec4890ee7295a3d60e5348e26c0aa664f3af1dc8e7da16a2705d298b81c",
+      "splats_sha256": "1926fcdd493872c21d8cf20697d0778b0336562bfde07b0468ab9abb6e0f0ed1",
+      "workcell_sha256": "839000e60365d9d3bb2b53ea3158ac97514c854ba9a2ddd66f46cce7dbd7748f",
+      "photo_ownership_sha256": "3ef9a776913926340df85b36cdb787a3fe7542060842d7fc46b5438be252a203"
+    },
+    "freiburg2_desk": {
+      "original": {
+        "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/robustness_20261125/freiburg2_desk/scene/scene.xml",
+        "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/robustness_20261125/freiburg2_desk/atlas/splats/refinedSplats_2000000.spz",
+        "workcell": "/home/lhy/Yixuan/AgenticHumanoid/results/dex3/scene_screening/freiburg2_desk.json"
+      },
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/freiburg2_desk/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/freiburg2_desk/scene.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/freiburg2_desk/workcell.json",
+      "scene_sha256": "5afcec37b3c44e1fc7aa17bb069fcd5da32a44a2b4ef635d010e049731c89840",
+      "splats_sha256": "84d9208489215075c51d0673893e9e6879dcb54696554ca9db779242675d7fa9",
+      "workcell_sha256": "a9ff4c6b0fb2e75acdf5d8ad2242da8e50c4998026196b104908bdfa01c79fed",
+      "photo_ownership_sha256": "3ef9a776913926340df85b36cdb787a3fe7542060842d7fc46b5438be252a203"
+    },
+    "freiburg3_long_office_household": {
+      "original": {
+        "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/robustness_20261125/freiburg3_long_office_household/scene/scene.xml",
+        "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/robustness_20261125/freiburg3_long_office_household/atlas/splats/refinedSplats_2000000.spz",
+        "workcell": "/home/lhy/Yixuan/AgenticHumanoid/results/dex3/scene_screening/freiburg3_long_office_household.json"
+      },
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/freiburg3_long_office_household/scene.xml",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/freiburg3_long_office_household/scene.spz",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/scenes/freiburg3_long_office_household/workcell.json",
+      "scene_sha256": "57d1c8e7a13c19945a3b4994929a4f69beaa40527d1a0b5e59f87dac7bfa76fc",
+      "splats_sha256": "cde5fa28d0c5d2f32a848384ebc38b43112e84d4eaf5715778d8fefbd7703362",
+      "workcell_sha256": "93f7f6e4f9e8c5eda297a918b212a8e300a27335bff34255211a562d76bf5f5f",
+      "photo_ownership_sha256": "3ef9a776913926340df85b36cdb787a3fe7542060842d7fc46b5438be252a203"
+    }
+  },
+  "cases": [
+    {
+      "id": "japanese_modern_01",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/japanese_modern_01.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "9a3970ecc430c0009de57027866ee03af15509599064bce2ccc9ebb5a71f2b60"
+    },
+    {
+      "id": "japanese_modern_03",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/japanese_modern_03.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "a6a0bb31fa08e6b6e9a0c85726ec768f15fee4052ad98c3a2fdc553817373f7c"
+    },
+    {
+      "id": "japanese_modern_05",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/japanese_modern_05.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "40cce8b29d6d7bc5c749c7d71a1767ce0621e1a3390287e651d6f94cd1708754"
+    },
+    {
+      "id": "japanese_modern_07",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/japanese_modern_07.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "824dbe7176be67a4923a6afb2d4444b0b15db29aa05fc2917fa5f7f9f0ebc93f"
+    },
+    {
+      "id": "coastal_01",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/coastal_01.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "606ea0c05ae547b645b083a4550039b9d7ee27223b5619c15884c9f356af0b66"
+    },
+    {
+      "id": "coastal_03",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/coastal_03.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "2dd8c3163692acb9a605030fed74e5593c9a2610831645d84970a5c7088b5258"
+    },
+    {
+      "id": "coastal_05",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/coastal_05.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "e2be2a169daebf7779579f174c0f2943588597b74503b5450fd71f61d92eb9a0"
+    },
+    {
+      "id": "coastal_07",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/coastal_07.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "0438b9bdd7a0bd67e7dd10c9366be9707ee0d2a702cadfef0a30c25b8c63b7aa"
+    },
+    {
+      "id": "urban_01",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/urban_01.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "2f170e2be3c92f2ce5c7c520d6bb1fa6bf3831ced1798fb53345bed86b92c3e4"
+    },
+    {
+      "id": "urban_03",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/urban_03.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "660c9f5b8c3bd5aa2b2e883a2d04cbed0d59f069e358a0eee1531b152306d951"
+    },
+    {
+      "id": "urban_05",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/urban_05.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "32bf69a75c63a7dba6bf1e998918431392dded531b7fae3578f3c673c23ace83"
+    },
+    {
+      "id": "urban_07",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/urban_07.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "790e7848d633955d22c51bd4203121f9c336548ec624ccd76984b00d1a7ee721"
+    },
+    {
+      "id": "freiburg2_desk_01",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg2_desk_01.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "4ee448276becfcf92b9aa99dd204063e34b14dc3c5058d1e2e25bf9c0c147347"
+    },
+    {
+      "id": "freiburg2_desk_03",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg2_desk_03.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "08d46f83a893adb753b861e7e70aaca96bc14d63c270b518beb49b6868389362"
+    },
+    {
+      "id": "freiburg2_desk_05",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg2_desk_05.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "d7e168a7c695c03d231cf1dc272a589e44328963842a804d6c1413369a022bd5"
+    },
+    {
+      "id": "freiburg2_desk_07",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg2_desk",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg2_desk_07.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "ec7c6a602c0dd27b8791db54560269478d27bb6be3f95d6efb2ee0b37e77219c"
+    },
+    {
+      "id": "freiburg3_long_office_household_01",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg3_long_office_household_01.json",
+      "source_offset": [
+        -0.024,
+        -0.012
+      ],
+      "destination_offset": [
+        0.013,
+        -0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "d83a8acd9bf71e77aeb18b1f63fcd7ac34def0dc759d93da8060bd600227a580"
+    },
+    {
+      "id": "freiburg3_long_office_household_03",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg3_long_office_household_03.json",
+      "source_offset": [
+        -0.01,
+        -0.019
+      ],
+      "destination_offset": [
+        0.019,
+        0.008
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "f05c342fffb2a92c1e24dd8b20ebb9b9747f7b2e3653fd98458d49f4eeaf4f3d"
+    },
+    {
+      "id": "freiburg3_long_office_household_05",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg3_long_office_household_05.json",
+      "source_offset": [
+        0.007,
+        -0.016
+      ],
+      "destination_offset": [
+        0.014,
+        0.017
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "774596dc03a393c2ef16a1e703b4ae91361df72ab4613a50be90a347f0f0a01c"
+    },
+    {
+      "id": "freiburg3_long_office_household_07",
+      "cohort": "same_task_unseen",
+      "scene": "freiburg3_long_office_household",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_repeat40_20261201/tasks/freiburg3_long_office_household_07.json",
+      "source_offset": [
+        0.021,
+        -0.007
+      ],
+      "destination_offset": [
+        0.006,
+        0.014
+      ],
+      "workcell_index": 0,
+      "task_sha256": "0fcfc0a7093d74033b535e2e0a43c2a8f8c81fdbecd4ee518a171f663f09341b",
+      "configuration_sha256": "21a1d5d627e7be55b6438839a0595a772a5351408f83be077c5eed27e9cb392f"
+    }
+  ],
+  "program_sha256": "de3bc26b5ea6209e16c021bb5a82fb6e5a01d6aa7feec455eaca6258eada4962",
+  "knowledge_sha256": "c0bbda62cc1ad482cee1aff8f58393257bc9b9673d24ea4bbea6539adb46d284",
+  "args": {
+    "physics": "MuJoCo Warp",
+    "device": "cpu"
+  },
+  "parent_freeze_sha256": "c6c1f0a11de32619500c0caa4dfe6a05a22a2ad5e016166ca9d728e9fbd6bcd1",
+  "freeze_sha256": "6ef34bd11a4d7c675c17fa7d3dd8071860b60926206765dbb0779823f0de1c80"
+}

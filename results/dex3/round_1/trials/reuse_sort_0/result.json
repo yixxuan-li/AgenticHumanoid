@@ -1,0 +1,25 @@
+{
+  "id": "reuse_sort_0",
+  "cohort": "skill_reuse",
+  "scene": "japanese_modern",
+  "family": "sort",
+  "success": true,
+  "safe": true,
+  "subgoals": {
+    "cube": {},
+    "cube2": {
+      "grasp": 13.96,
+      "lift": 16.38,
+      "carry": 18.52,
+      "release": 23.86,
+      "stabilize": 24.6
+    }
+  },
+  "operators": [
+    "pick",
+    "place"
+  ],
+  "first_failure": null,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/reuse_sort_0/metrics.json",
+  "metrics_sha256": "bce4e3d8c437897c377a30ecbf615acd0451bbe9788a72c6926088c174b6cb4d"
+}

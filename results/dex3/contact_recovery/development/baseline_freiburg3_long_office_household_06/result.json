@@ -1,0 +1,23 @@
+{
+  "arm": "baseline",
+  "case": "freiburg3_long_office_household_06",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.96,
+      "lift": 16.38,
+      "carry": 18.62,
+      "release": 24.26,
+      "stabilize": 25.0
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 16.5247859954834,
+    "max_lift_m": 0.17442238330841064,
+    "final_xy_error_m": 0.04243189792282998
+  },
+  "retries": [],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/development/baseline_freiburg3_long_office_household_06/metrics.json",
+  "metrics_sha256": "bf6c5c1cfa20f0512717d4e03bdddd5b6f30a4ff398c95edfe01ded30829822f"
+}

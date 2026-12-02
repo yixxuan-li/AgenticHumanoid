@@ -1,0 +1,33 @@
+{
+  "id": "japanese_modern_transfer_0",
+  "cohort": "same_task_reference",
+  "scene": "japanese_modern",
+  "family": "transfer",
+  "success": false,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 13.9
+    }
+  },
+  "operators": [
+    "pick"
+  ],
+  "first_failure": "lift",
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_transfer_0/metrics.json",
+  "metrics_sha256": "b4354ce99743005f3936f6689f33e3bb04db71385e3f31551ef05cb9eb13de36",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 1,
+  "task_specification": {
+    "instruction": "pick the red cube and place it on the cyan destination",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": []
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/japanese_modern_transfer_0",
+  "execution": "physics_executed",
+  "task_variant": "transfer"
+}

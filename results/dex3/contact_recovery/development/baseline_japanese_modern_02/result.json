@@ -1,0 +1,19 @@
+{
+  "arm": "baseline",
+  "case": "japanese_modern_02",
+  "assessment": {
+    "success": false,
+    "first_failed_gate": "lift",
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.92
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 18.962265014648438,
+    "max_lift_m": 0.002116262912750244,
+    "final_xy_error_m": 0.2005291321150469
+  },
+  "retries": [],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/development/baseline_japanese_modern_02/metrics.json",
+  "metrics_sha256": "f14c18738b27acd8f337e5355c54d2cc2ca3fe28636d48fd0d18ba72a873926a"
+}

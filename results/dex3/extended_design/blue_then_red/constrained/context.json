@@ -1,0 +1,130 @@
+{
+  "scene": "scenes",
+  "scene_manifest_sha256": "1fe66cfdf971df659d3b745473cea0f8a2b181e342c7d67c9a91d547afa10d2f",
+  "family": "ordered_stow",
+  "workspace": {
+    "cube": "small red cube on the worktable",
+    "pad": "cyan destination",
+    "cube2": "small blue cube",
+    "pad2": "yellow destination"
+  },
+  "eligible_goals": [
+    "object_in_region(cube,pad)",
+    "object_in_region(cube2,pad2)"
+  ],
+  "required_ordered_goals": [
+    [
+      "object_in_region(cube2,pad2)"
+    ]
+  ],
+  "untouched_objects": [],
+  "required_instruction_words": [
+    "red",
+    "cyan",
+    "blue",
+    "yellow"
+  ],
+  "response_shape": {
+    "instruction": "<your natural-language task>",
+    "goals": [
+      "object_in_region(cube,pad)",
+      "object_in_region(cube2,pad2)"
+    ],
+    "ordered_goals": [
+      [
+        "object_in_region(cube2,pad2)"
+      ]
+    ]
+  },
+  "validated_operators": [
+    {
+      "skill": "pick",
+      "version": 3,
+      "preconditions": [
+        "visible(cube)"
+      ],
+      "effects": [
+        "holding(right,cube)"
+      ]
+    },
+    {
+      "skill": "pick",
+      "version": 3,
+      "preconditions": [
+        "visible(cube2)"
+      ],
+      "effects": [
+        "holding(right,cube2)"
+      ]
+    },
+    {
+      "skill": "place",
+      "version": 3,
+      "preconditions": [
+        "holding(right,cube)",
+        "visible(pad)"
+      ],
+      "effects": [
+        "hand_free(right)",
+        "object_in_region(cube,pad)"
+      ]
+    },
+    {
+      "skill": "place",
+      "version": 3,
+      "preconditions": [
+        "holding(right,cube2)",
+        "visible(pad2)"
+      ],
+      "effects": [
+        "hand_free(right)",
+        "object_in_region(cube2,pad2)"
+      ]
+    }
+  ],
+  "initial_declared_predicates": [
+    "visible(cube)",
+    "visible(pad)",
+    "hand_free(right)",
+    "visible(cube2)",
+    "visible(pad2)"
+  ],
+  "choices": {
+    "A": {
+      "instruction": "First, place the blue cube on the yellow pad, then place the red cube on the cyan pad.",
+      "goals": [
+        "object_in_region(cube,pad)",
+        "object_in_region(cube2,pad2)"
+      ],
+      "ordered_goals": [
+        [
+          "object_in_region(cube2,pad2)"
+        ]
+      ]
+    },
+    "B": {
+      "instruction": "First, put the blue cube on the yellow pad, then put the red cube on the cyan pad.",
+      "goals": [
+        "object_in_region(cube,pad)",
+        "object_in_region(cube2,pad2)"
+      ],
+      "ordered_goals": [
+        [
+          "object_in_region(cube2,pad2)"
+        ]
+      ]
+    },
+    "C": {
+      "instruction": "First, move the blue cube on the yellow pad, then move the red cube on the cyan pad.",
+      "goals": [
+        "object_in_region(cube,pad)",
+        "object_in_region(cube2,pad2)"
+      ],
+      "ordered_goals": [
+        [
+          "object_in_region(cube2,pad2)"
+        ]
+      ]
+    }
+  }
+}

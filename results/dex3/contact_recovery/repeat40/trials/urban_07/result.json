@@ -1,0 +1,53 @@
+{
+  "id": "urban_07",
+  "scene": "urban",
+  "baseline_success": true,
+  "baseline_first_failure": null,
+  "success": true,
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.92,
+      "lift": 16.38,
+      "carry": 33.78,
+      "release": 39.64,
+      "stabilize": 40.38
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 25.75564956665039,
+    "max_lift_m": 0.18078142404556274,
+    "final_xy_error_m": 0.02176550514125454
+  },
+  "safety": true,
+  "retries": 1,
+  "seconds": 42.99998092651367,
+  "composition": {
+    "status": "success",
+    "steps": [
+      {
+        "skill": "pick",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      },
+      {
+        "skill": "place",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      }
+    ],
+    "screen": {
+      "status": "feasible",
+      "steps": 2
+    }
+  },
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/urban_07/metrics.json",
+  "metrics_sha256": "bdae1a178a66fb7f4e1ef14eb22073708346421b48b1d54d2c736604248db593"
+}

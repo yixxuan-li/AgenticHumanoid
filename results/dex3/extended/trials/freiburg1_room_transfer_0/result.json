@@ -1,0 +1,22 @@
+{
+  "id": "freiburg1_room_transfer_0",
+  "cohort": "same_task_unseen",
+  "scene": "freiburg1_room",
+  "family": "transfer",
+  "success": false,
+  "safe": null,
+  "subgoals": {},
+  "operators": [],
+  "first_failure": "workcell_screen",
+  "shared_reference_operators": [],
+  "workcell_index": 0,
+  "task_specification": {
+    "instruction": "pick the red cube and place it on the cyan destination",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": []
+  },
+  "execution": "blocked_workcell",
+  "task_variant": "transfer"
+}

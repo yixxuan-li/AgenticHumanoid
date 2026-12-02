@@ -1,0 +1,23 @@
+{
+  "arm": "recovery",
+  "case": "freiburg2_desk_7",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 14.08,
+      "lift": 16.34,
+      "carry": 18.28,
+      "release": 24.68,
+      "stabilize": 25.42
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 16.380619049072266,
+    "max_lift_m": 0.17825645208358765,
+    "final_xy_error_m": 0.020273525413101203
+  },
+  "retries": [],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/confirmation/recovery_freiburg2_desk_7/metrics.json",
+  "metrics_sha256": "1fe5b48be8e34628da92a925c586c5ca0e34052e85902d6b4ea9b0b7ac1b8cd5"
+}

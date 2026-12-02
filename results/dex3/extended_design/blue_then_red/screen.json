@@ -1,0 +1,8 @@
+{
+  "status": "feasible",
+  "steps": 4,
+  "task_sha256": "893aaa65c2f8aeda711430df6a2704766664dcb1b4a8c972c9c89a8e3de4d5fc",
+  "knowledge_sha256": "d30e1d22e86ecc6f620403909c81c174ab54bf72d4130452c648579bca3d134c",
+  "scene_manifest_sha256": "1fe66cfdf971df659d3b745473cea0f8a2b181e342c7d67c9a91d547afa10d2f",
+  "generation_method": "constrained_choice"
+}

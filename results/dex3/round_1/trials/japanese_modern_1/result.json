@@ -1,0 +1,19 @@
+{
+  "id": "japanese_modern_1",
+  "cohort": "same_task_reference",
+  "scene": "japanese_modern",
+  "family": "transfer",
+  "success": false,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 14.3
+    }
+  },
+  "operators": [
+    "pick"
+  ],
+  "first_failure": "lift",
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v1/japanese_modern_1/metrics.json",
+  "metrics_sha256": "bb89ee9e466fac3d06ee6d4a5d1a68a11fa075a0205e17d14d554d09da938039"
+}

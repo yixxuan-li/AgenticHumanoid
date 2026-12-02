@@ -1,0 +1,29 @@
+{
+  "arm": "recovery",
+  "case": "urban_01",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.86,
+      "lift": 31.5,
+      "carry": 34.02,
+      "release": 39.800000000000004,
+      "stabilize": 40.54
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 18.712505340576172,
+    "max_lift_m": 0.18503648042678833,
+    "final_xy_error_m": 0.023048641419499867
+  },
+  "retries": [
+    {
+      "object": "cube",
+      "time_s": 17.0,
+      "reason": "lost_opposed_contact"
+    }
+  ],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/development/recovery_urban_01/metrics.json",
+  "metrics_sha256": "ad01c2503a2c20bf90a75130f4bac000b416b7e4be4258c3c5a3ea64c4ece5c9"
+}

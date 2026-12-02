@@ -1,0 +1,84 @@
+{
+  "rules": [
+    {
+      "skill": "pick",
+      "skill_version": 9,
+      "preconditions": [
+        "visible(cube)"
+      ],
+      "add_effects": [
+        "holding(right,cube)"
+      ],
+      "delete_effects": [
+        "hand_free(right)"
+      ],
+      "status": "validated",
+      "evidence": {
+        "validation_success": [
+          "00_validation_pick",
+          "01_validation_pick",
+          "02_validation_pick"
+        ],
+        "contrastive_trials": [
+          {
+            "condition": "visible(cube)",
+            "only_changed_condition": true,
+            "present_success": true,
+            "absent_success": false,
+            "split": "validation",
+            "present": "00_validation_pick",
+            "absent": "03_contrast_pick"
+          }
+        ],
+        "coverage": 1.0,
+        "action_sha256": "53d601ab760c505f1f5a2088251dbef90a373baf008d501ac929e6ec83dc3fdd"
+      }
+    },
+    {
+      "skill": "place",
+      "skill_version": 9,
+      "preconditions": [
+        "holding(right,cube)",
+        "visible(pad)"
+      ],
+      "add_effects": [
+        "object_in_region(cube,pad)",
+        "hand_free(right)"
+      ],
+      "delete_effects": [
+        "holding(right,cube)"
+      ],
+      "status": "validated",
+      "evidence": {
+        "validation_success": [
+          "04_validation_place",
+          "05_validation_place",
+          "06_validation_place"
+        ],
+        "contrastive_trials": [
+          {
+            "condition": "holding(right,cube)",
+            "only_changed_condition": true,
+            "present_success": true,
+            "absent_success": false,
+            "split": "validation",
+            "present": "04_validation_place",
+            "absent": "07_contrast_place"
+          },
+          {
+            "condition": "visible(pad)",
+            "only_changed_condition": true,
+            "present_success": true,
+            "absent_success": false,
+            "split": "validation",
+            "present": "04_validation_place",
+            "absent": "08_contrast_place"
+          }
+        ],
+        "coverage": 1.0,
+        "action_sha256": "28493846ed2f13fb2daf3027d3809bd36c3212dce0fa6acb4358e5888640d65a"
+      }
+    }
+  ],
+  "sha256": "a789b6a5bf0ec323475aba1e318856e2109bfc19917277e1e57b60e3ee595b29"
+}

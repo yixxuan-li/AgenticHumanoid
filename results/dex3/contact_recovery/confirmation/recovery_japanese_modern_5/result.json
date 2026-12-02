@@ -1,0 +1,23 @@
+{
+  "arm": "recovery",
+  "case": "japanese_modern_5",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 14.1,
+      "lift": 16.36,
+      "carry": 18.46,
+      "release": 24.7,
+      "stabilize": 25.44
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 16.51025390625,
+    "max_lift_m": 0.17939138412475586,
+    "final_xy_error_m": 0.02297511156309399
+  },
+  "retries": [],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/confirmation/recovery_japanese_modern_5/metrics.json",
+  "metrics_sha256": "f201d82a982b96a1f24b866c3d925fcae423b998362c0a3235aad52d60335171"
+}

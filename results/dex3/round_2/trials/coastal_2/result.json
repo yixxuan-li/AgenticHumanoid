@@ -1,0 +1,19 @@
+{
+  "id": "coastal_2",
+  "cohort": "same_task_unseen",
+  "scene": "coastal",
+  "family": "transfer",
+  "success": false,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 13.92
+    }
+  },
+  "operators": [
+    "pick"
+  ],
+  "first_failure": "lift",
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_comparison_v2/coastal_2/metrics.json",
+  "metrics_sha256": "ed7bf09e9574c539b36d33a8e4fbfa24f7fecbe3e3279622730a4dccb044400b"
+}

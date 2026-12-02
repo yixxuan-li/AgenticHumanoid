@@ -44,7 +44,9 @@ def main():
         q.add_argument("--no-video", action="store_true")
         if name == "explore":
             q.add_argument("--skill", type=Path)
-            q.add_argument("--synthetic-demonstration", type=Path,
+            demos = q.add_mutually_exclusive_group()
+            demos.add_argument("--demonstration-manifest", type=Path)
+            demos.add_argument("--synthetic-demonstration", type=Path,
                            help="Image or video for advisory context in proposals")
             q.add_argument("--llm-config", type=Path, default=ROOT / "humanoid_skill_lab/configs/llm.json")
             q.add_argument("--bashrc", action="store_true", help="Load LLM worker credentials from interactive bash startup")
@@ -123,6 +125,8 @@ def main():
         from .integrations.screened_workcell import reconstructed_experiment
         config = json.loads(args.config.read_text()) if args.config else reconstructed_experiment(args.scene_study)
         if args.command == "explore":
+            if args.demonstration_manifest:
+                config["demonstration_manifest"] = str(args.demonstration_manifest.resolve())
             if args.synthetic_demonstration:
                 config["synthetic_demonstration"] = str(args.synthetic_demonstration.resolve())
             if args.skill or args.config:

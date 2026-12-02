@@ -1,0 +1,42 @@
+{
+  "id": "freiburg3_long_office_household_grasp_checkpoint_4",
+  "cohort": "skill_reuse",
+  "scene": "freiburg3_long_office_household",
+  "family": "transfer",
+  "success": true,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 14.120000000000001,
+      "lift": 16.36,
+      "carry": 18.54,
+      "release": 24.72,
+      "stabilize": 25.46
+    }
+  },
+  "operators": [
+    "pick",
+    "place"
+  ],
+  "first_failure": null,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_grasp_checkpoint_4/metrics.json",
+  "metrics_sha256": "eb117efe990f3b7e7fac052a0ef0a3e31d27e02703c5f9f9d88f67c18836a807",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 0,
+  "task_specification": {
+    "instruction": "Confirm a secure hold on the red cube before setting it on the cyan pad.",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": [
+      [
+        "holding(right,cube)"
+      ]
+    ]
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_grasp_checkpoint_4",
+  "execution": "physics_executed",
+  "task_variant": "grasp_checkpoint"
+}

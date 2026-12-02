@@ -1,0 +1,233 @@
+{
+  "program": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/program.json",
+  "knowledge": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/knowledge.json",
+  "acceptance": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/acceptance.json",
+  "model": "/home/lhy/.cache/huggingface/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203",
+  "scenes": {
+    "japanese_modern": {
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/house_skill_study/japanese_modern/native_scene/scene.xml",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/house_skill_study/japanese_modern/native_workcell.json",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/atlas_modern_houses_new/japanese_modern/splats/refinedSplats_2000000.spz"
+    },
+    "coastal": {
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/house_skill_study/coastal/splat_collision_proxy/scene/scene.xml",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/house_skill_study/coastal/splat_collision_proxy/workcell.json",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/atlas_modern_houses_new/coastal/splats/refinedSplats_2000000.spz"
+    },
+    "urban": {
+      "mjcf": "/home/lhy/Yixuan/AgenticHumanoid/outputs/house_skill_study/urban/splat_collision_proxy/scene/scene.xml",
+      "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/house_skill_study/urban/splat_collision_proxy/workcell.json",
+      "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/atlas_modern_houses_new/urban/splats/refinedSplats_2000000.spz"
+    }
+  },
+  "cases": [
+    {
+      "id": "japanese_modern_0",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        0.008,
+        -0.006
+      ],
+      "destination_offset": [
+        -0.005,
+        0.009
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "japanese_modern_1",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        -0.008,
+        0.006
+      ],
+      "destination_offset": [
+        0.007,
+        -0.007
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "japanese_modern_2",
+      "cohort": "same_task_reference",
+      "scene": "japanese_modern",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        0.012,
+        0.004
+      ],
+      "destination_offset": [
+        -0.006,
+        -0.008
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "coastal_0",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        0.008,
+        -0.006
+      ],
+      "destination_offset": [
+        -0.005,
+        0.009
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "coastal_1",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        -0.008,
+        0.006
+      ],
+      "destination_offset": [
+        0.007,
+        -0.007
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "coastal_2",
+      "cohort": "same_task_unseen",
+      "scene": "coastal",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        0.012,
+        0.004
+      ],
+      "destination_offset": [
+        -0.006,
+        -0.008
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "urban_0",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        0.008,
+        -0.006
+      ],
+      "destination_offset": [
+        -0.005,
+        0.009
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "urban_1",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        -0.008,
+        0.006
+      ],
+      "destination_offset": [
+        0.007,
+        -0.007
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "urban_2",
+      "cohort": "same_task_unseen",
+      "scene": "urban",
+      "family": "transfer",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_reference_v1/task_transfer/task.json",
+      "source_offset": [
+        0.012,
+        0.004
+      ],
+      "destination_offset": [
+        -0.006,
+        -0.008
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "reuse_ordered_stow_0",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "ordered_stow",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_input_v1/reverse_order_task/task.json",
+      "source_offset": [
+        0.008,
+        -0.006
+      ],
+      "destination_offset": [
+        -0.005,
+        0.009
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "reuse_ordered_stow_1",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "ordered_stow",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_input_v1/reverse_order_task/task.json",
+      "source_offset": [
+        -0.008,
+        0.006
+      ],
+      "destination_offset": [
+        0.007,
+        -0.007
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "reuse_sort_0",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "sort",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_input_v1/protect_red_sort_task/task.json",
+      "source_offset": [
+        0.008,
+        -0.006
+      ],
+      "destination_offset": [
+        -0.005,
+        0.009
+      ],
+      "workcell_index": 0
+    },
+    {
+      "id": "reuse_sort_1",
+      "cohort": "skill_reuse",
+      "scene": "japanese_modern",
+      "family": "sort",
+      "task": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_input_v1/protect_red_sort_task/task.json",
+      "source_offset": [
+        -0.008,
+        0.006
+      ],
+      "destination_offset": [
+        0.007,
+        -0.007
+      ],
+      "workcell_index": 0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scene": "freiburg3_long_office_household",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.88,
+      "lift": 16.34,
+      "carry": 18.6,
+      "release": 24.740000000000002,
+      "stabilize": 25.48
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 15.296902656555176,
+    "max_lift_m": 0.18402522802352905,
+    "final_xy_error_m": 0.02579119912108194
+  },
+  "contact_parts": [
+    "right_hand_index_1_link",
+    "right_hand_middle_1_link",
+    "right_hand_thumb_2_link"
+  ],
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/lift_exploration/confirm_baseline_3/metrics.json",
+  "metrics_sha256": "dd35f1e694bc131ba20c1cebaf0a055401ea09f9969aa50127123c7037fad5ec"
+}

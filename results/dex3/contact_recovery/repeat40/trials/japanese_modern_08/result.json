@@ -1,0 +1,50 @@
+{
+  "id": "japanese_modern_08",
+  "scene": "japanese_modern",
+  "baseline_success": true,
+  "baseline_first_failure": null,
+  "success": false,
+  "assessment": {
+    "success": false,
+    "first_failed_gate": "carry",
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.9,
+      "lift": 16.4
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 16.302204132080078,
+    "max_lift_m": 0.14781111478805542,
+    "final_xy_error_m": 0.1575187992876595
+  },
+  "safety": true,
+  "retries": 0,
+  "seconds": 27.99830436706543,
+  "composition": {
+    "status": "action_failed",
+    "steps": [
+      {
+        "skill": "pick",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      },
+      {
+        "skill": "place",
+        "version": 9,
+        "bindings": {
+          "object": "cube",
+          "target": "pad"
+        }
+      }
+    ],
+    "screen": {
+      "status": "feasible",
+      "steps": 2
+    }
+  },
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/contact_recovery/repeat40/japanese_modern_08/metrics.json",
+  "metrics_sha256": "7844911bf76db34d7d8b726c0feec0830d48bebc0403d5fe51dc3a90c61731c2"
+}

@@ -1,0 +1,16 @@
+{
+  "choice": "C",
+  "scores": {
+    "A": 0.23829901218414307,
+    "B": 0.21029813587665558,
+    "C": 0.5044789910316467,
+    "D": 0.04692385345697403
+  },
+  "selected": {
+    "forward_offset_m": 0.115,
+    "height_offset_m": 0.068,
+    "lateral_offset_m": 0.0,
+    "lift_m": 0.18,
+    "surface_fit": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "freiburg3_long_office_household_transfer_1",
+  "cohort": "same_task_unseen",
+  "scene": "freiburg3_long_office_household",
+  "family": "transfer",
+  "success": false,
+  "safe": true,
+  "subgoals": {
+    "cube": {
+      "grasp": 13.9
+    }
+  },
+  "operators": [
+    "pick"
+  ],
+  "first_failure": "lift",
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_transfer_1/metrics.json",
+  "metrics_sha256": "3275e45b296c78e81535dac32406a201811af0b514ea391ecc1538347f32d355",
+  "shared_reference_operators": [
+    "pick"
+  ],
+  "workcell_index": 1,
+  "task_specification": {
+    "instruction": "pick the red cube and place it on the cyan destination",
+    "goals": [
+      "object_in_region(cube,pad)"
+    ],
+    "ordered_goals": []
+  },
+  "evidence_directory": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/dex3_extended_20261201/freiburg3_long_office_household_transfer_1",
+  "execution": "physics_executed",
+  "task_variant": "transfer"
+}

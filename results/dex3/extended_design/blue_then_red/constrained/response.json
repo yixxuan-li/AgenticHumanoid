@@ -1,0 +1,20 @@
+{
+  "choice": "A",
+  "scores": {
+    "A": 0.49049079418182373,
+    "B": 0.019018391147255898,
+    "C": 0.49049079418182373
+  },
+  "selected": {
+    "instruction": "First, place the blue cube on the yellow pad, then place the red cube on the cyan pad.",
+    "goals": [
+      "object_in_region(cube,pad)",
+      "object_in_region(cube2,pad2)"
+    ],
+    "ordered_goals": [
+      [
+        "object_in_region(cube2,pad2)"
+      ]
+    ]
+  }
+}

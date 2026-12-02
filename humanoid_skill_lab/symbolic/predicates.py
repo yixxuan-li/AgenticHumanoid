@@ -1,7 +1,8 @@
 """Typed predicate vocabulary and explicit bindings."""
 import re
 
-ARITY = {"visible": 1, "hand_free": 1, "object_in_region": 2, "drawer_open": 1, "holding": 2}
+ARITY = {"visible": 1, "hand_free": 1, "object_in_region": 2, "drawer_open": 1, "holding": 2,
+         "robot_at": 1}
 
 
 def parse(atom):
