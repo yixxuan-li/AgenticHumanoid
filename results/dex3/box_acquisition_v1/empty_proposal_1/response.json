@@ -1,0 +1,39 @@
+{
+  "choice": "C",
+  "scores": {
+    "A": 0.34546515345573425,
+    "B": 0.11215612292289734,
+    "C": 0.3914633095264435,
+    "D": 0.03213326632976532,
+    "E": 0.022084850817918777,
+    "F": 0.025025412440299988,
+    "G": 0.025025412440299988,
+    "H": 0.04125992953777313,
+    "I": 0.0012459419667720795,
+    "J": 0.0018128349911421537,
+    "K": 0.002327725989744067
+  },
+  "selected": {
+    "version": 1,
+    "pick": {
+      "forward_offset_m": 0.12,
+      "height_offset_m": 0.06,
+      "lateral_offset_m": 0.0,
+      "lift_m": 0.18,
+      "surface_fit": true,
+      "contact_retry": {
+        "setback_delta_m": 0.015,
+        "height_delta_m": -0.01
+      }
+    },
+    "place": {
+      "release_clearance_m": 0.027,
+      "lateral_adjustment_m": 0.0,
+      "carry_seconds": 3.0
+    },
+    "carry": {
+      "speed_m_s": 0.14,
+      "settle_seconds": 0.4
+    }
+  }
+}

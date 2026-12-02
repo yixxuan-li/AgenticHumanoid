@@ -1,0 +1,125 @@
+{
+  "rules": [
+    {
+      "skill": "pick",
+      "skill_version": 2,
+      "preconditions": [
+        "visible(box)"
+      ],
+      "add_effects": [
+        "holding(right,box)"
+      ],
+      "delete_effects": [
+        "hand_free(right)"
+      ],
+      "status": "candidate",
+      "evidence": {
+        "validation_failure": [
+          "empty_validation_0",
+          "empty_validation_2"
+        ],
+        "validation_success": [
+          "empty_validation_1"
+        ],
+        "validation_blocker": "Effect validation requires independent successes without contradictions",
+        "contrastive_trials": [
+          {
+            "condition": "visible(box)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present": "empty_validation_0",
+            "absent": "empty_hidden_box_0",
+            "present_success": true,
+            "absent_success": false
+          }
+        ],
+        "action_sha256": "b8e61073045a11a079ac439c2cbadfafac14dd36844f45e409779b3b04f1a463"
+      }
+    },
+    {
+      "skill": "carry",
+      "skill_version": 2,
+      "preconditions": [
+        "holding(right,box)"
+      ],
+      "add_effects": [
+        "robot_at(destination)",
+        "visible(pad)"
+      ],
+      "delete_effects": [
+        "robot_at(source)"
+      ],
+      "status": "candidate",
+      "evidence": {
+        "validation_failure": [
+          "empty_validation_0",
+          "empty_validation_2"
+        ],
+        "validation_success": [
+          "empty_validation_1"
+        ],
+        "validation_blocker": "Effect validation requires independent successes without contradictions",
+        "contrastive_trials": [
+          {
+            "condition": "holding(right,box)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present": "empty_validation_0",
+            "absent": "empty_empty_hand_0",
+            "present_success": true,
+            "absent_success": false
+          }
+        ],
+        "action_sha256": "95c8a1c068e11acd40f4b40b3069dfbc0a1f044b36b9e76368289ba8b0618970"
+      }
+    },
+    {
+      "skill": "place",
+      "skill_version": 2,
+      "preconditions": [
+        "holding(right,box)",
+        "visible(pad)"
+      ],
+      "add_effects": [
+        "object_in_region(box,pad)",
+        "hand_free(right)"
+      ],
+      "delete_effects": [
+        "holding(right,box)"
+      ],
+      "status": "candidate",
+      "evidence": {
+        "validation_failure": [
+          "empty_validation_0",
+          "empty_validation_2"
+        ],
+        "validation_success": [
+          "empty_validation_1"
+        ],
+        "validation_blocker": "Effect validation requires independent successes without contradictions",
+        "contrastive_trials": [
+          {
+            "condition": "holding(right,box)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present": "empty_validation_0",
+            "absent": "empty_empty_hand_0",
+            "present_success": false,
+            "absent_success": false
+          },
+          {
+            "condition": "visible(pad)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present": "empty_validation_0",
+            "absent": "empty_hidden_pad_0",
+            "present_success": false,
+            "absent_success": false
+          }
+        ],
+        "action_sha256": "3a917f026a2d3ddc97f5427777e00f37599d987df24c16b0c44c57529b8e6100"
+      }
+    }
+  ],
+  "sha256": "bca2e92f0ffdfe871f185206221c96093c44d2d16db22b23335a5efc1f6071e2"
+}

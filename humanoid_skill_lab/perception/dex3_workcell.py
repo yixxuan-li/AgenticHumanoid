@@ -4,7 +4,7 @@ from scipy.ndimage import label
 
 
 def locate_marker(rgb, depth, position, rotation, fovy, marker, *, workcell=None,
-                  full_pad=False, resting_cube=False):
+                  full_pad=False, resting_cube=False, workpiece_size=None):
     """Return the median world point on the highest visible marker surface."""
     if (full_pad or resting_cube) and workcell is None:
         raise ValueError("A surface fit requires a workcell frame")
@@ -44,14 +44,16 @@ def locate_marker(rgb, depth, position, rotation, fovy, marker, *, workcell=None
             if resting_cube:
                 # The authored tabletop and 5 cm workpiece specify a resting
                 # top height. Reject RGB pixels whose mesh depths hit occluders.
-                top_height = origin[2] + .74
+                top_height = origin[2] + (.74 if workpiece_size is None else .69 + workpiece_size[2])
                 surface = world[np.abs(world[:, 2] - top_height) < .010]
                 if len(surface) < 9:
                     continue
                 local = orientation.inv().apply(surface - origin)
                 lower, upper = np.quantile(local, [.02, .98], axis=0)
                 extent = (upper - lower)[:2]
-                if np.any(extent < .030) or np.any(extent > .066):
+                minimum, maximum = (.030, .066) if workpiece_size is None else (
+                    .60 * np.asarray(workpiece_size[:2]), 1.32 * np.asarray(workpiece_size[:2]))
+                if np.any(extent < minimum) or np.any(extent > maximum):
                     continue
                 center = (lower + upper) / 2
                 center[2] = np.median(local[:, 2])

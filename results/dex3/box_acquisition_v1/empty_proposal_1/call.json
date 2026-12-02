@@ -1,0 +1,9 @@
+{
+  "snapshot": "/home/lhy/.cache/huggingface/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "prompt_sha256": "0179d228824dac9cb212c690f5a2464ee439dc5e35ad7103d934115bf032ad00",
+  "input_image_sha256": [
+    "38ea2c3bbb46f519fda032c87fc060fb23ebd738d56daedffac78b9c89b4a022",
+    "0b1ea51fb2b6b429769b302604e895c07815aea484163106ce8c6eebccceff91"
+  ]
+}

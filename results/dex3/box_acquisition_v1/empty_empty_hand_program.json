@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "pick": {
+    "forward_offset_m": 0.12,
+    "height_offset_m": 0.06,
+    "lateral_offset_m": 0.0,
+    "lift_m": 0.18,
+    "surface_fit": true,
+    "contact_retry": {
+      "setback_delta_m": 0.015,
+      "height_delta_m": -0.01
+    }
+  },
+  "place": {
+    "release_clearance_m": 0.027,
+    "lateral_adjustment_m": 0.0,
+    "carry_seconds": 3.0
+  },
+  "carry": {
+    "speed_m_s": 0.14,
+    "settle_seconds": 0.4
+  }
+}

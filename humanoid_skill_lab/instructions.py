@@ -4,6 +4,9 @@ from datetime import datetime, timezone
 import json
 import os
 import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
 from .integrations.screened_workcell import place_task, screened_workcell
 from .provenance import ROOT
@@ -87,6 +90,41 @@ def run_prompt(args):
     os.environ.setdefault("EGL_PLATFORM", "surfaceless")
 
     def execute(instruction):
+        from .integrations import tabletop
+        try:
+            pick = tabletop.resolve_pick(instruction)
+        except ValueError as error:
+            print(error)
+            return False
+        if pick:
+            name, _ = pick
+            base = [sys.executable, str(ROOT / "scripts/run_pick.py"), "--tabletop", name,
+                    "--seed", str(args.seed), "--scene", str(tabletop.SCENE)]
+            if args.preview:
+                with TemporaryDirectory(prefix="tabletop-preview-") as directory:
+                    result = subprocess.run([*base, "--tabletop-preview", "--output", directory],
+                                            cwd=ROOT, check=False)
+                    return result.returncode == 0
+            if args.vision_snapshot is None:
+                print("Tabletop picking requires --vision-snapshot pointing to a local Qwen3-VL snapshot.")
+                return False
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
+            output = args.output / f"{stamp}_pick_{name}"
+            command = [*base, "--vision-snapshot", str(args.vision_snapshot.resolve()),
+                       "--output", str(output.resolve()),
+                       "--device", args.device]
+            if not args.no_video:
+                command.append("--video")
+            result = subprocess.run(command, cwd=ROOT, check=False)
+            metrics_path = output / "metrics.json"
+            if result.returncode == 0 and metrics_path.is_file():
+                metrics = json.loads(metrics_path.read_text())
+                if metrics["success"]:
+                    print("Passed.")
+                else:
+                    print(f"Failed at {metrics['first_failed_gate']}.")
+                print(f"Metrics  {metrics_path}")
+            return result.returncode == 0
         task = resolve(instruction)
         if task is None:
             print("Unknown instruction. Type 'help' for the task list.")
@@ -125,7 +163,7 @@ def run_prompt(args):
         if instruction.lower() in {"quit", "exit"}:
             return
         if instruction.lower() == "help":
-            print(", ".join(TASKS))
+            print(", ".join(TASKS) + ", pick <object> from the desk")
         elif instruction:
             try:
                 execute(instruction)

@@ -47,7 +47,7 @@ def workpieces(origin, rotation, source_offset, destination_offset, family):
     return objects
 
 
-def add_workcell(spec, objects, origin, rotation, family, hide_marker):
+def add_workcell(spec, objects, origin, rotation, family, hide_marker, *, box_size=None, box_mass=.08):
     box = mujoco.mjtGeom.mjGEOM_BOX
     table_material = spec.add_material(name="transfer_table_material", rgba=(.3, .3, .3, 1), emission=.8)
     quat = rotation.as_quat(scalar_first=True)
@@ -74,6 +74,9 @@ def add_workcell(spec, objects, origin, rotation, family, hide_marker):
             body.add_freejoint(name=item.joint)
             geom = body.add_geom(name=item.block_geom, type=box, size=(.025, .025, .025), mass=.08)
         geom.material = materials[item.block_marker]
+        if box_size is not None:
+            geom.size = np.asarray(box_size) / 2
+            geom.mass = box_mass
         if family == "ordered_stow":
             # Open-front storage tray with space for a 5 cm cube.
             for index, offset in enumerate(((-.085, 0, 0), (.085, 0, 0), (0, .078, 0))):

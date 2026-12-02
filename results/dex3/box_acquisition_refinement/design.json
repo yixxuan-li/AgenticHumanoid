@@ -1,0 +1,237 @@
+{
+  "box_size_m": [
+    0.065,
+    0.05,
+    0.04
+  ],
+  "box_mass_kg": 0.1,
+  "shift_size_m": [
+    0.07,
+    0.05,
+    0.043
+  ],
+  "shift_mass_kg": 0.13,
+  "development": [
+    [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.006,
+        -0.008
+      ],
+      [
+        -0.006,
+        0.006
+      ]
+    ]
+  ],
+  "validation": [
+    [
+      [
+        -0.006,
+        0.004
+      ],
+      [
+        0.005,
+        0.003
+      ]
+    ],
+    [
+      [
+        0.003,
+        0.006
+      ],
+      [
+        -0.002,
+        -0.005
+      ]
+    ],
+    [
+      [
+        -0.004,
+        -0.006
+      ],
+      [
+        0.003,
+        -0.003
+      ]
+    ]
+  ],
+  "test": [
+    [
+      [
+        -0.012,
+        0.011
+      ],
+      [
+        0.01,
+        -0.007
+      ]
+    ],
+    [
+      [
+        0.013,
+        -0.012
+      ],
+      [
+        -0.011,
+        0.009
+      ]
+    ],
+    [
+      [
+        0.009,
+        0.012
+      ],
+      [
+        -0.012,
+        -0.006
+      ]
+    ],
+    [
+      [
+        -0.011,
+        -0.01
+      ],
+      [
+        0.009,
+        0.011
+      ]
+    ]
+  ],
+  "seed": {
+    "version": 9,
+    "pick": {
+      "forward_offset_m": 0.1,
+      "height_offset_m": 0.07,
+      "lateral_offset_m": 0.0,
+      "lift_m": 0.18,
+      "surface_fit": true,
+      "contact_retry": {
+        "setback_delta_m": 0.02,
+        "height_delta_m": -0.01
+      }
+    },
+    "place": {
+      "release_clearance_m": 0.027,
+      "lateral_adjustment_m": -0.012,
+      "carry_seconds": 3.0
+    },
+    "carry": {
+      "speed_m_s": 0.14,
+      "settle_seconds": 0.4
+    }
+  },
+  "scene": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern",
+  "additional_tests": [
+    [
+      [
+        -0.018,
+        0.017
+      ],
+      [
+        0.013,
+        -0.011
+      ]
+    ],
+    [
+      [
+        0.019,
+        -0.019
+      ],
+      [
+        -0.017,
+        0.013
+      ]
+    ],
+    [
+      [
+        0.02,
+        0.018
+      ],
+      [
+        -0.017,
+        -0.016
+      ]
+    ],
+    [
+      [
+        -0.019,
+        -0.018
+      ],
+      [
+        0.014,
+        0.017
+      ]
+    ],
+    [
+      [
+        -0.026,
+        0.009
+      ],
+      [
+        0.019,
+        -0.006
+      ]
+    ],
+    [
+      [
+        0.027,
+        -0.009
+      ],
+      [
+        -0.019,
+        0.008
+      ]
+    ]
+  ],
+  "checkpoint_sha256": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+  "source": {
+    "scripts/run_pick.py": "5afb3bf62bc1df82e6e3ab3504b67178b35d61a57c5c03fe0586bfbe7c2cbdd8",
+    "humanoid_skill_lab/evaluation/dex3_transfer.py": "a6195f3d8a2acea9e92565e1cf2a8840e542c4d74dde009fd66a34ff2867d074",
+    "humanoid_skill_lab/perception/dex3_workcell.py": "d14a3123425bb651549de4c264048d75337f2d06429d76bdfc3d49b5beee6dfd",
+    "humanoid_skill_lab/integrations/dex3_layout.py": "68c133718474939ad44967c5adfcf38d8b8fe99c6ebff3f9237f165c67e4b151",
+    "scripts/study_dex3_box_acquisition.py": "5cf0f3c56bb4b3f5bc06bf3ffdf2e0d69ef4fdf25c0fe1f58426a378e51ce647"
+  },
+  "refinement_validation": [
+    [
+      [
+        -0.009,
+        0.008
+      ],
+      [
+        0.006,
+        0.002
+      ]
+    ],
+    [
+      [
+        0.008,
+        -0.006
+      ],
+      [
+        -0.004,
+        0.005
+      ]
+    ],
+    [
+      [
+        0.002,
+        0.009
+      ],
+      [
+        0.007,
+        -0.004
+      ]
+    ]
+  ],
+  "parallel_workers": 3
+}

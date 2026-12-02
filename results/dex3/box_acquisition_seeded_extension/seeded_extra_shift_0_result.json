@@ -1,0 +1,77 @@
+{
+  "trial": "seeded_extra_shift_0",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 14.14,
+      "lift": 16.46,
+      "held_navigation": 22.14,
+      "carry": 22.240000000000002,
+      "release": 26.0,
+      "stabilize": 26.740000000000002
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 17.358543395996094,
+    "max_lift_m": 0.22161531448364258,
+    "final_xy_error_m": 0.026964796525418767
+  },
+  "success": true,
+  "time_seconds": 77.67952234810218,
+  "simulated_seconds": 34.11808395385742,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_0/metrics.json",
+  "metrics_sha256": "d15c05c29c8df469ae1bbec3bcc56fb232575fbffb0495dd2be396e5cb4ed3c4",
+  "shape": {
+    "size_m": [
+      0.07,
+      0.05,
+      0.043
+    ],
+    "mass_kg": 0.13
+  },
+  "retries": [],
+  "composition": {
+    "status": "success",
+    "steps": [
+      {
+        "skill": "pick",
+        "version": 9,
+        "bindings": {
+          "object": "box",
+          "target": "pad"
+        }
+      },
+      {
+        "skill": "carry",
+        "version": 9,
+        "bindings": {
+          "object": "box",
+          "target": "pad"
+        }
+      },
+      {
+        "skill": "place",
+        "version": 9,
+        "bindings": {
+          "object": "box",
+          "target": "pad"
+        }
+      }
+    ],
+    "screen": {
+      "status": "feasible",
+      "steps": 3
+    }
+  },
+  "workcell_error_m": [
+    0.025117122650145873,
+    0.009809709548950218,
+    0.021938233375549343
+  ],
+  "observed": {
+    "visible(box)": true,
+    "holding(right,box)": true,
+    "visible(pad)": true
+  }
+}

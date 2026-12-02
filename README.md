@@ -172,3 +172,31 @@ onboard video, and an overview video under `outputs/instruction_runs/`.
 Pass a phrase on the command line for a single run. For example, run
 `agentic-humanoid instruct --preview "face left"` to inspect the selected task
 and scene configuration before simulating.
+
+### Pick a realistic object from the captured desk
+
+The tabletop pick benchmark uses the existing office desk in
+`outputs/worldlabs_scene`. The initial catalog contains procedurally generated,
+textured apple and banana meshes. Both are movable bodies. The head-mounted
+camera uses the registered Gaussian room for RGB, composites the moving props,
+and renders depth from meshes. The Dex3 policy grounds the requested object
+with a local Qwen3-VL snapshot and head RGB-D. Independent telemetry scores the
+grasp, lift, and hold.
+
+Run from the repository root in an environment with MuJoCo Core and MuJoCo
+Warp 4.0.1, Warp 1.19.0, CUDA, the ScaleBFM dependencies and checkpoint, and
+Transformers with support for Qwen3-VL. Use a pinned local vision snapshot.
+The existing instruction environment also supports the placement preview.
+
+```bash
+agentic-humanoid instruct --preview "pick the apple from the desk"
+agentic-humanoid instruct --device cpu --no-video --vision-snapshot /path/to/snapshot \
+  "pick the apple from the desk"
+python scripts/evaluate_tabletop_pick.py --vision-snapshot /path/to/snapshot \
+  --output outputs/tabletop/evaluation
+```
+
+The preview verifies settled placement. A run saves the composed MJCF,
+asset hashes, paired RGB and depth frames, camera poses, and physical telemetry.
+Use the [simulated skill exploration skill](skills/simulated-skill-exploration/SKILL.md)
+to propose additional tasks and compare skill revisions. The [tabletop evaluation report](reports/tabletop_pick.md) records the held-out results and reproduction command.

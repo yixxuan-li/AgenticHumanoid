@@ -1,0 +1,33 @@
+{
+  "trial": "empty_empty_hand_0",
+  "assessment": {
+    "success": false,
+    "first_failed_gate": "grasp",
+    "pick_success": false,
+    "gate_times_s": {},
+    "safe": true,
+    "peak_unintended_contact_n": 14.811595916748047,
+    "max_lift_m": 0.0003667473793029785,
+    "final_xy_error_m": 0.7910006930990865
+  },
+  "success": false,
+  "time_seconds": 61.17236170498654,
+  "simulated_seconds": 34.11808395385742,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/empty_empty_hand_0/metrics.json",
+  "metrics_sha256": "333bda60cd9442033145b2965483b39a26f5c87d1383ef3970bdbb47671a7a89",
+  "shape": {
+    "size_m": [
+      0.065,
+      0.05,
+      0.04
+    ],
+    "mass_kg": 0.1
+  },
+  "retries": [],
+  "composition": null,
+  "observed": {
+    "visible(box)": true,
+    "holding(right,box)": false,
+    "visible(pad)": true
+  }
+}

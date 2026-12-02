@@ -21,7 +21,7 @@ from scene_reconstruction.provenance import scene_fingerprint
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--device',default='cpu');p.add_argument('--video',action='store_true');p.add_argument('--seconds',type=float,default=15.)
-    p.add_argument('--root-y',type=float,default=1.58);p.add_argument('--wrist-forward-offset',type=float,default=.16);p.add_argument('--wrist-height-offset',type=float,default=.035)
+    p.add_argument('--root-y',type=float,default=1.58);p.add_argument('--wrist-forward-offset',type=float);p.add_argument('--wrist-height-offset',type=float)
     p.add_argument('--wrist-lateral-offset',type=float,default=0.)
     p.add_argument('--root-x',type=float,default=3.95);p.add_argument('--root-height',type=float,default=.76)
     p.add_argument('--block-x',type=float,default=3.95);p.add_argument('--block-y',type=float,default=2.03);p.add_argument('--run-name',default='trial')
@@ -45,7 +45,43 @@ def main():
     p.add_argument('--checkpoint-dir',type=Path,default=Path('checkpoints'))
     p.add_argument('--diagnostic-reverse',action='store_true',help='Reverse the order of a raw two-object trial')
     p.add_argument('--family',choices=('transfer','sort','ordered_stow','cross_workcell'),default='transfer')
-    args=p.parse_args();torch.set_num_threads(2);source=Path(__file__).resolve().parents[1]/'vendor/ScaleBFM';out=Path('outputs/controller/pick')/args.run_name;out.mkdir(parents=True,exist_ok=True)
+    p.add_argument('--box-size',type=float,nargs=3,metavar=('WIDTH','LENGTH','HEIGHT'))
+    p.add_argument('--box-mass',type=float,default=.10)
+    p.add_argument('--tabletop', help='Pick a catalog object from the captured office desk')
+    p.add_argument('--tabletop-preview', action='store_true', help=argparse.SUPPRESS)
+    p.add_argument('--seed', type=int, default=0)
+    p.add_argument('--vision-snapshot', type=Path)
+    p.add_argument('--output', type=Path)
+    args=p.parse_args()
+    if args.tabletop_preview and not args.tabletop:
+        p.error('--tabletop-preview requires --tabletop')
+    torch.set_num_threads(2);source=Path(__file__).resolve().parents[1]/'vendor/ScaleBFM';out=(args.output or Path('outputs/controller/pick')/args.run_name).resolve();out.mkdir(parents=True,exist_ok=True)
+    if args.tabletop:
+        from humanoid_skill_lab.integrations import tabletop
+        if not args.tabletop_preview:
+            from inspect import signature
+            try:
+                import mujoco_warp
+                supports_splats='splat_position' in signature(mujoco_warp.create_render_context).parameters
+            except (ImportError, AttributeError):
+                supports_splats=False
+            if not supports_splats:
+                p.error('Tabletop picking requires the Gaussian-capable MuJoCo Warp 4.0.1 runtime')
+        if (args.tabletop not in tabletop.ASSETS or not (args.vision_snapshot or args.tabletop_preview)
+                or args.transfer or args.transfer_program or args.navigate_first or args.box_size
+                or args.family != 'transfer' or args.structured_task or args.workcell
+                or args.seed < 0 or args.scene.resolve() != tabletop.SCENE):
+            p.error('Tabletop picking needs a catalog asset, captured office scene, nonnegative seed and --vision-snapshot')
+        args.transfer=True
+        args.splats=args.splats or tabletop.SPLATS
+        if not args.scene.is_file() or (not args.tabletop_preview and not args.splats.is_file()):
+            p.error('Restore the captured office scene and its registered splat bundle')
+        args.slow_grasp=True
+        args.pose_servo=True
+    if args.wrist_forward_offset is None:
+        args.wrist_forward_offset = tabletop.ASSETS[args.tabletop].forward_offset if args.tabletop else .16
+    if args.wrist_height_offset is None:
+        args.wrist_height_offset = .06 if args.tabletop else .035
     if args.splats and not args.transfer:
         p.error('--splats requires --transfer')
     if args.warp_physics and not args.splats:
@@ -59,6 +95,10 @@ def main():
     if args.diagnostic_reverse and not diagnostic_sequence:
         p.error('Diagnostic order applies to raw two-object trials')
     cross_workcell=args.family=='cross_workcell'
+    if args.box_size is not None:
+        if (not args.transfer or args.family not in ('transfer','cross_workcell')
+                or not all(.03<=size<=.10 for size in args.box_size) or not .03<=args.box_mass<=.30):
+            p.error('Box trials require a single workpiece, dimensions of 3–10 cm, and a mass of 30–300 g')
     if cross_workcell and not (args.transfer and args.splats):
         p.error('Cross-workcell execution requires head RGB-D')
     program=None
@@ -75,7 +115,7 @@ def main():
         args.slow_grasp=True
         args.pose_servo=True
     enable_pick=program is None or program['pick'] is not None
-    enable_place=program is None or program['place'] is not None
+    enable_place=not args.tabletop and (program is None or program['place'] is not None)
     sequenced=bool(args.structured_task or diagnostic_sequence)
     dispatch_pick=enable_pick and not sequenced
     dispatch_place=enable_place and not sequenced
@@ -85,6 +125,7 @@ def main():
     lift_height=program['pick']['lift_m'] if program and enable_pick else .18
     place_clearance=program['place']['release_clearance_m'] if program and enable_place else .027
     place_lateral=program['place']['lateral_adjustment_m'] if program and enable_place else 0.
+    place_forward=program['place'].get('forward_adjustment_m',0.) if program and enable_place else 0.
     carry_seconds=program['place']['carry_seconds'] if program and enable_place else 3.
     surface_fit=bool(program and enable_pick and program['pick'].get('surface_fit'))
     retry=program['pick'].get('contact_retry') if program and enable_pick else None
@@ -92,7 +133,27 @@ def main():
         p.error('Contact retry requires fresh head RGB-D localization')
     configure=None
     yaw=math.pi/2
-    if args.transfer:
+    if args.tabletop:
+        from humanoid_skill_lab.integrations.dex3_layout import Workpiece
+        root, source_position, distractor_position = tabletop.layout(args.seed)
+        args.root_x,args.root_y,args.root_height=root
+        args.block_x,args.block_y=source_position[:2]
+        yaw=tabletop.FRAME.as_euler('xyz')[2]+math.pi
+        table_rotation=Rotation.from_euler('z',yaw-math.pi/2)
+        workcell_origin=np.r_[root[:2],0.]
+        names=[args.tabletop, next(name for name in tabletop.ASSETS if name != args.tabletop)]
+        props=list(zip(names,[source_position,distractor_position]))
+        pieces=[Workpiece(name,'office_desk',f'env_pick_{name}',f'env_pick_{name}_free',
+                         f'{name}_surface','env_calibrated_desk_top',position,position,name,'desk')
+                for name,position in props]
+        active=pieces[0]
+        destination=active.destination
+        walk_delta=np.zeros(3)
+        base_goal=None
+        args.seconds=max(args.seconds,19.)
+        def configure(spec):
+            tabletop.configure(spec, props, out, args.tabletop if args.hide_marker else None)
+    elif args.transfer:
         from humanoid_skill_lab.integrations.dex3_layout import (
             WORKCELL_SEPARATION_M,add_workcell,screen_held_route,workpieces,
         )
@@ -130,27 +191,58 @@ def main():
                 abs(value) for value in (*args.source_offset,*args.destination_offset))>.035:
             p.error('Workcell offsets are limited to 3.5 cm per axis')
         pieces=workpieces(workcell_origin,table_rotation,args.source_offset,args.destination_offset,args.family)
+        if args.box_size is not None:
+            from dataclasses import replace
+            pieces[0]=replace(pieces[0],name='box')
         active=pieces[0]
         destination=active.destination
         args.block_x,args.block_y=active.source[:2]
         minimum_seconds=25.+carry_seconds+walk_duration if enable_place else 19.+walk_duration
         args.seconds=max(args.seconds,minimum_seconds)
         def configure(spec):
-            add_workcell(spec,pieces,workcell_origin,table_rotation,args.family,args.hide_marker)
-    robotdir=source/'ScaleBridge/scalebridge/data/robot/g1_29dof';policy=ScaleBFM(source,args.checkpoint_dir/'scalebfm_m.pt',args.checkpoint_dir/'scalebfm_m_metadata.json',robotdir/'g1_29dof.xml',out,device=args.device)
+            add_workcell(spec,pieces,workcell_origin,table_rotation,args.family,args.hide_marker,
+                         box_size=args.box_size,box_mass=args.box_mass)
+    robotdir=source/'ScaleBridge/scalebridge/data/robot/g1_29dof'
+    if args.tabletop_preview:
+        from types import SimpleNamespace
+        policy=SimpleNamespace(metadata=json.loads((args.checkpoint_dir/'scalebfm_m_metadata.json').read_text()))
+    else:
+        policy=ScaleBFM(source,args.checkpoint_dir/'scalebfm_m.pt',args.checkpoint_dir/'scalebfm_m_metadata.json',robotdir/'g1_29dof.xml',out,device=args.device)
     m=build_robot_scene(robotdir/'g1_29dof_dex3.xml',args.scene,out/'g1_dex3_scene.xml',head_camera=True,configure=configure);d=mujoco.MjData(m);state=RobotState(m,policy.metadata)
     rootqa=state.root_qadr;rootva=state.root_vadr;heading=Rotation.from_euler('z',yaw)
     manifest=json.loads((args.scene.parent/'manifest.json').read_text())
     startroot=[*manifest['navigation']['start'],.76] if args.navigate_first else [args.root_x,args.root_y,args.root_height]
     startquat=[1,0,0,0] if args.navigate_first else heading.as_quat(scalar_first=True)
     d.qpos[rootqa:rootqa+3]=startroot;d.qpos[rootqa+3:rootqa+7]=startquat;d.qpos[state.qadr]=policy.metadata['default_dof_pos']
-    blockjoint=m.joint('env_test_block_free').id;blockqa=m.jnt_qposadr[blockjoint];blockid=m.body('env_test_block').id
-    d.qpos[blockqa:blockqa+3]=[args.block_x,args.block_y,.716 if args.transfer else .766];d.qpos[blockqa+3:blockqa+7]=[1,0,0,0]
-    if args.transfer:
-        for item in pieces:
-            address=m.jnt_qposadr[m.joint(item.joint).id]
-            d.qpos[address:address+3]=item.source
-            d.qpos[address+3:address+7]=[1,0,0,0]
+    if args.tabletop:
+        blockid=m.body(active.body).id
+        try:
+            tabletop.settle(m,d,pieces,rootqa,state.qadr)
+        except ValueError as error:
+            (out/'metrics.json').write_text(json.dumps(dict(
+                success=False,first_failed_gate='placement',detail=str(error),
+                object=args.tabletop,seed=args.seed),indent=2)+'\n')
+            print(json.dumps(dict(success=False,first_failed_gate='placement',detail=str(error),
+                                  object=args.tabletop,seed=args.seed),indent=2))
+            return
+        if args.tabletop_preview:
+            print(json.dumps(dict(task='pick',object=args.tabletop,surface='office_desk',
+                                  scene=str(args.scene),seed=args.seed,placement_verified_at_reset=True,
+                                  robot_position_m=root.tolist(),
+                                  settled_positions_m={item.name:d.body(item.body).xpos.tolist()
+                                                       for item in pieces}),indent=2))
+            return
+    else:
+        blockjoint=m.joint('env_test_block_free').id;blockqa=m.jnt_qposadr[blockjoint];blockid=m.body('env_test_block').id
+        d.qpos[blockqa:blockqa+3]=[args.block_x,args.block_y,.716 if args.transfer else .766];d.qpos[blockqa+3:blockqa+7]=[1,0,0,0]
+        if args.transfer:
+            for item in pieces:
+                address=m.jnt_qposadr[m.joint(item.joint).id]
+                d.qpos[address:address+3]=item.source
+                d.qpos[address+3:address+7]=[1,0,0,0]
+                if args.box_size is not None:
+                    d.qpos[address+2]=.691+args.box_size[2]/2
+                    d.qpos[address+3:address+7]=table_rotation.as_quat(scalar_first=True)
     # Explicit finger indexing; adding hand joints does not shift the BFM channels.
     fingerjoints=[i for i in range(m.njnt) if (m.joint(i).name or '').startswith(('left_hand_','right_hand_'))]
     fingers={m.joint(j).name:j for j in fingerjoints};actuators={int(m.actuator_trnid[i,0]):i for i in range(m.nu)}
@@ -173,9 +265,10 @@ def main():
     retry_delay=750
     camera=None
     visual_observations=[]
+    camera_frames=[]
     cycle_start=0
     if args.transfer:
-        place_offset=grasp_offset+table_rotation.apply([place_lateral,0,place_clearance])
+        place_offset=grasp_offset+table_rotation.apply([place_lateral,place_forward,place_clearance])
         place_wrist=destination+place_offset
         body_ids={item.name:m.body(item.body).id for item in pieces}
         goal_ids={item.name:m.geom(item.pad_geom).id for item in pieces}
@@ -184,6 +277,10 @@ def main():
         samples={item.name:{key:[] for key in ('position','base_xy','hand_contact','thumb_contact',
                                               'destination_contact','speed','angular_speed','collision')}
                  for item in pieces}
+        if args.box_size is not None:
+            samples[active.name]['inside_destination']=[]
+            box_half_size=np.asarray(args.box_size)/2
+            pad_basis=table_rotation.as_matrix().T
     if args.splats:
         from PIL import Image
         from humanoid_skill_lab.perception.dex3_workcell import locate_marker
@@ -264,7 +361,7 @@ def main():
         grip_offsets=[]
         cube_surfaces={}
         pad_surfaces={}
-        cycles=len(pieces) if args.transfer else 1
+        cycles=len(pieces) if args.transfer and not args.tabletop else 1
         nominal_steps=round(args.seconds/.02)
         for step in range(round((args.seconds*cycles+pick_start)/.02)+(cycles*retry_delay if retry else 0)):
             t=step*.02
@@ -296,7 +393,35 @@ def main():
             approaching=elapsed<closing_start and tick%15==0
             transporting=args.transfer and enable_place and (17. if args.slow_grasp else 12.)<=elapsed<21.+walk_duration and step%30==0
             boundary=sequenced and tick in (849,nominal_steps-1)
-            if camera and (approaching or transporting or boundary):
+            if args.tabletop and tick in (10, 100, 225, 460, 750, 900):
+                from humanoid_skill_lab.perception.tabletop import ground
+                if not args.warp_physics:
+                    camera.update_kinematics(d)
+                rgb,depth=camera.render()
+                view=d.camera('head_rgbd')
+                image=out/f'head_{step:04d}.png'
+                Image.fromarray(rgb).save(image)
+                depth_path=out/f'head_{step:04d}_depth_m.npy'
+                np.save(depth_path,depth)
+                camera_frames.append(dict(time_s=float(d.time),rgb=image.name,depth=depth_path.name,
+                                          position_m=view.xpos.tolist(),rotation=view.xmat.tolist(),
+                                          fovy_deg=float(m.cam_fovy[camera.camera])))
+                if tick <= 225 and grasp_wrist is None:
+                    seen=ground(args.vision_snapshot,image,rgb,depth,view,m.cam_fovy[camera.camera],
+                                active.name,tabletop.HEIGHT,tabletop.ASSETS[active.name].color,
+                                out/f'vision_{step:04d}')
+                    if seen is not None:
+                        point,observed_yaw=seen
+                        point[2]=tabletop.HEIGHT+tabletop.ASSETS[active.name].dimensions[2]/2
+                        grasp_wrist=point+attempt_offset
+                        if tabletop.ASSETS[active.name].align_to_major_axis:
+                            alignment=(observed_yaw-yaw+np.pi/2)%np.pi-np.pi/2
+                            alignment=np.clip(alignment,-.10,.10)
+                            oriented=Rotation.from_euler('z',alignment)*grasp_rotation
+                            slerp=Slerp([0,1],Rotation.from_quat(
+                                [initial_quat[wristidx],oriented.as_quat(scalar_first=True)],scalar_first=True))
+                        visual_observations.append(dict(time_s=t,center_m=point.tolist(),yaw_rad=observed_yaw))
+            if camera and not args.tabletop and (approaching or transporting or boundary):
                 if not args.warp_physics:
                     camera.update_kinematics(d)
                 rgb,depth=camera.render()
@@ -312,13 +437,14 @@ def main():
                     if surface_fit:
                         fitted=locate_marker(rgb,depth,view.xpos,view.xmat,m.cam_fovy[camera.camera],
                                              active.block_marker,workcell=(workcell_origin,table_rotation),
-                                             resting_cube=True)
+                                             resting_cube=True,workpiece_size=args.box_size)
                         if fitted is not None:
                             cube_surfaces.setdefault(active.name,[]).append(fitted)
                         recent=cube_surfaces.get(active.name,[])[-5:]
                         block_point=np.median(recent,axis=0) if recent else None
                     if block_point is not None:
-                        grasp_wrist=block_point+attempt_offset-[0,0,.025]
+                        half_height=.025 if args.box_size is None else args.box_size[2]/2
+                        grasp_wrist=block_point+attempt_offset-[0,0,half_height]
                 if points[active.pad_marker] is not None and elapsed<18.+walk_duration:
                     if cross_workcell:
                         fitted=locate_marker(rgb,depth,view.xpos,view.xmat,m.cam_fovy[camera.camera],active.pad_marker,
@@ -342,13 +468,14 @@ def main():
                 if cross_workcell and 17.+walk_seconds-.9<=elapsed<=17.+walk_duration:
                     block=points[active.block_marker]
                     if block is not None:
-                        wrist_to_block=d.xpos[wristid]-(block-[0,0,.025])
+                        half_height=.025 if args.box_size is None else args.box_size[2]/2
+                        wrist_to_block=d.xpos[wristid]-(block-[0,0,half_height])
                         if np.linalg.norm(wrist_to_block-grasp_offset)<.09:
                             grip_offsets.append(wrist_to_block)
                 if cross_workcell and pad_observations:
                     pad=np.median(pad_observations[-5:],axis=0)
                     held_offset=np.median(grip_offsets[-3:],axis=0) if grip_offsets else grasp_offset
-                    place_wrist=pad+held_offset+table_rotation.apply([place_lateral,0,place_clearance])
+                    place_wrist=pad+held_offset+table_rotation.apply([place_lateral,place_forward,place_clearance])
                 visual_observations.append(dict(time_s=t,**{key:value.tolist() if value is not None else None for key,value in points.items()}))
                 Image.fromarray(rgb).save(out/f'head_{step:04d}.png')
                 np.save(out/f'head_{step:04d}_depth_m.npy',depth)
@@ -388,7 +515,7 @@ def main():
                         if elapsed>=release_at:
                             finger_close=max(close,1.-np.clip((elapsed-release_at-.8)/.6,0,1))
                     a=actuators[j];q=m.jnt_qposadr[j];v=m.jnt_dofadr[j];goal=desired_closed.get(name,0)*finger_close
-                    if args.empty_grasp and elapsed<17.:
+                    if args.empty_grasp and (args.tabletop or elapsed<17.):
                         goal=0.
                     torque=6*(goal-d.qpos[q])-.15*d.qvel[v];lo,hi=m.actuator_ctrlrange[a];d.ctrl[a]=np.clip(torque,lo,hi)
                 if args.warp_physics:
@@ -453,6 +580,12 @@ def main():
                     telemetry['speed'].append(float(np.linalg.norm(d.qvel[velocity:velocity+3])))
                     telemetry['angular_speed'].append(float(np.linalg.norm(d.qvel[velocity+3:velocity+6])))
                     telemetry['collision'].append(collision)
+                    if args.box_size is not None:
+                        body=body_ids[item.name]
+                        center=pad_basis@(d.xpos[body]-item.destination)
+                        extent=np.abs(pad_basis@d.xmat[body].reshape(3,3))@box_half_size
+                        telemetry['inside_destination'].append(
+                            bool(np.all(np.abs(center[:2])+extent[:2]<=[.065,.07])))
             if renderer is not None:
                 video_camera=mujoco.MjvCamera()
                 if t<pick_start:video_camera.lookat=[3.2,2.2,.65];video_camera.distance=6.2;video_camera.azimuth=95;video_camera.elevation=-52
@@ -560,15 +693,37 @@ def main():
         from humanoid_skill_lab.evaluation.dex3_transfer import evaluate_transfer
         assessments={}
         for item in pieces:
-            suffix='' if item.name=='cube' else '_'+item.name
+            suffix='' if item.name==pieces[0].name else '_'+item.name
             samples[item.name]['fall']=fall
             np.savez_compressed(out/f'transfer_telemetry{suffix}.npz',**samples[item.name])
             assessments[item.name]=evaluate_transfer(samples[item.name],item.destination,base_goal=base_goal)
-        assessment=assessments['cube']
+        assessment=assessments[pieces[0].name]
         report.update(task=f'Dex3 {args.family}',success=all(result['success'] for result in assessments.values()),assessment=assessment,
                       state_access='Head RGB-D object and destination localization; simulator robot proprioception' if camera else 'Simulator state diagnostic',
                       physics='MuJoCo Warp' if args.warp_physics else 'MuJoCo CPU',
                       destination_m=destination.tolist(), visual_observations=visual_observations)
+        if args.tabletop:
+            from dataclasses import asdict
+            from humanoid_skill_lab.provenance import digest
+            distractor=samples[pieces[1].name]
+            preserved=not any(distractor['hand_contact']) and np.max(np.linalg.norm(
+                np.asarray(distractor['position'])-distractor['position'][0],axis=1)) < .02
+            stage=('safety' if not assessment['safe'] else 'perception' if not visual_observations else
+                   'grasp' if 'grasp' not in assessment['gate_times_s'] else
+                   'lift' if 'lift' not in assessment['gate_times_s'] else
+                   'hold' if not assessment['pick_success'] else
+                   'wrong_object' if not preserved else None)
+            assessment.update(success=stage is None, first_failed_gate=stage)
+            report.update(task=f'Pick {active.name} from office desk',success=stage is None,
+                          first_failed_gate=stage,distractor_preserved=bool(preserved),
+                          support_height_m=tabletop.HEIGHT,desk_collider_shift_m=tabletop.DESK_COLLIDER_SHIFT,
+                          camera_frames=camera_frames,rgb_source='Registered Gaussian room and textured dynamic assets',
+                          depth_source='Mesh',camera='head_rgbd',splat_sha256=digest(args.splats),
+                          assets={name:{**asdict(tabletop.ASSETS[name]),
+                                        'mesh_sha256':digest(out/f'{name}.obj'),
+                                        'texture_sha256':digest(out/f'{name}.png'),
+                                        'provenance':'Procedural metric fruit geometry and texture'} for name in names},
+                          benchmark_variant='Catalog meshes on the existing captured tabletop')
         if len(pieces)>1:
             report['object_assessments']=assessments
         if diagnostic_sequence:
@@ -581,6 +736,8 @@ def main():
             report['actions']={name:action_version(program,name) for name in ('pick','place','carry') if program.get(name) is not None}
         if retry:
             report['contact_retries']=retry_events
+        if args.box_size is not None:
+            report['box']={'size_m':args.box_size,'mass_kg':float(m.body_mass[blockid])}
         if composition is not None:
             targets_required={item.name for item in pieces
                               if f'object_in_region({item.name},{item.target})' in task_spec['goals']}

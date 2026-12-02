@@ -1,0 +1,50 @@
+{
+  "recorded_at": "2026-12-02T14:16:59.003759+08:00",
+  "base_git_commit": "69cf28834e499483c174ba2d74fd54ab135784ac",
+  "source_files": {
+    "humanoid_skill_lab/evaluation/dex3_transfer.py": "a6195f3d8a2acea9e92565e1cf2a8840e542c4d74dde009fd66a34ff2867d074",
+    "humanoid_skill_lab/integrations/dex3_layout.py": "68c133718474939ad44967c5adfcf38d8b8fe99c6ebff3f9237f165c67e4b151",
+    "humanoid_skill_lab/perception/dex3_workcell.py": "d14a3123425bb651549de4c264048d75337f2d06429d76bdfc3d49b5beee6dfd",
+    "humanoid_skill_lab/skills/dex3_transfer.py": "65b2a61221a3556fa8f568316e1608c4cdca9d27f9e709b4cd372d8202801d35",
+    "humanoid_skill_lab/tests/test_dex3_transfer_evidence.py": "909d96b669836658e7d70f6350ba0a8df094651968c28ff1ed96738956bbd534",
+    "scripts/run_pick.py": "5afb3bf62bc1df82e6e3ab3504b67178b35d61a57c5c03fe0586bfbe7c2cbdd8",
+    "scripts/study_dex3_box_acquisition.py": "4725e7aa9692b67cdd8eadea97fe4b3a819611c79b0e338d82cc8aa83a19d38f"
+  },
+  "python": "3.12.15",
+  "gpu": "NVIDIA GeForce RTX 5090, 580.76.05",
+  "scene_files": {
+    "outputs/dex3_comparison_v2/scenes/japanese_modern/scene.xml": "a9720b549312873e6e34ff26c0e7b4b9ddd35035131bfc3ada97648ea8305e07",
+    "outputs/dex3_comparison_v2/scenes/japanese_modern/workcell.json": "c798480b99f362ed071a5db9fb629f831e5c5681ff53b98bd1ab40cb6d6ba032",
+    "outputs/dex3_comparison_v2/scenes/japanese_modern/scene.spz": "f4bd3f1b88245a48cb9b1fd9e8017222c53b952de28e7990951d7314dc6b3090"
+  },
+  "controller_sha256": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+  "proposal_model": {
+    "id": "Qwen/Qwen3-VL-2B-Instruct",
+    "snapshot": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "files": {
+      "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+      "config.json": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+      "model.safetensors": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "generation_config.json": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+      "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7"
+    }
+  },
+  "dependency_manifest": "dependencies.txt",
+  "warp_overlay": "/tmp/agentic-warp-only",
+  "warp_overlay_versions": [
+    "absl_py-2.5.1.dist-info",
+    "etils-1.15.0.dist-info",
+    "fsspec-2026.9.0.dist-info",
+    "mujoco_core-4.0.1.dist-info",
+    "mujoco_warp-4.0.1.dist-info",
+    "numpy-2.5.5.dist-info",
+    "typing_extensions-4.16.0.dist-info",
+    "warp_lang-1.19.0.dist-info",
+    "zipp-4.1.2.dist-info"
+  ]
+}

@@ -9,6 +9,7 @@
 | Expanded task and scene suite | [Experiment freeze](extended/freeze.json) | [Summary](extended/summary.md) · [JSON](extended/metrics.json) |
 | Repeated single-object transfer | [Experiment freeze](same_task_40/freeze.json) | [Report](same_task_40/report.md) · [JSON](same_task_40/metrics.json) |
 | Contact-guided recovery | [Revalidated program](contact_recovery/rule_validation/candidate_program.json) | [Report and evidence](contact_recovery/report.md) |
+| One-handed box acquisition and reuse | [System and model versions](box_acquisition_v1/versions.json) | [Report](box_acquisition_report.md) · [In-scene replay](box_acquisition_refinement/box_carry_in_scene.mp4) |
 
 Each archive stores the version digest, skill program, validated rules and per-case
 results. The freeze manifests retain the paths and hashes of the code, scene assets,

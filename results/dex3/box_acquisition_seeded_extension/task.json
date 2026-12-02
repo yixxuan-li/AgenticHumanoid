@@ -1,0 +1,7 @@
+{
+  "instruction": "Carry the rectangular box to the other workbench and set it fully on the cyan pad.",
+  "goals": [
+    "object_in_region(box,pad)"
+  ],
+  "ordered_goals": []
+}

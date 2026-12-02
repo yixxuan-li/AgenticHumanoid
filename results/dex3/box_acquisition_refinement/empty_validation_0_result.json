@@ -1,0 +1,45 @@
+{
+  "trial": "empty_validation_0",
+  "assessment": {
+    "success": true,
+    "first_failed_gate": null,
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 14.120000000000001,
+      "lift": 16.52,
+      "held_navigation": 22.16,
+      "carry": 22.26,
+      "release": 25.92,
+      "stabilize": 26.66
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 18.888574600219727,
+    "max_lift_m": 0.22578901052474976,
+    "final_xy_error_m": 0.00851454361829059
+  },
+  "success": true,
+  "time_seconds": 88.01858840393834,
+  "simulated_seconds": 34.11808395385742,
+  "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_validation_0/metrics.json",
+  "metrics_sha256": "89f51fa77de6ac8b076a99e4f9772e2d7b5cda26e5b81e5f8d3d5df6a509a87d",
+  "shape": {
+    "size_m": [
+      0.065,
+      0.05,
+      0.04
+    ],
+    "mass_kg": 0.1
+  },
+  "retries": [],
+  "composition": null,
+  "workcell_error_m": [
+    -0.008498912811279347,
+    0.0005156879425047833,
+    0.020438222885131863
+  ],
+  "observed": {
+    "visible(box)": true,
+    "holding(right,box)": true,
+    "visible(pad)": true
+  }
+}

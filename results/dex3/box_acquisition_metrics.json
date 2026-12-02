@@ -1,0 +1,444 @@
+{
+  "arms": {
+    "empty": {
+      "cost": {
+        "development_episodes": 8,
+        "model_proposals": 3,
+        "development_wall_seconds": 292.651,
+        "development_simulated_seconds": 268.365,
+        "validation_episodes": 12,
+        "validation_simulated_seconds": 409.417,
+        "validated": true,
+        "completed_episodes_through_validation": 20,
+        "simulated_seconds_through_validation": 677.782
+      },
+      "program": {
+        "version": 3,
+        "pick": {
+          "forward_offset_m": 0.12,
+          "height_offset_m": 0.06,
+          "lateral_offset_m": 0.0,
+          "lift_m": 0.18,
+          "surface_fit": true,
+          "contact_retry": {
+            "setback_delta_m": 0.015,
+            "height_delta_m": -0.01
+          }
+        },
+        "place": {
+          "release_clearance_m": 0.027,
+          "lateral_adjustment_m": -0.025,
+          "carry_seconds": 3.0
+        },
+        "carry": {
+          "speed_m_s": 0.14,
+          "settle_seconds": 0.4
+        }
+      },
+      "same_box": {
+        "episodes": 10,
+        "successes": 10,
+        "safe": 10,
+        "gate_successes": {
+          "grasp": 10,
+          "lift": 10,
+          "held_navigation": 10,
+          "carry": 10,
+          "release": 10,
+          "stabilize": 10
+        },
+        "median_final_xy_mm": 14.0,
+        "peak_unintended_contact_n": 23.2,
+        "failures": {},
+        "simulated_seconds": 341.181,
+        "raw_results": [
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_0/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_1/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_2/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_3/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_4/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_5/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_6/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_7/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_8/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_9/metrics.json"
+        ]
+      },
+      "shifted_box": {
+        "episodes": 10,
+        "successes": 10,
+        "safe": 10,
+        "gate_successes": {
+          "grasp": 10,
+          "lift": 10,
+          "held_navigation": 10,
+          "carry": 10,
+          "release": 10,
+          "stabilize": 10
+        },
+        "median_final_xy_mm": 12.7,
+        "peak_unintended_contact_n": 20.8,
+        "failures": {},
+        "simulated_seconds": 341.181,
+        "raw_results": [
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_0/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_1/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_2/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_3/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_4/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_5/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_6/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_7/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_8/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_9/metrics.json"
+        ]
+      }
+    },
+    "seeded": {
+      "cost": {
+        "development_episodes": 2,
+        "model_proposals": 0,
+        "development_wall_seconds": 86.318,
+        "development_simulated_seconds": 68.236,
+        "validation_episodes": 6,
+        "validation_simulated_seconds": 204.709,
+        "validated": true,
+        "completed_episodes_through_validation": 8,
+        "simulated_seconds_through_validation": 272.945
+      },
+      "program": {
+        "version": 9,
+        "pick": {
+          "forward_offset_m": 0.1,
+          "height_offset_m": 0.07,
+          "lateral_offset_m": 0.0,
+          "lift_m": 0.18,
+          "surface_fit": true,
+          "contact_retry": {
+            "setback_delta_m": 0.02,
+            "height_delta_m": -0.01
+          }
+        },
+        "place": {
+          "release_clearance_m": 0.027,
+          "lateral_adjustment_m": -0.012,
+          "carry_seconds": 3.0
+        },
+        "carry": {
+          "speed_m_s": 0.14,
+          "settle_seconds": 0.4
+        }
+      },
+      "same_box": {
+        "episodes": 10,
+        "successes": 9,
+        "safe": 10,
+        "gate_successes": {
+          "grasp": 10,
+          "lift": 10,
+          "held_navigation": 10,
+          "carry": 10,
+          "release": 9,
+          "stabilize": 9
+        },
+        "median_final_xy_mm": 14.2,
+        "peak_unintended_contact_n": 17.7,
+        "failures": {
+          "release": 1
+        },
+        "simulated_seconds": 341.181,
+        "raw_results": [
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_same_0/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_same_1/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_same_2/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_same_3/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_0/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_1/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_2/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_3/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_4/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_5/metrics.json"
+        ]
+      },
+      "shifted_box": {
+        "episodes": 10,
+        "successes": 9,
+        "safe": 10,
+        "gate_successes": {
+          "grasp": 10,
+          "lift": 10,
+          "held_navigation": 10,
+          "carry": 10,
+          "release": 9,
+          "stabilize": 9
+        },
+        "median_final_xy_mm": 14.5,
+        "peak_unintended_contact_n": 17.5,
+        "failures": {
+          "release": 1
+        },
+        "simulated_seconds": 341.181,
+        "raw_results": [
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_shift_0/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_shift_1/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_shift_2/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_shift_3/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_0/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_1/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_2/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_3/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_4/metrics.json",
+          "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_5/metrics.json"
+        ]
+      }
+    }
+  },
+  "pooled_frozen_trials": {
+    "episodes": 40,
+    "successes": 38,
+    "safe": 40,
+    "gate_successes": {
+      "grasp": 40,
+      "lift": 40,
+      "held_navigation": 40,
+      "carry": 40,
+      "release": 38,
+      "stabilize": 38
+    },
+    "median_final_xy_mm": 14.1,
+    "peak_unintended_contact_n": 23.2,
+    "failures": {
+      "release": 2
+    },
+    "simulated_seconds": 1364.723,
+    "raw_results": [
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_0/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_1/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_2/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_3/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_4/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_5/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_6/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_7/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_8/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_same_9/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_0/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_1/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_2/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_3/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_4/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_5/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_6/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_7/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_8/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_refinement/empty_shift_9/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_same_0/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_same_1/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_same_2/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_same_3/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_0/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_1/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_2/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_3/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_4/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_same_5/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_shift_0/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_shift_1/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_shift_2/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/seeded_shift_3/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_0/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_1/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_2/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_3/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_4/metrics.json",
+      "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_seeded_extension/seeded_extra_shift_5/metrics.json"
+    ]
+  },
+  "replay": {
+    "path": "results/dex3/box_acquisition_refinement/box_carry_in_scene.mp4",
+    "trial": "box_acquisition_refinement/empty_validation_0",
+    "sha256": "720cb60c381af6afc7ce0b98a164a6f74f0328b470b2b19dfb2cac23c636ff2c"
+  },
+  "composed": {
+    "cost": {
+      "development_episodes": 2,
+      "model_proposals": 0,
+      "development_wall_seconds": 72.808,
+      "development_simulated_seconds": 68.236,
+      "validation_episodes": 6,
+      "validation_simulated_seconds": 204.709,
+      "validated": true,
+      "completed_episodes_through_validation": 8,
+      "simulated_seconds_through_validation": 272.945
+    },
+    "program": {
+      "version": 10,
+      "pick": {
+        "forward_offset_m": 0.1,
+        "height_offset_m": 0.07,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true,
+        "contact_retry": {
+          "setback_delta_m": 0.02,
+          "height_delta_m": -0.01
+        }
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": -0.025,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.14,
+        "settle_seconds": 0.4
+      }
+    },
+    "source_actions": {
+      "pick": {
+        "skill": "pick",
+        "version": 9,
+        "parameters": {
+          "forward_offset_m": 0.1,
+          "height_offset_m": 0.07,
+          "lateral_offset_m": 0.0,
+          "lift_m": 0.18,
+          "surface_fit": true,
+          "contact_retry": {
+            "setback_delta_m": 0.02,
+            "height_delta_m": -0.01
+          }
+        },
+        "sha256": "53d601ab760c505f1f5a2088251dbef90a373baf008d501ac929e6ec83dc3fdd"
+      },
+      "carry": {
+        "skill": "carry",
+        "version": 9,
+        "parameters": {
+          "speed_m_s": 0.14,
+          "settle_seconds": 0.4
+        },
+        "sha256": "09229c7b632f9bf8a7b09b1d61342a493655fa5d0ca3e6398c1aeeaed086441c"
+      },
+      "place": {
+        "skill": "place",
+        "version": 3,
+        "parameters": {
+          "release_clearance_m": 0.027,
+          "lateral_adjustment_m": -0.025,
+          "carry_seconds": 3.0
+        },
+        "sha256": "fff3204140a6843bf55d5fc931224d8b37f82481fbe53b546f52de71bef85d6a"
+      }
+    },
+    "shifted_regression": {
+      "trial": "composed_regression_shift_0",
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.120000000000001,
+          "lift": 16.42,
+          "held_navigation": 22.18,
+          "carry": 22.28,
+          "release": 25.94,
+          "stabilize": 26.68
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 16.67300033569336,
+        "max_lift_m": 0.22936099767684937,
+        "final_xy_error_m": 0.01664528598888496
+      },
+      "success": true,
+      "time_seconds": 79.70442169904709,
+      "simulated_seconds": 34.11808395385742,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_regression_shift_0/metrics.json",
+      "metrics_sha256": "4f9100ee5b91f2d6b6c67bb147d6883daa55f197a9716b923a44e8c49ee4c171",
+      "shape": {
+        "size_m": [
+          0.07,
+          0.05,
+          0.043
+        ],
+        "mass_kg": 0.13
+      },
+      "retries": [],
+      "composition": null,
+      "workcell_error_m": [
+        0.014722953796386662,
+        -0.007765318870544435,
+        0.021938233375549343
+      ],
+      "observed": {
+        "visible(box)": true,
+        "holding(right,box)": true,
+        "visible(pad)": true
+      }
+    },
+    "same_box": {
+      "episodes": 10,
+      "successes": 10,
+      "safe": 10,
+      "gate_successes": {
+        "grasp": 10,
+        "lift": 10,
+        "held_navigation": 10,
+        "carry": 10,
+        "release": 10,
+        "stabilize": 10
+      },
+      "median_final_xy_mm": 13.0,
+      "peak_unintended_contact_n": 17.8,
+      "failures": {},
+      "simulated_seconds": 341.181,
+      "raw_results": [
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_0/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_1/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_2/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_3/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_4/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_5/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_6/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_7/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_8/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_same_9/metrics.json"
+      ]
+    },
+    "shifted_box": {
+      "episodes": 10,
+      "successes": 8,
+      "safe": 10,
+      "gate_successes": {
+        "grasp": 10,
+        "lift": 10,
+        "held_navigation": 10,
+        "carry": 10,
+        "release": 8,
+        "stabilize": 8
+      },
+      "median_final_xy_mm": 19.6,
+      "peak_unintended_contact_n": 17.5,
+      "failures": {
+        "release": 2
+      },
+      "simulated_seconds": 341.181,
+      "raw_results": [
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_0/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_1/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_2/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_3/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_4/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_5/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_6/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_7/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_8/metrics.json",
+        "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_composed/composed_shift_9/metrics.json"
+      ]
+    }
+  },
+  "evidence_archive": {
+    "path": "results/dex3/box_acquisition_evidence.tar.gz",
+    "sha256": "b0f578f5f7ddd5d264a6c3b0e153c014b016a4ac14c6c9348b0b0d0e6cd0f49c"
+  }
+}

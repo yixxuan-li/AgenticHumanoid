@@ -16,6 +16,8 @@ def evaluate_transfer(samples, destination, *, timestep=.02, collision_limit_n=1
     height = position[:, 2] - position[0, 2]
     travel = np.linalg.norm(position[:, :2] - position[0, :2], axis=1)
     near_goal = np.linalg.norm(position[:, :2] - np.asarray(destination)[:2], axis=1) < .045
+    if "inside_destination" in samples:
+        near_goal &= np.asarray(samples["inside_destination"], dtype=bool)
 
     def sustained(mask, seconds, after=0):
         required = int(np.ceil(seconds / timestep))

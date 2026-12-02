@@ -1,0 +1,14 @@
+{
+  "choice": "C",
+  "scores": {
+    "A": 0.17569580674171448,
+    "B": 0.289673388004303,
+    "C": 0.4775906801223755,
+    "D": 0.05704007297754288
+  },
+  "selected": {
+    "release_clearance_m": 0.027,
+    "lateral_adjustment_m": -0.025,
+    "carry_seconds": 3.0
+  }
+}

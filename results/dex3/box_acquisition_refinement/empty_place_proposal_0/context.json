@@ -1,0 +1,91 @@
+{
+  "failed_trials": [
+    {
+      "success": false,
+      "first_failed_gate": "release",
+      "pick_success": false,
+      "gate_times_s": {
+        "grasp": 14.1,
+        "lift": 16.52,
+        "held_navigation": 22.2,
+        "carry": 22.3
+      },
+      "safe": true,
+      "peak_unintended_contact_n": 18.989744186401367,
+      "max_lift_m": 0.23162031173706055,
+      "final_xy_error_m": 0.04857136639804657
+    },
+    {
+      "success": true,
+      "first_failed_gate": null,
+      "pick_success": false,
+      "gate_times_s": {
+        "grasp": 14.08,
+        "lift": 16.54,
+        "held_navigation": 22.2,
+        "carry": 22.3,
+        "release": 25.92,
+        "stabilize": 26.68
+      },
+      "safe": true,
+      "peak_unintended_contact_n": 18.938688278198242,
+      "max_lift_m": 0.2226983904838562,
+      "final_xy_error_m": 0.015486080766022628
+    },
+    {
+      "success": false,
+      "first_failed_gate": "release",
+      "pick_success": false,
+      "gate_times_s": {
+        "grasp": 13.88,
+        "lift": 16.52,
+        "held_navigation": 22.22,
+        "carry": 22.32
+      },
+      "safe": true,
+      "peak_unintended_contact_n": 20.728605270385742,
+      "max_lift_m": 0.2253822684288025,
+      "final_xy_error_m": 0.044074616511800974
+    }
+  ],
+  "box_minus_pad_m": [
+    [
+      0.048520393371582315,
+      -0.002224648475646962,
+      0.020432500839233425
+    ],
+    [
+      0.014991142272949176,
+      0.003883857727050799,
+      0.020438222885131863
+    ],
+    [
+      0.04398915481567389,
+      -0.0027433700561523278,
+      0.020435838699340847
+    ]
+  ],
+  "candidate_trials": [],
+  "choices": {
+    "A": {
+      "release_clearance_m": 0.027,
+      "lateral_adjustment_m": -0.012,
+      "carry_seconds": 3.0
+    },
+    "B": {
+      "release_clearance_m": 0.027,
+      "lateral_adjustment_m": -0.018,
+      "carry_seconds": 3.0
+    },
+    "C": {
+      "release_clearance_m": 0.027,
+      "lateral_adjustment_m": -0.025,
+      "carry_seconds": 3.0
+    },
+    "D": {
+      "release_clearance_m": 0.027,
+      "lateral_adjustment_m": -0.032,
+      "carry_seconds": 3.0
+    }
+  }
+}

@@ -32,11 +32,16 @@ def check_program(program):
         action = program.get(name)
         if action is None:
             continue
-        optional = {"surface_fit", "contact_retry"} if name == "pick" else set()
+        optional = {"surface_fit", "contact_retry"} if name == "pick" else (
+            {"forward_adjustment_m"} if name == "place" else set())
         if not isinstance(action, dict) or not set(fields) <= set(action) <= set(fields) | optional:
             raise ValueError(f"Invalid {name} parameter fields")
         if "surface_fit" in action and type(action["surface_fit"]) is not bool:
             raise ValueError("pick.surface_fit must be a boolean")
+        if "forward_adjustment_m" in action:
+            adjustment = action["forward_adjustment_m"]
+            if type(adjustment) not in (int, float) or not math.isfinite(adjustment) or abs(adjustment) > .04:
+                raise ValueError("place.forward_adjustment_m must be within four centimeters")
         if "contact_retry" in action:
             retry = action["contact_retry"]
             if not isinstance(retry, dict) or set(retry) != {"setback_delta_m", "height_delta_m"}:

@@ -21,6 +21,9 @@ def test_stabilization_uses_the_terminal_hold_following_a_transient():
                "collision": np.zeros(90), "fall": False}
 
     assert evaluate_transfer(samples, [.2, 0, 0])["success"]
+    samples["inside_destination"] = np.zeros(90, dtype=bool)
+    assert evaluate_transfer(samples, [.2, 0, 0])["first_failed_gate"] == "release"
+    samples["inside_destination"][:] = True
     speed[-1] = .04
     assert evaluate_transfer(samples, [.2, 0, 0])["first_failed_gate"] == "stabilize"
 

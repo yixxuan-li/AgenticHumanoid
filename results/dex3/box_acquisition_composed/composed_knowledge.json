@@ -1,0 +1,119 @@
+{
+  "rules": [
+    {
+      "skill": "pick",
+      "skill_version": 10,
+      "preconditions": [
+        "visible(box)"
+      ],
+      "add_effects": [
+        "holding(right,box)"
+      ],
+      "delete_effects": [
+        "hand_free(right)"
+      ],
+      "status": "validated",
+      "evidence": {
+        "validation_success": [
+          "composed_validation_0",
+          "composed_validation_1",
+          "composed_validation_2"
+        ],
+        "contrastive_trials": [
+          {
+            "condition": "visible(box)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present": "composed_validation_0",
+            "absent": "composed_hidden_box_0",
+            "present_success": true,
+            "absent_success": false
+          }
+        ],
+        "coverage": 1.0,
+        "action_sha256": "abc76421fa2875311ce2492d1ce291648e06a131cb1ebafd7b5d140e249ef28a"
+      }
+    },
+    {
+      "skill": "carry",
+      "skill_version": 10,
+      "preconditions": [
+        "holding(right,box)"
+      ],
+      "add_effects": [
+        "robot_at(destination)",
+        "visible(pad)"
+      ],
+      "delete_effects": [
+        "robot_at(source)"
+      ],
+      "status": "validated",
+      "evidence": {
+        "validation_success": [
+          "composed_validation_0",
+          "composed_validation_1",
+          "composed_validation_2"
+        ],
+        "contrastive_trials": [
+          {
+            "condition": "holding(right,box)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present": "composed_validation_0",
+            "absent": "composed_empty_hand_0",
+            "present_success": true,
+            "absent_success": false
+          }
+        ],
+        "coverage": 1.0,
+        "action_sha256": "dd4f2e809d4e22ff4f484d363aba1048c89aa4fd66ea40ce20d06f13fb4889fc"
+      }
+    },
+    {
+      "skill": "place",
+      "skill_version": 10,
+      "preconditions": [
+        "holding(right,box)",
+        "visible(pad)"
+      ],
+      "add_effects": [
+        "object_in_region(box,pad)",
+        "hand_free(right)"
+      ],
+      "delete_effects": [
+        "holding(right,box)"
+      ],
+      "status": "validated",
+      "evidence": {
+        "validation_success": [
+          "composed_validation_0",
+          "composed_validation_1",
+          "composed_validation_2"
+        ],
+        "contrastive_trials": [
+          {
+            "condition": "holding(right,box)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present": "composed_validation_0",
+            "absent": "composed_empty_hand_0",
+            "present_success": true,
+            "absent_success": false
+          },
+          {
+            "condition": "visible(pad)",
+            "split": "validation",
+            "only_changed_condition": true,
+            "present": "composed_validation_0",
+            "absent": "composed_hidden_pad_0",
+            "present_success": true,
+            "absent_success": false
+          }
+        ],
+        "coverage": 1.0,
+        "action_sha256": "b2b1c594d02042ad80b5aa63ea26f72c06106ff8518724bb1be1e503216fb009"
+      }
+    }
+  ],
+  "sha256": "dab55ee783a479ca667cd0a4d7cb198376850618e58af706adacc4f8a8aa37f9"
+}

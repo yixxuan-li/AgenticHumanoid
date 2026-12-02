@@ -1,0 +1,364 @@
+{
+  "arm": "empty",
+  "box_size_m": [
+    0.065,
+    0.05,
+    0.04
+  ],
+  "box_mass_kg": 0.1,
+  "task": "Use the right hand to grasp the rectangular box, carry it while walking 0.8 m and release it fully on the cyan pad.",
+  "initial_program": {
+    "version": 0,
+    "pick": null,
+    "place": null,
+    "carry": null
+  },
+  "trial_feedback": [
+    {
+      "trial": "empty_start_0",
+      "assessment": {
+        "success": false,
+        "first_failed_gate": "grasp",
+        "pick_success": false,
+        "gate_times_s": {},
+        "safe": true,
+        "peak_unintended_contact_n": 0.0,
+        "max_lift_m": 0.0003667473793029785,
+        "final_xy_error_m": 0.7800000190734864
+      },
+      "success": false,
+      "time_seconds": 48.767115516006015,
+      "simulated_seconds": 27.658361434936523,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/empty_start_0/metrics.json",
+      "metrics_sha256": "90076c0f29cec69619068a3d10cff89d276221d950de5b9b7a67a31d48ea4a6e",
+      "shape": {
+        "size_m": [
+          0.065,
+          0.05,
+          0.04
+        ],
+        "mass_kg": 0.1
+      },
+      "retries": [],
+      "composition": null,
+      "observed": {
+        "visible(box)": true,
+        "holding(right,box)": false,
+        "visible(pad)": false
+      }
+    },
+    {
+      "trial": "empty_candidate_0_0",
+      "assessment": {
+        "success": true,
+        "first_failed_gate": null,
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.120000000000001,
+          "lift": 16.62,
+          "held_navigation": 22.76,
+          "carry": 22.86,
+          "release": 26.94,
+          "stabilize": 27.68
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 18.007835388183594,
+        "max_lift_m": 0.23088359832763672,
+        "final_xy_error_m": 0.028031797406126786
+      },
+      "success": true,
+      "time_seconds": 71.19561490509659,
+      "simulated_seconds": 35.058284759521484,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/empty_candidate_0_0/metrics.json",
+      "metrics_sha256": "d294dc1c8491e3fb38f2ef728bdd9cb698ece59ca51c1c859c9ed5f497539781",
+      "shape": {
+        "size_m": [
+          0.065,
+          0.05,
+          0.04
+        ],
+        "mass_kg": 0.1
+      },
+      "retries": [],
+      "composition": null,
+      "observed": {
+        "visible(box)": true,
+        "holding(right,box)": true,
+        "visible(pad)": true
+      }
+    },
+    {
+      "trial": "empty_candidate_0_1",
+      "assessment": {
+        "success": false,
+        "first_failed_gate": "release",
+        "pick_success": false,
+        "gate_times_s": {
+          "grasp": 14.16,
+          "lift": 16.62,
+          "held_navigation": 23.04,
+          "carry": 23.14
+        },
+        "safe": true,
+        "peak_unintended_contact_n": 18.334938049316406,
+        "max_lift_m": 0.22748368978500366,
+        "final_xy_error_m": 0.029949547728799552
+      },
+      "success": false,
+      "time_seconds": 71.29132075607777,
+      "simulated_seconds": 35.058284759521484,
+      "metrics": "/home/lhy/Yixuan/AgenticHumanoid/outputs/controller/pick/box_acquisition_v1/empty_candidate_0_1/metrics.json",
+      "metrics_sha256": "a921bf4ae51d1579d0cb6e97eeb1d12bc1314a9a42f941fdd11d55ed3faeff66",
+      "shape": {
+        "size_m": [
+          0.065,
+          0.05,
+          0.04
+        ],
+        "mass_kg": 0.1
+      },
+      "retries": [],
+      "composition": null,
+      "observed": {
+        "visible(box)": true,
+        "holding(right,box)": true,
+        "visible(pad)": true
+      }
+    }
+  ],
+  "choices": {
+    "A": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.1,
+        "height_offset_m": 0.06,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true,
+        "contact_retry": {
+          "setback_delta_m": 0.015,
+          "height_delta_m": -0.01
+        }
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.14,
+        "settle_seconds": 0.4
+      }
+    },
+    "B": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.12,
+        "height_offset_m": 0.06,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.12,
+        "settle_seconds": 0.4
+      }
+    },
+    "C": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.12,
+        "height_offset_m": 0.06,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true,
+        "contact_retry": {
+          "setback_delta_m": 0.015,
+          "height_delta_m": -0.01
+        }
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.14,
+        "settle_seconds": 0.4
+      }
+    },
+    "D": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.14,
+        "height_offset_m": 0.06,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.12,
+        "settle_seconds": 0.4
+      }
+    },
+    "E": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.14,
+        "height_offset_m": 0.06,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true,
+        "contact_retry": {
+          "setback_delta_m": 0.015,
+          "height_delta_m": -0.01
+        }
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.14,
+        "settle_seconds": 0.4
+      }
+    },
+    "F": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.1,
+        "height_offset_m": 0.07,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.12,
+        "settle_seconds": 0.4
+      }
+    },
+    "G": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.1,
+        "height_offset_m": 0.07,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true,
+        "contact_retry": {
+          "setback_delta_m": 0.015,
+          "height_delta_m": -0.01
+        }
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.14,
+        "settle_seconds": 0.4
+      }
+    },
+    "H": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.12,
+        "height_offset_m": 0.075,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.12,
+        "settle_seconds": 0.4
+      }
+    },
+    "I": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.12,
+        "height_offset_m": 0.075,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true,
+        "contact_retry": {
+          "setback_delta_m": 0.015,
+          "height_delta_m": -0.01
+        }
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.14,
+        "settle_seconds": 0.4
+      }
+    },
+    "J": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.14,
+        "height_offset_m": 0.075,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.12,
+        "settle_seconds": 0.4
+      }
+    },
+    "K": {
+      "version": 1,
+      "pick": {
+        "forward_offset_m": 0.14,
+        "height_offset_m": 0.075,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18,
+        "surface_fit": true,
+        "contact_retry": {
+          "setback_delta_m": 0.015,
+          "height_delta_m": -0.01
+        }
+      },
+      "place": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "carry": {
+        "speed_m_s": 0.14,
+        "settle_seconds": 0.4
+      }
+    }
+  }
+}

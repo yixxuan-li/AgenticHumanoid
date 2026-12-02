@@ -29,6 +29,8 @@ def main():
     i.add_argument("--device", default="cuda")
     i.add_argument("--scene", choices=SCENES, default="freiburg2_desk")
     i.add_argument("--scene-study", type=Path, default=DEFAULT_STUDY)
+    i.add_argument("--seed", type=int, default=0, help="Tabletop placement seed")
+    i.add_argument("--vision-snapshot", type=Path, help="Local Qwen3-VL snapshot for tabletop picking")
     i.add_argument("--preview", action="store_true", help="Show the resolved task and configuration")
     i.add_argument("--no-video", action="store_true")
     w = sub.add_parser("llm-worker", help=argparse.SUPPRESS)

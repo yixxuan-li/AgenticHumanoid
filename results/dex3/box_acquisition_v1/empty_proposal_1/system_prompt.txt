@@ -1,0 +1,1 @@
+Choose a bounded program for a complete safe box transfer. Prioritize the first failed physical gate from the trial feedback. Answer with exactly one capital choice letter, with no explanation.
