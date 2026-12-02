@@ -30,10 +30,15 @@ def main():
     i.add_argument("--scene", choices=SCENES, default="freiburg2_desk")
     i.add_argument("--scene-study", type=Path, default=DEFAULT_STUDY)
     i.add_argument("--seed", type=int, default=0, help="Tabletop placement seed")
-    i.add_argument("--vision-snapshot", type=Path, help="Local Qwen3-VL snapshot for tabletop picking")
+    i.add_argument("--llm-config", type=Path, default=ROOT / "humanoid_skill_lab/configs/llm.json",
+                   help="OpenAI API configuration for perception and planning")
+    i.add_argument("--bashrc", action="store_true", help="Load OpenAI worker credentials from interactive bash startup")
+    i.add_argument("--no-llm-planner", action="store_true", help="Use deterministic phrase matching instead of OpenAI planning")
+    i.add_argument("--vision-snapshot", type=Path, help="Optional local Qwen3-VL snapshot for perception ablation")
     i.add_argument("--preview", action="store_true", help="Show the resolved task and configuration")
     i.add_argument("--no-video", action="store_true")
     w = sub.add_parser("llm-worker", help=argparse.SUPPRESS)
+    w.add_argument("--mode", choices=("propose", "perceive", "plan", "select"), default="propose")
     w.add_argument("--context", type=Path, required=True)
     w.add_argument("--llm-config", type=Path, required=True)
     w.add_argument("--output", type=Path, required=True)
@@ -79,7 +84,7 @@ def main():
     args = p.parse_args()
     if args.command == "llm-worker":
         from .exploration.gpt_client import worker
-        worker(args.context, args.llm_config, args.output)
+        worker(args.context, args.llm_config, args.output, mode=args.mode)
         return
     if args.command == "doctor":
         from .diagnostics import inspect_environment

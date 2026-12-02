@@ -142,7 +142,13 @@ class Recheck:
                 run_identity = f"{identity}_retry_{attempt}"
             command = [sys.executable, str(ROOT / "scripts/generate_dex3_task.py"), "--scene", str(self.args.scene),
                        "--program", str(self.program_path), "--knowledge", str(self.knowledge_path),
-                       "--model", str(self.args.model), "--family", family, "--output", str(task_dir)]
+                       "--family", family, "--output", str(task_dir)]
+            if self.args.model is not None:
+                command.extend(("--model", str(self.args.model)))
+            else:
+                command.extend(("--llm-config", str(self.args.llm_config)))
+                if self.args.bashrc:
+                    command.append("--bashrc")
             acquired_frames = sorted(self.args.acquisition.glob("*/head_0000.png"))
             if acquired_frames:
                 command.extend(("--image", str(acquired_frames[0])))
@@ -169,8 +175,11 @@ class Recheck:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    for name in ("scene", "splats", "workcell", "acquisition", "model"):
+    for name in ("scene", "splats", "workcell", "acquisition"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--llm-config", type=Path, default=ROOT / "humanoid_skill_lab/configs/llm.json")
+    parser.add_argument("--bashrc", action="store_true")
+    parser.add_argument("--model", type=Path, help="Optional local Qwen3-VL snapshot for planning ablation")
     parser.add_argument("--demonstration", action="append", type=Path, required=True)
     parser.add_argument("--carry-speed", type=float, default=.14)
     parser.add_argument("--carry-settle", type=float, default=.4)

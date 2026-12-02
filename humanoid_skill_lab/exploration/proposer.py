@@ -29,28 +29,10 @@ def validate_candidate(candidate, current):
 
 
 def propose(context, llm_config, output, bashrc=False):
-    output = Path(output).resolve()
-    context_path = output.parent / (output.name+"_context.json")
-    context_path.write_text(json.dumps(context, indent=2)+"\n")
-    command = [sys.executable, "-m", "humanoid_skill_lab", "llm-worker", "--context", str(context_path),
-               "--llm-config", str(Path(llm_config).resolve()), "--output", str(output)]
-    env = {k:v for k,v in os.environ.items() if not any(t in k.upper() for t in ("API_KEY", "API_TOKEN", "AUTH_TOKEN"))}
-    if bashrc:
-        command = ["bash", "-ic", "exec "+shlex.join(command)]
-    # Never relay shell stderr: user startup scripts may print sensitive values.
-    try:
-        result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
-    except subprocess.TimeoutExpired:
-        output.mkdir(exist_ok=True)
-        (output/"worker_error.json").write_text(json.dumps({"type":"Timeout", "usage":"unknown"})+"\n")
-        raise GPTError("LLM worker timed out; API usage is unknown") from None
-    if result.returncode:
-        if (output/"worker_error.json").exists():
-            failure = json.loads((output/"worker_error.json").read_text())
-            if failure.get("type") == "GPTError":
-                raise GPTError(failure["message"])
-        raise GPTError("Proposal worker failed; inspect sanitized call.json if present")
-    return validate_candidate(json.loads((output/"response.json").read_text()), context["current_skill"])
+    from .llm_worker import invoke_worker
+
+    response = invoke_worker("propose", context, llm_config, output, bashrc=bashrc)
+    return validate_candidate(response, context["current_skill"])
 
 
 def interface_description():

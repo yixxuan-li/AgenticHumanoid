@@ -32,12 +32,29 @@ def check_program(program):
         action = program.get(name)
         if action is None:
             continue
-        optional = {"surface_fit", "contact_retry"} if name == "pick" else (
+        optional = {"surface_fit", "contact_retry", "object_overrides", "surface_bias_scale"} if name == "pick" else (
             {"forward_adjustment_m"} if name == "place" else set())
         if not isinstance(action, dict) or not set(fields) <= set(action) <= set(fields) | optional:
             raise ValueError(f"Invalid {name} parameter fields")
         if "surface_fit" in action and type(action["surface_fit"]) is not bool:
             raise ValueError("pick.surface_fit must be a boolean")
+        if "surface_bias_scale" in action:
+            scale = action["surface_bias_scale"]
+            if type(scale) not in (int, float) or not math.isfinite(scale) or not 0.0 <= scale <= 0.65:
+                raise ValueError("pick.surface_bias_scale must be between 0.0 and 0.65")
+        if "object_overrides" in action:
+            overrides = action["object_overrides"]
+            if not isinstance(overrides, dict):
+                raise ValueError("pick.object_overrides must be a dictionary")
+            for obj_name, obj_params in overrides.items():
+                if not isinstance(obj_name, str) or not isinstance(obj_params, dict):
+                    raise ValueError("Invalid pick.object_overrides entry")
+                for field, value in obj_params.items():
+                    if field not in PICK_FIELDS:
+                        raise ValueError(f"Unsupported pick.object_overrides field: {field}")
+                    lower, upper = PICK_FIELDS[field]
+                    if type(value) not in (int, float) or not math.isfinite(value) or not lower <= value <= upper:
+                        raise ValueError(f"pick.object_overrides.{obj_name}.{field} out of bounds")
         if "forward_adjustment_m" in action:
             adjustment = action["forward_adjustment_m"]
             if type(adjustment) not in (int, float) or not math.isfinite(adjustment) or abs(adjustment) > .04:

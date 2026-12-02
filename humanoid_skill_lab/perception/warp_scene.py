@@ -26,7 +26,8 @@ class WarpSceneCamera:
 
     def __init__(self, model, data, camera, splats, *, resolution=(320, 240),
                  rgb_groups=(0, 1, 2), depth_groups=(0, 1, 2),
-                 contact_capacity=None, constraint_capacity=None):
+                 contact_capacity=None, constraint_capacity=None,
+                 use_shadows=True, samples_per_pixel=2):
         import mujoco_warp as mjw
         import warp as wp
 
@@ -39,6 +40,8 @@ class WarpSceneCamera:
         position, rotation, scale, rgba = splats
         self.rgb_context = mjw.create_render_context(
             model, render_rgb=True, render_depth=False, enabled_geom_groups=list(rgb_groups),
+            use_shadows=use_shadows, samples_per_pixel=samples_per_pixel,
+            shadow_light_fraction=0.45,
             splat_position=position, splat_rotation=rotation, splat_scale=scale,
             splat_rgba=rgba, **common)
         self.depth_context = mjw.create_render_context(

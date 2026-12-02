@@ -3,6 +3,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -89,30 +90,92 @@ def run_prompt(args):
     os.environ.setdefault("MUJOCO_GL", "egl")
     os.environ.setdefault("EGL_PLATFORM", "surfaceless")
 
+    def resolve_via_planner(instruction, plan_dir):
+        from .integrations import tabletop
+        from .symbolic.openai_planner import plan_instruction
+
+        if getattr(args, "no_llm_planner", False):
+            pick = tabletop.resolve_pick(instruction)
+            if pick:
+                return {"supported": True, "mode": "tabletop_pick", "object": pick[0], "surface": pick[1],
+                        "planner_backend": "deterministic_regex"}
+            task = resolve(instruction)
+            if task is not None:
+                return {"supported": True, "mode": "skill_task", "task": task,
+                        "planner_backend": "deterministic_regex"}
+            return {"supported": False, "reason": "Unknown instruction. Type 'help' for the task list.",
+                    "planner_backend": "deterministic_regex"}
+
+        return plan_instruction(
+            instruction,
+            catalog=tabletop.ASSETS,
+            surfaces=tabletop.SURFACES,
+            skill_tasks=TASKS,
+            output=plan_dir,
+            llm_config=getattr(args, "llm_config", None),
+            bashrc=getattr(args, "bashrc", False),
+            inherit_credentials=not getattr(args, "bashrc", False),
+            local_model=getattr(args, "vision_snapshot", None),
+        )
+
     def execute(instruction):
         from .integrations import tabletop
+
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
         try:
-            pick = tabletop.resolve_pick(instruction)
-        except ValueError as error:
+            if args.preview:
+                with TemporaryDirectory(prefix="instruct-plan-") as plan_dir:
+                    planned = resolve_via_planner(instruction, Path(plan_dir) / "plan")
+            else:
+                planned = resolve_via_planner(instruction, args.output / f"{stamp}_plan")
+        except Exception as error:
             print(error)
             return False
-        if pick:
-            name, _ = pick
+
+        if not planned.get("supported"):
+            print(planned.get("reason", "Unsupported instruction."))
+            return False
+
+        if planned["mode"] in {"tabletop_pick", "tabletop_place", "tabletop_sort"}:
+            if planned["mode"] == "tabletop_sort":
+                names = planned["objects"]
+                name = names[0]
+                tabletop_task = "ordered_sort"
+                extra_args = ["--tabletop-task", "ordered_sort", "--tabletop-objects", *names]
+            elif planned["mode"] == "tabletop_place":
+                name = planned["object"]
+                tabletop_task = "pick_place"
+                extra_args = ["--tabletop-task", "pick_place"]
+            else:
+                name = planned["object"]
+                tabletop_task = "pick"
+                extra_args = ["--tabletop-task", "pick"]
             base = [sys.executable, str(ROOT / "scripts/run_pick.py"), "--tabletop", name,
-                    "--seed", str(args.seed), "--scene", str(tabletop.SCENE)]
+                    *extra_args, "--seed", str(args.seed), "--scene", str(tabletop.SCENE)]
             if args.preview:
                 with TemporaryDirectory(prefix="tabletop-preview-") as directory:
                     result = subprocess.run([*base, "--tabletop-preview", "--output", directory],
-                                            cwd=ROOT, check=False)
-                    return result.returncode == 0
-            if args.vision_snapshot is None:
-                print("Tabletop picking requires --vision-snapshot pointing to a local Qwen3-VL snapshot.")
-                return False
-            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
-            output = args.output / f"{stamp}_pick_{name}"
-            command = [*base, "--vision-snapshot", str(args.vision_snapshot.resolve()),
-                       "--output", str(output.resolve()),
-                       "--device", args.device]
+                                            cwd=ROOT, check=False, capture_output=True, text=True)
+                    if result.returncode != 0:
+                        if result.stderr:
+                            print(result.stderr.strip())
+                        return False
+                    preview_payload = json.loads(result.stdout)
+                    preview_payload["tabletop_task"] = tabletop_task
+                    preview_payload["plan"] = planned
+                    preview_payload["perception_backend"] = (
+                        "local_qwen3_vl" if args.vision_snapshot is not None else "openai_api"
+                    )
+                    print(json.dumps(preview_payload, indent=2))
+                    return True
+            output = args.output / f"{stamp}_{tabletop_task}_{name}"
+            command = [*base, "--output", str(output.resolve()), "--device", args.device]
+            if args.vision_snapshot is not None:
+                command.extend(["--vision-snapshot", str(args.vision_snapshot.resolve())])
+            else:
+                command.extend(["--llm-config", str(args.llm_config.resolve())])
+                if getattr(args, "bashrc", False):
+                    command.append("--bashrc")
             if not args.no_video:
                 command.append("--video")
             result = subprocess.run(command, cwd=ROOT, check=False)
@@ -125,19 +188,16 @@ def run_prompt(args):
                     print(f"Failed at {metrics['first_failed_gate']}.")
                 print(f"Metrics  {metrics_path}")
             return result.returncode == 0
-        task = resolve(instruction)
-        if task is None:
-            print("Unknown instruction. Type 'help' for the task list.")
-            return False
+
+        task = planned["task"]
         program, config, probe = prepare(task)
         scene, placement = screened_workcell(args.scene_study, args.scene)
         config = place_task(config, scene, placement)
         if args.preview:
             print(json.dumps({"task": task, "program": program["name"], "probe": probe,
-                              "scene": args.scene, "config": config}, indent=2))
+                              "scene": args.scene, "plan": planned, "config": config}, indent=2))
             return True
         from .runner import run_episode
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
         output = args.output / f"{stamp}_{task.replace(' ', '_')}"
         print(f"Running {task} in {args.scene}. Results will be saved to {output}", flush=True)
         metrics = run_episode(program, config, output, args.device, not args.no_video, probe=probe)

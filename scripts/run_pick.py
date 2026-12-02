@@ -8,6 +8,7 @@ import json
 import math
 import os
 import sys
+import time
 from pathlib import Path
 os.environ.setdefault('MUJOCO_GL','egl');os.environ.setdefault('EGL_PLATFORM','surfaceless')
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -47,12 +48,17 @@ def main():
     p.add_argument('--family',choices=('transfer','sort','ordered_stow','cross_workcell'),default='transfer')
     p.add_argument('--box-size',type=float,nargs=3,metavar=('WIDTH','LENGTH','HEIGHT'))
     p.add_argument('--box-mass',type=float,default=.10)
-    p.add_argument('--tabletop', help='Pick a catalog object from the captured office desk')
+    p.add_argument('--tabletop', help='Pick or place a catalog object on the captured desk or screened workcell')
+    p.add_argument('--tabletop-task', choices=('pick', 'pick_place', 'ordered_sort'), default='pick')
+    p.add_argument('--tabletop-objects', nargs='+', help='Explicit 1-2 catalog objects for tabletop tasks')
     p.add_argument('--tabletop-preview', action='store_true', help=argparse.SUPPRESS)
     p.add_argument('--seed', type=int, default=0)
-    p.add_argument('--vision-snapshot', type=Path)
+    p.add_argument('--llm-config', type=Path, default=Path(__file__).resolve().parents[1]/'humanoid_skill_lab/configs/llm.json')
+    p.add_argument('--bashrc', action='store_true', help='Load OpenAI worker credentials from interactive bash startup')
+    p.add_argument('--vision-snapshot', type=Path, help='Optional local Qwen3-VL snapshot for perception ablation')
     p.add_argument('--output', type=Path)
     args=p.parse_args()
+    wall_started=time.monotonic()
     if args.tabletop_preview and not args.tabletop:
         p.error('--tabletop-preview requires --tabletop')
     torch.set_num_threads(2);source=Path(__file__).resolve().parents[1]/'vendor/ScaleBFM';out=(args.output or Path('outputs/controller/pick')/args.run_name).resolve();out.mkdir(parents=True,exist_ok=True)
@@ -67,21 +73,26 @@ def main():
                 supports_splats=False
             if not supports_splats:
                 p.error('Tabletop picking requires the Gaussian-capable MuJoCo Warp 4.0.1 runtime')
-        if (args.tabletop not in tabletop.ASSETS or not (args.vision_snapshot or args.tabletop_preview)
-                or args.transfer or args.transfer_program or args.navigate_first or args.box_size
-                or args.family != 'transfer' or args.structured_task or args.workcell
-                or args.seed < 0 or args.scene.resolve() != tabletop.SCENE):
-            p.error('Tabletop picking needs a catalog asset, captured office scene, nonnegative seed and --vision-snapshot')
+        if (args.tabletop not in tabletop.ASSETS
+                or not (args.llm_config or args.vision_snapshot or args.tabletop_preview)
+                or args.transfer or args.navigate_first or args.box_size
+                or args.family != 'transfer' or args.seed < 0):
+            p.error('Tabletop tasks need a catalog asset, nonnegative seed and --llm-config (or --vision-snapshot ablation)')
+        if not args.workcell and args.scene.resolve() != tabletop.SCENE:
+            p.error('Non-office scenes require --workcell for tabletop tasks')
         args.transfer=True
-        args.splats=args.splats or tabletop.SPLATS
+        if args.workcell:
+            args.splats=args.splats or (args.scene.parent/'scene.spz')
+        else:
+            args.splats=args.splats or tabletop.SPLATS
         if not args.scene.is_file() or (not args.tabletop_preview and not args.splats.is_file()):
-            p.error('Restore the captured office scene and its registered splat bundle')
+            p.error('Restore the scene and its registered splat bundle')
         args.slow_grasp=True
         args.pose_servo=True
     if args.wrist_forward_offset is None:
         args.wrist_forward_offset = tabletop.ASSETS[args.tabletop].forward_offset if args.tabletop else .16
     if args.wrist_height_offset is None:
-        args.wrist_height_offset = .06 if args.tabletop else .035
+        args.wrist_height_offset = tabletop.ASSETS[args.tabletop].height_offset if args.tabletop else .035
     if args.splats and not args.transfer:
         p.error('--splats requires --transfer')
     if args.warp_physics and not args.splats:
@@ -115,8 +126,8 @@ def main():
         args.slow_grasp=True
         args.pose_servo=True
     enable_pick=program is None or program['pick'] is not None
-    enable_place=not args.tabletop and (program is None or program['place'] is not None)
-    sequenced=bool(args.structured_task or diagnostic_sequence)
+    enable_place=((args.tabletop_task in ('pick_place', 'ordered_sort')) if args.tabletop else True) and (program is None or program['place'] is not None)
+    sequenced=bool(args.structured_task or diagnostic_sequence or (args.tabletop and args.tabletop_task == 'ordered_sort'))
     dispatch_pick=enable_pick and not sequenced
     dispatch_place=enable_place and not sequenced
     dispatch_walk=cross_workcell and not args.structured_task
@@ -128,31 +139,72 @@ def main():
     place_forward=program['place'].get('forward_adjustment_m',0.) if program and enable_place else 0.
     carry_seconds=program['place']['carry_seconds'] if program and enable_place else 3.
     surface_fit=bool(program and enable_pick and program['pick'].get('surface_fit'))
+    surface_bias_scale=float(program['pick'].get('surface_bias_scale', 0.)) if program and enable_pick else 0.
+    object_overrides=program['pick'].get('object_overrides', {}) if program and enable_pick else {}
     retry=program['pick'].get('contact_retry') if program and enable_pick else None
     if retry and not args.splats:
         p.error('Contact retry requires fresh head RGB-D localization')
     configure=None
     yaw=math.pi/2
+    tabletop_support_height=0.74
+    tabletop_workcell_placement=None
+    tabletop_trays=[]
     if args.tabletop:
         from humanoid_skill_lab.integrations.dex3_layout import Workpiece
-        root, source_position, distractor_position = tabletop.layout(args.seed)
+        if args.workcell:
+            workcell=json.loads(args.workcell.read_text())
+            if workcell['scene_fingerprint']!=scene_fingerprint(args.scene.parent)['sha256']:
+                p.error('Workcell fingerprint does not match the scene')
+            if workcell['status']!='ready' or not 0<=args.workcell_index<len(workcell['selected']):
+                p.error('Workcell screening found no cleared starts')
+            tabletop_workcell_placement=workcell['selected'][args.workcell_index]
+        layout_info=tabletop.task_layout(args.seed, args.tabletop_task, workcell_placement=tabletop_workcell_placement)
+        root=layout_info['robot']
         args.root_x,args.root_y,args.root_height=root
-        args.block_x,args.block_y=source_position[:2]
-        yaw=tabletop.FRAME.as_euler('xyz')[2]+math.pi
-        table_rotation=Rotation.from_euler('z',yaw-math.pi/2)
-        workcell_origin=np.r_[root[:2],0.]
-        names=[args.tabletop, next(name for name in tabletop.ASSETS if name != args.tabletop)]
-        props=list(zip(names,[source_position,distractor_position]))
-        pieces=[Workpiece(name,'office_desk',f'env_pick_{name}',f'env_pick_{name}_free',
-                         f'{name}_surface','env_calibrated_desk_top',position,position,name,'desk')
-                for name,position in props]
+        yaw=layout_info['yaw']
+        table_rotation=layout_info['table_rotation']
+        workcell_origin=layout_info['workcell_origin']
+        tabletop_support_height=layout_info['support_height']
+        tabletop_trays=layout_info['trays']
+        if args.tabletop_objects:
+            names=list(args.tabletop_objects)
+            if len(names) < 2:
+                names.append(next(name for name in tabletop.ASSETS if name not in names))
+            if any(name not in tabletop.ASSETS for name in names) or len(set(names)) != len(names):
+                p.error('--tabletop-objects must list distinct catalog assets')
+        else:
+            names=[args.tabletop, next(name for name in tabletop.ASSETS if name != args.tabletop)]
+        names=names[:2]
+        props=list(zip(names, layout_info['objects']))
+        args.block_x,args.block_y=props[0][1][:2]
+        pieces=[]
+        for idx, (name, position) in enumerate(props):
+            if args.tabletop_task == 'pick_place' and idx == 0:
+                tray_name, tray_pos = tabletop_trays[0]
+                pieces.append(Workpiece(name, tray_name, f'env_pick_{name}', f'env_pick_{name}_free',
+                                        f'{name}_surface', f'env_tabletop_{tray_name}', position, tray_pos, name, tray_name))
+            elif args.tabletop_task == 'ordered_sort':
+                tray_name, tray_pos = tabletop_trays[idx]
+                pieces.append(Workpiece(name, tray_name, f'env_pick_{name}', f'env_pick_{name}_free',
+                                        f'{name}_surface', f'env_tabletop_{tray_name}', position, tray_pos, name, tray_name))
+            else:
+                surface_label = 'workcell_table' if args.workcell else 'office_desk'
+                pieces.append(Workpiece(name, surface_label, f'env_pick_{name}', f'env_pick_{name}_free',
+                                        f'{name}_surface', 'env_calibrated_desk_top', position, position, name, 'desk'))
         active=pieces[0]
         destination=active.destination
         walk_delta=np.zeros(3)
         base_goal=None
-        args.seconds=max(args.seconds,19.)
+        args.seconds=max(args.seconds, 25.+carry_seconds if enable_place else 19.)
+        hidden_obj = active.name if args.hide_marker == 'block' else None
+        hidden_tray = active.target if args.hide_marker == 'destination' and active.target in tabletop.TRAYS else None
         def configure(spec):
-            tabletop.configure(spec, props, out, args.tabletop if args.hide_marker else None)
+            tabletop.configure(
+                spec, props, out, hidden_obj,
+                trays=tabletop_trays, hidden_tray=hidden_tray,
+                workcell_origin=workcell_origin if args.workcell else None,
+                table_rotation=table_rotation if args.workcell else None,
+            )
     elif args.transfer:
         from humanoid_skill_lab.integrations.dex3_layout import (
             WORKCELL_SEPARATION_M,add_workcell,screen_held_route,workpieces,
@@ -208,7 +260,7 @@ def main():
         policy=SimpleNamespace(metadata=json.loads((args.checkpoint_dir/'scalebfm_m_metadata.json').read_text()))
     else:
         policy=ScaleBFM(source,args.checkpoint_dir/'scalebfm_m.pt',args.checkpoint_dir/'scalebfm_m_metadata.json',robotdir/'g1_29dof.xml',out,device=args.device)
-    m=build_robot_scene(robotdir/'g1_29dof_dex3.xml',args.scene,out/'g1_dex3_scene.xml',head_camera=True,configure=configure);d=mujoco.MjData(m);state=RobotState(m,policy.metadata)
+    m=build_robot_scene(robotdir/'g1_29dof_dex3.xml',args.scene,out/'g1_dex3_scene.xml',head_camera=True,configure=configure,realistic_robot=bool(args.splats));d=mujoco.MjData(m);state=RobotState(m,policy.metadata)
     rootqa=state.root_qadr;rootva=state.root_vadr;heading=Rotation.from_euler('z',yaw)
     manifest=json.loads((args.scene.parent/'manifest.json').read_text())
     startroot=[*manifest['navigation']['start'],.76] if args.navigate_first else [args.root_x,args.root_y,args.root_height]
@@ -217,7 +269,11 @@ def main():
     if args.tabletop:
         blockid=m.body(active.body).id
         try:
-            tabletop.settle(m,d,pieces,rootqa,state.qadr)
+            tabletop.settle(
+                m,d,pieces,rootqa,state.qadr,
+                workcell_origin=workcell_origin if args.workcell else None,
+                table_rotation=table_rotation if args.workcell else None,
+            )
         except ValueError as error:
             (out/'metrics.json').write_text(json.dumps(dict(
                 success=False,first_failed_gate='placement',detail=str(error),
@@ -254,15 +310,26 @@ def main():
     if args.transfer:
         grasp_rotation=table_rotation*grasp_rotation
     slerp=Slerp([0,1],Rotation.from_quat(np.array([initial_quat[wristidx],grasp_rotation.as_quat(scalar_first=True)]),scalar_first=True))
+    def item_grasp_offset(item_name):
+        if args.tabletop:
+            ov = object_overrides.get(item_name, {})
+            fwd = ov.get('forward_offset_m', program['pick']['forward_offset_m'] if (program and program['pick'] is not None) else tabletop.ASSETS[item_name].forward_offset)
+            hgt = ov.get('height_offset_m', program['pick']['height_offset_m'] if (program and program['pick'] is not None) else tabletop.ASSETS[item_name].height_offset)
+            lat = ov.get('lateral_offset_m', program['pick']['lateral_offset_m'] if (program and program['pick'] is not None) else args.wrist_lateral_offset)
+            return table_rotation.apply(np.array([lat, -fwd, hgt]))
+        return grasp_offset.copy()
+
     grasp_offset=np.array([args.wrist_lateral_offset,-args.wrist_forward_offset,args.wrist_height_offset])
     if args.transfer:
         grasp_offset=table_rotation.apply(grasp_offset)
     grasp_wrist=initial_prop+grasp_offset
-    attempt_offset=grasp_offset.copy()
+    attempt_offset=item_grasp_offset(active.name) if args.tabletop else grasp_offset.copy()
     retry_events=[]
     retry_ticks=0
     attempted_retry=False
     retry_delay=750
+    perception_calls=0
+    perception_latency_s=0.
     camera=None
     visual_observations=[]
     camera_frames=[]
@@ -356,17 +423,18 @@ def main():
         nonlocal initial_pos,initial_quat,navigation_error,navigation_success,pick_initialized,slerp
         nonlocal root_correction,wrist_correction,grasp_wrist,place_wrist
         nonlocal max_prop_height,contact_frames,lift_contact_frames,fall
-        nonlocal retry_ticks,attempted_retry,attempt_offset
+        nonlocal retry_ticks,attempted_retry,attempt_offset,perception_calls,perception_latency_s
         pad_observations=[]
         grip_offsets=[]
         cube_surfaces={}
         pad_surfaces={}
-        cycles=len(pieces) if args.transfer and not args.tabletop else 1
+        tabletop_seen_map={}
+        cycles=len(pieces) if (args.transfer and (not args.tabletop or args.tabletop_task=='ordered_sort')) else 1
         nominal_steps=round(args.seconds/.02)
         for step in range(round((args.seconds*cycles+pick_start)/.02)+(cycles*retry_delay if retry else 0)):
             t=step*.02
             tick=step-cycle_start-retry_ticks
-            if retry and tick>=nominal_steps:
+            if retry and not sequenced and tick>=nominal_steps:
                 break
             elapsed=tick*.02
             if (retry and not attempted_retry and not args.empty_grasp and dispatch_pick
@@ -381,7 +449,8 @@ def main():
                 slerp=Slerp([0,1], Rotation.from_quat(
                     [initial_quat[wristidx],grasp_rotation.as_quat(scalar_first=True)], scalar_first=True))
                 wrist_correction=np.zeros(3)
-                attempt_offset=grasp_offset+table_rotation.apply(
+                base_off=item_grasp_offset(active.name) if args.tabletop else grasp_offset
+                attempt_offset=base_off+table_rotation.apply(
                     [0,-retry['setback_delta_m'],retry['height_delta_m']])
                 cube_surfaces.pop(active.name,None)
                 grasp_wrist=None
@@ -393,7 +462,8 @@ def main():
             approaching=elapsed<closing_start and tick%15==0
             transporting=args.transfer and enable_place and (17. if args.slow_grasp else 12.)<=elapsed<21.+walk_duration and step%30==0
             boundary=sequenced and tick in (849,nominal_steps-1)
-            if args.tabletop and tick in (10, 100, 225, 460, 750, 900):
+            tabletop_ticks=(10, 45, 100, 225, 460, 750, 900, 1150, 1300) if enable_place else (10, 100, 225, 460, 750, 900)
+            if args.tabletop and (tick in tabletop_ticks or (sequenced and tick in (849, nominal_steps-1))):
                 from humanoid_skill_lab.perception.tabletop import ground
                 if not args.warp_physics:
                     camera.update_kinematics(d)
@@ -406,21 +476,86 @@ def main():
                 camera_frames.append(dict(time_s=float(d.time),rgb=image.name,depth=depth_path.name,
                                           position_m=view.xpos.tolist(),rotation=view.xmat.tolist(),
                                           fovy_deg=float(m.cam_fovy[camera.camera])))
-                if tick <= 225 and grasp_wrist is None:
-                    seen=ground(args.vision_snapshot,image,rgb,depth,view,m.cam_fovy[camera.camera],
-                                active.name,tabletop.HEIGHT,tabletop.ASSETS[active.name].color,
-                                out/f'vision_{step:04d}')
+                can_observe_obj = (not attempted_retry and tick in (10, 100, 225)) or (attempted_retry and tick == 225)
+                if can_observe_obj and grasp_wrist is None:
+                    asset = tabletop.ASSETS[active.name]
+                    depth_bias = surface_bias_scale * min(asset.dimensions[:2]) / 2.0
+                    t0 = time.monotonic()
+                    seen=ground(image,rgb,depth,view,m.cam_fovy[camera.camera],
+                                asset.label or active.name,tabletop_support_height,asset.color,
+                                out/f'vision_{step:04d}_{active.name}',
+                                llm_config=args.llm_config,bashrc=args.bashrc,
+                                inherit_credentials=not args.bashrc,snapshot=args.vision_snapshot,
+                                depth_bias_m=depth_bias)
+                    perception_calls += 1
+                    perception_latency_s += time.monotonic() - t0
                     if seen is not None:
                         point,observed_yaw=seen
-                        point[2]=tabletop.HEIGHT+tabletop.ASSETS[active.name].dimensions[2]/2
+                        point[2]=tabletop_support_height+asset.dimensions[2]/2
                         grasp_wrist=point+attempt_offset
-                        if tabletop.ASSETS[active.name].align_to_major_axis:
+                        if asset.align_to_major_axis:
                             alignment=(observed_yaw-yaw+np.pi/2)%np.pi-np.pi/2
                             alignment=np.clip(alignment,-.10,.10)
                             oriented=Rotation.from_euler('z',alignment)*grasp_rotation
                             slerp=Slerp([0,1],Rotation.from_quat(
                                 [initial_quat[wristidx],oriented.as_quat(scalar_first=True)],scalar_first=True))
-                        visual_observations.append(dict(time_s=t,center_m=point.tolist(),yaw_rad=observed_yaw))
+                        tabletop_seen_map[active.block_marker]=point.tolist()
+                        visual_observations.append(dict(time_s=t,object=active.name,center_m=point.tolist(),yaw_rad=observed_yaw,
+                                                        **{active.block_marker:point.tolist(),**tabletop_seen_map}))
+                if enable_place and place_wrist is None and active.target in tabletop.TRAYS and tick in (10, 100, 225):
+                    tray_spec = tabletop.TRAYS[active.target]
+                    t0 = time.monotonic()
+                    seen_tray = ground(image,rgb,depth,view,m.cam_fovy[camera.camera],
+                                       tray_spec['label'],tabletop_support_height,tray_spec['color'],
+                                       out/f'vision_{step:04d}_{active.target}',
+                                       llm_config=args.llm_config,bashrc=args.bashrc,
+                                       inherit_credentials=not args.bashrc,snapshot=args.vision_snapshot,
+                                       target_kind='region')
+                    perception_calls += 1
+                    perception_latency_s += time.monotonic() - t0
+                    if seen_tray is not None:
+                        tpoint, _ = seen_tray
+                        tpoint[2] = tabletop_support_height + 0.008
+                        asset = tabletop.ASSETS[active.name]
+                        base_off = item_grasp_offset(active.name)
+                        place_wrist = (tpoint + np.array([0., 0., asset.dimensions[2]/2])
+                                       + base_off + table_rotation.apply([place_lateral, place_forward, place_clearance]))
+                        tabletop_seen_map[active.pad_marker] = tpoint.tolist()
+                        visual_observations.append(dict(time_s=t,destination=active.target,center_m=tpoint.tolist(),
+                                                        **{active.pad_marker:tpoint.tolist(),**tabletop_seen_map}))
+                if args.structured_task and step == 45:
+                    for extra_item in pieces:
+                        if extra_item.block_marker not in tabletop_seen_map:
+                            asset = tabletop.ASSETS[extra_item.name]
+                            t0 = time.monotonic()
+                            seen_extra = ground(image,rgb,depth,view,m.cam_fovy[camera.camera],
+                                                asset.label or extra_item.name,tabletop_support_height,asset.color,
+                                                out/f'vision_{step:04d}_{extra_item.name}',
+                                                llm_config=args.llm_config,bashrc=args.bashrc,
+                                                inherit_credentials=not args.bashrc,snapshot=args.vision_snapshot)
+                            perception_calls += 1
+                            perception_latency_s += time.monotonic() - t0
+                            if seen_extra is not None:
+                                epoint, _ = seen_extra
+                                tabletop_seen_map[extra_item.block_marker] = epoint.tolist()
+                        if extra_item.target in tabletop.TRAYS and extra_item.pad_marker not in tabletop_seen_map:
+                            tray_spec = tabletop.TRAYS[extra_item.target]
+                            t0 = time.monotonic()
+                            seen_etray = ground(image,rgb,depth,view,m.cam_fovy[camera.camera],
+                                                tray_spec['label'],tabletop_support_height,tray_spec['color'],
+                                                out/f'vision_{step:04d}_{extra_item.target}',
+                                                llm_config=args.llm_config,bashrc=args.bashrc,
+                                                inherit_credentials=not args.bashrc,snapshot=args.vision_snapshot,
+                                                target_kind='region')
+                            perception_calls += 1
+                            perception_latency_s += time.monotonic() - t0
+                            if seen_etray is not None:
+                                etpoint, _ = seen_etray
+                                tabletop_seen_map[extra_item.pad_marker] = etpoint.tolist()
+                    if tabletop_seen_map:
+                        visual_observations.append(dict(time_s=t, **tabletop_seen_map))
+                elif sequenced and tabletop_seen_map:
+                    visual_observations.append(dict(time_s=t, **tabletop_seen_map))
             if camera and not args.tabletop and (approaching or transporting or boundary):
                 if not args.warp_physics:
                     camera.update_kinematics(d)
@@ -632,7 +767,7 @@ def main():
                     active=item
                     retry_ticks=0
                     attempted_retry=False
-                    attempt_offset=grasp_offset.copy()
+                    attempt_offset=item_grasp_offset(item.name) if args.tabletop else grasp_offset.copy()
                     grasp_wrist=place_wrist=None
                     dispatch_pick=True
                     dispatch_place=False
@@ -705,25 +840,62 @@ def main():
         if args.tabletop:
             from dataclasses import asdict
             from humanoid_skill_lab.provenance import digest
-            distractor=samples[pieces[1].name]
-            preserved=not any(distractor['hand_contact']) and np.max(np.linalg.norm(
-                np.asarray(distractor['position'])-distractor['position'][0],axis=1)) < .02
-            stage=('safety' if not assessment['safe'] else 'perception' if not visual_observations else
-                   'grasp' if 'grasp' not in assessment['gate_times_s'] else
-                   'lift' if 'lift' not in assessment['gate_times_s'] else
-                   'hold' if not assessment['pick_success'] else
-                   'wrong_object' if not preserved else None)
-            assessment.update(success=stage is None, first_failed_gate=stage)
-            report.update(task=f'Pick {active.name} from office desk',success=stage is None,
-                          first_failed_gate=stage,distractor_preserved=bool(preserved),
-                          support_height_m=tabletop.HEIGHT,desk_collider_shift_m=tabletop.DESK_COLLIDER_SHIFT,
-                          camera_frames=camera_frames,rgb_source='Registered Gaussian room and textured dynamic assets',
+            perception_backend = 'local_qwen3_vl' if args.vision_snapshot else 'openai_api'
+            perception_model = (args.vision_snapshot.resolve().name if args.vision_snapshot
+                                else json.loads(args.llm_config.read_text()).get('model'))
+            scene_label = args.scene.parent.name
+            horizon = {'pick': 1, 'pick_place': 2, 'ordered_sort': 4}[args.tabletop_task]
+            if args.tabletop_task == 'pick':
+                distractor=samples[pieces[1].name]
+                preserved=not any(distractor['hand_contact']) and np.max(np.linalg.norm(
+                    np.asarray(distractor['position'])-distractor['position'][0],axis=1)) < .02
+                stage=('safety' if not assessment['safe'] else 'perception' if not visual_observations else
+                       'grasp' if 'grasp' not in assessment['gate_times_s'] else
+                       'lift' if 'lift' not in assessment['gate_times_s'] else
+                       'hold' if not assessment['pick_success'] else
+                       'wrong_object' if not preserved else None)
+                assessment.update(success=stage is None, first_failed_gate=stage)
+                overall_success = stage is None
+                task_title = f'Pick {pieces[0].name} on {scene_label}'
+            elif args.tabletop_task == 'pick_place':
+                distractor=samples[pieces[1].name]
+                preserved=not any(distractor['hand_contact']) and np.max(np.linalg.norm(
+                    np.asarray(distractor['position'])-distractor['position'][0],axis=1)) < .02
+                saw_obj = any(pieces[0].block_marker in obs for obs in visual_observations)
+                saw_tray = any(pieces[0].pad_marker in obs for obs in visual_observations)
+                stage=('safety' if not assessment['safe'] else
+                       'perception' if not (saw_obj and saw_tray) else
+                       assessment['first_failed_gate'] if not assessment['success'] else
+                       'wrong_object' if not preserved else None)
+                assessment.update(success=stage is None, first_failed_gate=stage)
+                overall_success = stage is None
+                task_title = f'Pick {pieces[0].name} and place on {pieces[0].target} in {scene_label}'
+            else:
+                preserved = True
+                failed_stages = [assessments[item.name]['first_failed_gate']
+                                 for item in pieces if not assessments[item.name]['success']]
+                saw_all = all(any(item.block_marker in obs for obs in visual_observations)
+                              and any(item.pad_marker in obs for obs in visual_observations)
+                              for item in pieces)
+                stage=('safety' if any(not assessments[item.name]['safe'] for item in pieces) else
+                       'perception' if not saw_all and failed_stages else
+                       (failed_stages[0] if failed_stages else None))
+                overall_success = all(assessments[item.name]['success'] for item in pieces) and not fall
+                task_title = f'Ordered sort {pieces[0].name} and {pieces[1].name} in {scene_label}'
+            report.update(task=task_title,task_type=args.tabletop_task,horizon=horizon,scene_name=scene_label,
+                          success=overall_success,first_failed_gate=stage,distractor_preserved=bool(preserved),
+                          perception_backend=perception_backend,perception_model=perception_model,
+                          cost=dict(wall_seconds=time.monotonic()-wall_started,simulated_seconds=float(d.time),
+                                    perception_calls=perception_calls,perception_latency_seconds=perception_latency_s),
+                          support_height_m=tabletop_support_height,
+                          desk_collider_shift_m=None if args.workcell else tabletop.DESK_COLLIDER_SHIFT,
+                          camera_frames=camera_frames,rgb_source='Registered Gaussian room, realistically shaded G1 and textured dynamic assets',
                           depth_source='Mesh',camera='head_rgbd',splat_sha256=digest(args.splats),
                           assets={name:{**asdict(tabletop.ASSETS[name]),
                                         'mesh_sha256':digest(out/f'{name}.obj'),
                                         'texture_sha256':digest(out/f'{name}.png'),
-                                        'provenance':'Procedural metric fruit geometry and texture'} for name in names},
-                          benchmark_variant='Catalog meshes on the existing captured tabletop')
+                                        'provenance':'Procedural metric object geometry and texture'} for name in names},
+                          benchmark_variant='Catalog meshes on calibrated desk or screened workcell')
         if len(pieces)>1:
             report['object_assessments']=assessments
         if diagnostic_sequence:

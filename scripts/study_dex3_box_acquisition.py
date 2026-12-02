@@ -13,7 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from humanoid_skill_lab.exploration.local_vision import select
+from humanoid_skill_lab.exploration.llm_worker import invoke_worker
 from humanoid_skill_lab.provenance import digest
 from humanoid_skill_lab.skills.dex3_transfer import action_version, check_program
 from humanoid_skill_lab.symbolic.knowledge import Knowledge
@@ -174,7 +174,25 @@ class Study:
             if selection not in choices:
                 raise ValueError(f"Saved selection is outside the current search space for {name}")
             return selection
-        return select(self.args.model, prompt, context, images, path, choices)
+        if self.args.model is not None:
+            from humanoid_skill_lab.exploration.local_vision import select
+
+            return select(self.args.model, prompt, context, images, path, choices)
+        payload = {
+            **context,
+            "prompt": prompt,
+            "image_paths": [str(Path(image).resolve()) for image in images],
+            "image_detail": "low",
+            "alternatives": choices,
+        }
+        return invoke_worker(
+            "select",
+            payload,
+            self.args.llm_config,
+            path,
+            bashrc=self.args.bashrc,
+            inherit_credentials=not self.args.bashrc,
+        )["selected"]
 
     def acquire(self, arm):
         started = time.monotonic()
@@ -411,7 +429,10 @@ class Study:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--model", required=True, type=Path)
+    parser.add_argument("--llm-config", type=Path, default=ROOT / "humanoid_skill_lab/configs/llm.json",
+                        help="OpenAI API configuration for program selection (default)")
+    parser.add_argument("--bashrc", action="store_true", help="Load OpenAI worker credentials from interactive bash startup")
+    parser.add_argument("--model", type=Path, help="Optional local Qwen3-VL snapshot for ablation")
     parser.add_argument("--size", type=float, nargs=3, default=(.065, .05, .04))
     parser.add_argument("--mass", type=float, default=.10)
     parser.add_argument("--shift-size", type=float, nargs=3, default=(.070, .05, .043))

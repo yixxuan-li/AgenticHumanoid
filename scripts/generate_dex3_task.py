@@ -7,11 +7,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from humanoid_skill_lab.exploration.local_vision import predict, select
 from humanoid_skill_lab.provenance import canonical_hash, digest
 from humanoid_skill_lab.skills.dex3_transfer import check_program
 from humanoid_skill_lab.symbolic.dex3_execution import transfer_operators
-from humanoid_skill_lab.symbolic.tasks import screen_task
+from humanoid_skill_lab.symbolic.openai_planner import generate_symbolic_task
 from humanoid_skill_lab.types import Truth
 
 
@@ -63,7 +62,10 @@ def main():
     parser.add_argument("--scene", required=True, type=Path)
     parser.add_argument("--program", required=True, type=Path)
     parser.add_argument("--knowledge", required=True, type=Path)
-    parser.add_argument("--model", required=True, type=Path)
+    parser.add_argument("--llm-config", type=Path, default=ROOT / "humanoid_skill_lab/configs/llm.json",
+                        help="OpenAI API configuration for symbolic task planning (default)")
+    parser.add_argument("--bashrc", action="store_true", help="Load OpenAI worker credentials from interactive bash startup")
+    parser.add_argument("--model", type=Path, help="Optional local Qwen3-VL snapshot for planning ablation")
     parser.add_argument("--image", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--family", choices=("transfer", "sort", "ordered_stow", "cross_workcell"), default="transfer")
@@ -126,29 +128,28 @@ def main():
                    "ordering. Include every required instruction word and mention each requested transfer. "
                    "For ordered stowing use 'then' between the two steps. Mention untouched objects when "
                    "requested. Output the completed response object by itself.")
-    images = [args.image] if args.image else []
-    attempt = args.output / "free_form"
-    try:
-        task = predict(args.model, prompt, context, images, attempt)
-    except ValueError:
-        task = None
-    generation_method = "free_form"
-    if task is not None:
-        try:
-            task = normalize_task(task, region_goals, milestones, args.output)
-        except ValueError:
-            task = None
-    if task is None or not instruction_complete(task["instruction"], keywords, args.family, args.first, protected):
-        generation_method = "constrained_choice"
-        task = select(args.model,
-                      "Choose a task for this scene that uses the validated operators and covers the requested goals.",
-                      context, images, args.output / "constrained", task_choices(
-                          region_goals, milestones, args.family, protected))
-    assessment = screen_task(task, initial, operators)
+    choices = task_choices(region_goals, milestones, args.family, protected)
+    task, assessment, generation_method, planner_backend = generate_symbolic_task(
+        prompt,
+        context,
+        initial,
+        operators,
+        args.output,
+        image=args.image,
+        llm_config=args.llm_config,
+        bashrc=args.bashrc,
+        inherit_credentials=not args.bashrc,
+        local_model=args.model,
+        choices=choices,
+        normalize=lambda raw, out: normalize_task(raw, region_goals, milestones, out),
+        validator=lambda candidate: instruction_complete(
+            candidate["instruction"], keywords, args.family, args.first, protected
+        ),
+    )
     (args.output / "screen.json").write_text(json.dumps({
         **assessment, "task_sha256": canonical_hash(task), "knowledge_sha256": knowledge["sha256"],
         "scene_manifest_sha256": context["scene_manifest_sha256"],
-        "generation_method": generation_method}, indent=2) + "\n")
+        "generation_method": generation_method, "planner_backend": planner_backend}, indent=2) + "\n")
     if assessment["status"] != "feasible":
         raise ValueError("The proposed task failed the symbolic screen")
     (args.output / "task.json").write_text(json.dumps(task, indent=2) + "\n")

@@ -36,7 +36,7 @@ def load_export_helpers(source):
     return namespace
 
 
-def build_robot_scene(robot_path,scene_path,output, *, head_camera=False, configure=None):
+def build_robot_scene(robot_path,scene_path,output, *, head_camera=False, configure=None, realistic_robot=False):
     import mujoco
     robot_path=robot_path.resolve();scene_path=scene_path.resolve();output=output.resolve();output.parent.mkdir(parents=True,exist_ok=True)
     robot=mujoco.MjSpec.from_file(str(robot_path));scene=mujoco.MjSpec.from_file(str(scene_path))
@@ -49,7 +49,7 @@ def build_robot_scene(robot_path,scene_path,output, *, head_camera=False, config
     for mesh in scene.meshes:
         if mesh.file:mesh.file=str(scene_path.parent/mesh.file)
     scene.meshdir=''
-    if (scene_path.parent/'photo_ownership.json').exists():
+    if (scene_path.parent/'photo_ownership.json').exists() and not realistic_robot:
         for key in ['ambient','diffuse','specular']:getattr(robot.visual.headlight,key)[:]=0
         for material in robot.materials:material.emission=.8
         review=robot.add_material(name='robot_review_unlit',emission=.8)
@@ -67,6 +67,9 @@ def build_robot_scene(robot_path,scene_path,output, *, head_camera=False, config
     if head_camera:
         from humanoid_skill_lab.perception.head_mount import add_dex3_head_camera
         add_dex3_head_camera(robot)
+    if realistic_robot:
+        from humanoid_skill_lab.perception.robot_visuals import enhance_robot_and_lighting
+        enhance_robot_and_lighting(robot)
     if configure is not None:
         configure(robot)
     model=robot.compile()
