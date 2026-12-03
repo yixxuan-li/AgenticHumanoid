@@ -1,0 +1,142 @@
+{
+  "protocol_version": "2.0",
+  "name": "dex3_tabletop",
+  "skill_version": 2,
+  "description": "Promoted v2 Dex3 tabletop pick, place, and ordered-sort skill (22/27 held-out, 100% safe, 3/3 controls)",
+  "implementation": {
+    "kind": "dex3_manipulation_skill",
+    "path": "skill.json",
+    "schema_version": 1,
+    "sha256": "d15bb0508f35e016b488a2425a2d1d31f9b222a4f7ed5958eff925a68c506d57"
+  },
+  "inputs": {
+    "object": {
+      "type": "binding",
+      "enum": [
+        "apple",
+        "banana",
+        "orange",
+        "can",
+        "carton"
+      ]
+    },
+    "destination": {
+      "type": "binding",
+      "enum": [
+        "tray",
+        "tray2",
+        "office_desk"
+      ],
+      "default": "tray"
+    },
+    "start_offset_se2": {
+      "type": "pose_se2",
+      "required": false,
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "object_offset_xy": {
+      "type": "pose_xy",
+      "required": false,
+      "default": [
+        0.0,
+        0.0
+      ]
+    },
+    "finish_config": {
+      "type": "finish_config",
+      "allowed_modes": [
+        "hold",
+        "place_in_region",
+        "ordered_sort"
+      ],
+      "default": {
+        "mode": "place_in_region",
+        "radius_m": 0.045,
+        "settle_s": 0.75
+      }
+    }
+  },
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "workcell",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "situation_contract": {
+    "reference_frame": "workcell",
+    "start_pose_envelope": {
+      "max_xy_offset_m": 0.12,
+      "max_yaw_offset_rad": 0.25
+    },
+    "object_pose_envelope": {
+      "max_xy_offset_m": 0.1
+    },
+    "max_object_reach_m": 0.85,
+    "supported_finish_modes": [
+      "hold",
+      "place_in_region",
+      "ordered_sort"
+    ],
+    "recovery_policy": "contact_retry"
+  },
+  "requirements": [
+    "MuJoCo Warp 4.0.1",
+    "frozen ScaleBFM",
+    "Dex3 right hand",
+    "head RGB-D VLM grounding"
+  ],
+  "preconditions": [
+    "robot_ready",
+    "collision_free_start",
+    "visible({object})"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 90.0
+  },
+  "success_criterion": "dex3_{finish_config}",
+  "declared_effects": [
+    "object_in_region({object},{destination})",
+    "hand_free(right)"
+  ],
+  "demonstration_provenance": [
+    {
+      "kind": "generated_keyframes",
+      "source": "wan2.6-image",
+      "acquisition_mode": "generated_keyframes",
+      "task": "Grasp the green rectangular carton and orange fruit from the office desk and place them stably into the rimmed cyan tray",
+      "usage": "advisory_only",
+      "frame_sha256": [
+        "3c33ee5a45fae868373c20273c2e7bbef979fb7bdba008fa8d431961c5e251d2"
+      ]
+    },
+    {
+      "kind": "retrieved_video",
+      "source": "https://huggingface.co/datasets/io-intelligence/arx_pick_block/resolve/107f0e9d1283687dd6d237ae3536cc64d9768a8d/arx_pick_block.mp4",
+      "acquisition_mode": "retrieved_video",
+      "task": "Transfer a red cube to the cyan pad",
+      "usage": "advisory_only",
+      "frame_sha256": [
+        "69565e7db43b97ea8af15dffa4f49a9ecb835cce2b3a6a9602cd6798dc5b501a",
+        "e22f1b0ec90ed0ed68d1c03d2942ae0030745dee4fd5dccc515210823ce0262c",
+        "3d467a0e7a0adaf7141f513de2d070e791928637f9b11eff1914783adb94c169"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "promoted_v2",
+    "held_out_tasks_passed": 22,
+    "held_out_tasks_total": 27,
+    "controls_passed": 3,
+    "safety_passed": 30,
+    "evidence": [
+      "reports/system_version_evolution_summary.json",
+      "reports/system_version_evolution_and_coverage_report.md"
+    ]
+  }
+}

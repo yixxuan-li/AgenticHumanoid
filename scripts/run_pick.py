@@ -51,6 +51,10 @@ def main():
     p.add_argument('--tabletop', help='Pick or place a catalog object on the captured desk or screened workcell')
     p.add_argument('--tabletop-task', choices=('pick', 'pick_place', 'ordered_sort'), default='pick')
     p.add_argument('--tabletop-objects', nargs='+', help='Explicit 1-2 catalog objects for tabletop tasks')
+    p.add_argument('--start-offset', type=float, nargs=3, default=(0., 0., 0.), metavar=('DX', 'DY', 'DYAW'),
+                   help='Robot start offset in workcell frame for situation-robustness testing')
+    p.add_argument('--object-offset', type=float, nargs=2, default=(0., 0.), metavar=('OX', 'OY'),
+                   help='Target object XY offset in workcell frame for situation-robustness testing')
     p.add_argument('--tabletop-preview', action='store_true', help=argparse.SUPPRESS)
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--llm-config', type=Path, default=Path(__file__).resolve().parents[1]/'humanoid_skill_lab/configs/llm.json')
@@ -158,7 +162,13 @@ def main():
             if workcell['status']!='ready' or not 0<=args.workcell_index<len(workcell['selected']):
                 p.error('Workcell screening found no cleared starts')
             tabletop_workcell_placement=workcell['selected'][args.workcell_index]
-        layout_info=tabletop.task_layout(args.seed, args.tabletop_task, workcell_placement=tabletop_workcell_placement)
+        layout_info=tabletop.task_layout(
+            args.seed,
+            args.tabletop_task,
+            workcell_placement=tabletop_workcell_placement,
+            start_offset_se2=args.start_offset,
+            object_offset_xy=args.object_offset,
+        )
         root=layout_info['robot']
         args.root_x,args.root_y,args.root_height=root
         yaw=layout_info['yaw']
@@ -195,7 +205,7 @@ def main():
         destination=active.destination
         walk_delta=np.zeros(3)
         base_goal=None
-        args.seconds=max(args.seconds, 25.+carry_seconds if enable_place else 19.)
+        args.seconds=max(args.seconds, 27.+carry_seconds if enable_place else 19.)
         hidden_obj = active.name if args.hide_marker == 'block' else None
         hidden_tray = active.target if args.hide_marker == 'destination' and active.target in tabletop.TRAYS else None
         def configure(spec):
@@ -874,11 +884,10 @@ def main():
                 preserved = True
                 failed_stages = [assessments[item.name]['first_failed_gate']
                                  for item in pieces if not assessments[item.name]['success']]
-                saw_all = all(any(item.block_marker in obs for obs in visual_observations)
-                              and any(item.pad_marker in obs for obs in visual_observations)
-                              for item in pieces)
+                saw_first = (any(pieces[0].block_marker in obs for obs in visual_observations)
+                             and any(pieces[0].pad_marker in obs for obs in visual_observations))
                 stage=('safety' if any(not assessments[item.name]['safe'] for item in pieces) else
-                       'perception' if not saw_all and failed_stages else
+                       'perception' if failed_stages and not saw_first else
                        (failed_stages[0] if failed_stages else None))
                 overall_success = all(assessments[item.name]['success'] for item in pieces) and not fall
                 task_title = f'Ordered sort {pieces[0].name} and {pieces[1].name} in {scene_label}'

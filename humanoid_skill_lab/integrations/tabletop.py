@@ -73,15 +73,25 @@ def layout(seed):
     return robot, target, distractor
 
 
-def task_layout(seed, task_type="pick", *, workcell_placement=None):
+def task_layout(
+    seed,
+    task_type="pick",
+    *,
+    workcell_placement=None,
+    start_offset_se2=(0.0, 0.0, 0.0),
+    object_offset_xy=(0.0, 0.0),
+):
     """Return robot pose, yaw, table rotation, support height, and object/tray placements."""
     rng = np.random.default_rng(seed)
+    sdx, sdy, sdyaw = (float(start_offset_se2[0]), float(start_offset_se2[1]), float(start_offset_se2[2]))
+    odx, ody = (float(object_offset_xy[0]), float(object_offset_xy[1]))
     if workcell_placement is not None:
         origin = np.array([workcell_placement["position"][0], workcell_placement["position"][1], 0.0])
         yaw = float(workcell_placement["yaw"])
         table_rotation = Rotation.from_euler("z", yaw - math.pi / 2)
         support_height = WORKCELL_TABLE_HEIGHT
-        robot = np.array([origin[0], origin[1], 0.76])
+        robot = origin + table_rotation.apply([sdx, sdy, 0.76])
+        robot_yaw = yaw + sdyaw
 
         def at(x, y, z=support_height):
             return origin + table_rotation.apply([x, y, z])
@@ -91,31 +101,31 @@ def task_layout(seed, task_type="pick", *, workcell_placement=None):
         if task_type == "pick":
             return {
                 "robot": robot,
-                "yaw": yaw,
+                "yaw": robot_yaw,
                 "table_rotation": table_rotation,
                 "support_height": support_height,
                 "workcell_origin": origin,
-                "objects": [at(0.11 + dx, 0.48 + dy), at(-0.11 + dx, 0.56 + dy)],
+                "objects": [at(0.11 + dx + odx, 0.48 + dy + ody), at(-0.11 + dx, 0.56 + dy)],
                 "trays": [],
             }
         if task_type == "pick_place":
             return {
                 "robot": robot,
-                "yaw": yaw,
+                "yaw": robot_yaw,
                 "table_rotation": table_rotation,
                 "support_height": support_height,
                 "workcell_origin": origin,
-                "objects": [at(0.11 + dx, 0.48 + dy), at(0.11 + dx, 0.68 + dy)],
+                "objects": [at(0.11 + dx + odx, 0.48 + dy + ody), at(0.11 + dx, 0.68 + dy)],
                 "trays": [("tray", at(-0.08 + dx * 0.5, 0.48 + dy, support_height + 0.008))],
             }
         if task_type == "ordered_sort":
             return {
                 "robot": robot,
-                "yaw": yaw,
+                "yaw": robot_yaw,
                 "table_rotation": table_rotation,
                 "support_height": support_height,
                 "workcell_origin": origin,
-                "objects": [at(0.11 + dx * 0.6, 0.48 + dy * 0.6), at(0.11 + dx * 0.6, 0.635 + dy * 0.6)],
+                "objects": [at(0.11 + dx * 0.6 + odx, 0.48 + dy * 0.6 + ody), at(0.11 + dx * 0.6, 0.635 + dy * 0.6)],
                 "trays": [
                     ("tray", at(-0.08 + dx * 0.4, 0.48 + dy * 0.4, support_height + 0.008)),
                     ("tray2", at(-0.08 + dx * 0.4, 0.635 + dy * 0.4, support_height + 0.008)),
@@ -128,27 +138,31 @@ def task_layout(seed, task_type="pick", *, workcell_placement=None):
     yaw = FRAME.as_euler("xyz")[2] + math.pi
     table_rotation = Rotation.from_euler("z", yaw - math.pi / 2)
     origin = np.r_[robot[:2], 0.0]
+    robot = robot + table_rotation.apply([sdx, sdy, 0.0])
+    robot_yaw = yaw + sdyaw
+    shifted_target = target + table_rotation.apply([odx, ody, 0.0])
     if task_type == "pick":
         return {
             "robot": robot,
-            "yaw": yaw,
+            "yaw": robot_yaw,
             "table_rotation": table_rotation,
             "support_height": HEIGHT,
             "workcell_origin": origin,
-            "objects": [target, distractor],
+            "objects": [shifted_target, distractor],
             "trays": [],
         }
     if task_type == "pick_place":
         # Note: table_rotation maps local (+x, +y) to robot-left / robot-forward on the office desk.
         tray_pos = target + table_rotation.apply([-0.19, 0.0, 0.008])
-        safe_distractor = target + table_rotation.apply([0.0, 0.19, 0.0])
+        # Keep protected distractor on the clean calibrated front edge strip, well clear of the target & tray.
+        safe_distractor = target + table_rotation.apply([0.21, 0.02, 0.0])
         return {
             "robot": robot,
-            "yaw": yaw,
+            "yaw": robot_yaw,
             "table_rotation": table_rotation,
             "support_height": HEIGHT,
             "workcell_origin": origin,
-            "objects": [target, safe_distractor],
+            "objects": [shifted_target, safe_distractor],
             "trays": [("tray", tray_pos)],
         }
     if task_type == "ordered_sort":
@@ -157,11 +171,11 @@ def task_layout(seed, task_type="pick", *, workcell_placement=None):
         tray2 = obj2 + table_rotation.apply([-0.19, 0.0, 0.008])
         return {
             "robot": robot,
-            "yaw": yaw,
+            "yaw": robot_yaw,
             "table_rotation": table_rotation,
             "support_height": HEIGHT,
             "workcell_origin": origin,
-            "objects": [target, obj2],
+            "objects": [shifted_target, obj2],
             "trays": [("tray", tray1), ("tray2", tray2)],
         }
     raise ValueError(f"Unsupported tabletop task type: {task_type}")
@@ -340,17 +354,47 @@ def add_tray(spec, name, position, orientation, *, hidden=False):
         specular=0.28,
         shininess=0.35,
     )
-    return spec.worldbody.add_geom(
+    rim_mat = spec.add_material(
+        name=f"tabletop_{name}_rim_material",
+        rgba=(color[0] * 0.72, color[1] * 0.72, color[2] * 0.72, 1.0),
+        emission=0.05,
+        specular=0.30,
+        shininess=0.38,
+    )
+    quat = orientation.as_quat(scalar_first=True)
+    base = spec.worldbody.add_geom(
         name=f"env_tabletop_{name}",
         type=mujoco.mjtGeom.mjGEOM_BOX,
         pos=[position[0], position[1], position[2] - size[2]],
         size=size,
-        quat=orientation.as_quat(scalar_first=True),
+        quat=quat,
         material=mat.name,
         rgba=(0.5, 0.5, 0.5, 1.0),
         group=4 if hidden else 2,
-        friction=(0.85, 0.005, 0.0001),
+        friction=(0.95, 0.02, 0.002),
     )
+    # Add low 12 mm ceramic tray rims on all four edges so spherical fruit stays stably contained.
+    rim_t = 0.005
+    rim_h = 0.006
+    sx, sy, _ = size
+    for idx, (offset, rsize) in enumerate((
+        ((-sx + rim_t, 0.0, rim_h), (rim_t, sy, rim_h)),
+        ((sx - rim_t, 0.0, rim_h), (rim_t, sy, rim_h)),
+        ((0.0, -sy + rim_t, rim_h), (sx, rim_t, rim_h)),
+        ((0.0, sy - rim_t, rim_h), (sx, rim_t, rim_h)),
+    )):
+        spec.worldbody.add_geom(
+            name=f"env_tabletop_{name}_rim_{idx}",
+            type=mujoco.mjtGeom.mjGEOM_BOX,
+            pos=np.asarray(position) + orientation.apply(offset),
+            size=rsize,
+            quat=quat,
+            material=rim_mat.name,
+            rgba=(0.5, 0.5, 0.5, 1.0),
+            group=4 if hidden else 2,
+            friction=(0.90, 0.02, 0.002),
+        )
+    return base
 
 
 def configure(

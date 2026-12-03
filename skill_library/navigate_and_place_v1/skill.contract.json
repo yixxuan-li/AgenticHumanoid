@@ -1,0 +1,83 @@
+{
+  "protocol_version": "2.0",
+  "name": "navigate_and_place",
+  "skill_version": 1,
+  "description": "Composite humanoid navigation followed by Dex3 tabletop pick-and-place",
+  "implementation": {
+    "kind": "composite_skill",
+    "path": "skill.json",
+    "schema_version": 1,
+    "sha256": "3394d64687eb20dc5c245563a296620215fc11ee8cb68df30a56b48f63407580"
+  },
+  "inputs": {
+    "goal_xy": {
+      "type": "pose_xy"
+    },
+    "object": {
+      "type": "binding",
+      "enum": [
+        "apple",
+        "banana",
+        "orange",
+        "can",
+        "carton"
+      ]
+    },
+    "destination": {
+      "type": "binding",
+      "enum": [
+        "tray",
+        "tray2"
+      ]
+    },
+    "finish_config": {
+      "type": "finish_config",
+      "allowed_modes": [
+        "hold",
+        "place_in_region"
+      ],
+      "default": {
+        "mode": "place_in_region",
+        "radius_m": 0.045,
+        "settle_s": 0.75
+      }
+    }
+  },
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "world",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "situation_contract": {
+    "reference_frame": "world",
+    "supported_finish_modes": [
+      "place_in_region",
+      "hold",
+      "reach_goal"
+    ],
+    "recovery_policy": "step_level_recovery"
+  },
+  "requirements": [
+    "MuJoCo",
+    "frozen ScaleBFM",
+    "registered child skill packages"
+  ],
+  "preconditions": [
+    "robot_ready",
+    "collision_free_start"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 150.0
+  },
+  "success_criterion": "composite_task_complete",
+  "declared_effects": [
+    "composite_goal_satisfied"
+  ],
+  "validation": {
+    "status": "experimental",
+    "evidence": []
+  }
+}
