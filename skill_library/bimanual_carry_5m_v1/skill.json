@@ -1,0 +1,8 @@
+{
+  "name": "bimanual_carry_5m_v1",
+  "version": 1,
+  "task_kind": "bimanual_carry_5m",
+  "min_travel_m": 5.0,
+  "walk_speed_m_s": 0.28,
+  "bimanual_squeeze_x_m": 0.135
+}

@@ -1,0 +1,723 @@
+{
+  "task": "Ordered sort carton and orange in japanese_modern",
+  "success": false,
+  "fall_detected": false,
+  "simulated_seconds": 27.999999999998714,
+  "max_prop_height_m": 0.8845261466417567,
+  "final_prop_position_m": [
+    5.103160729170203,
+    1.4136897252322445,
+    0.7199420153249053
+  ],
+  "hand_contact_seconds": 10.120000000000001,
+  "lifted_contact_seconds": 1.16,
+  "contact_parts": [
+    "right_hand_index_1_link",
+    "right_hand_middle_1_link",
+    "right_hand_thumb_2_link"
+  ],
+  "mean_wrist_tracking_error_m": 0.03645937226672061,
+  "final_wrist_tracking_error_m": 0.006636083723029529,
+  "initial_robot_root_m": [
+    5.16,
+    0.88,
+    0.76
+  ],
+  "initial_benchmark_prop_m": [
+    5.279761105666284,
+    1.3480737021845075,
+    0.7118922436360691
+  ],
+  "mean_manipulation_wrist_error_m": 0.03746790586553949,
+  "environment_contacts_above_1n": {
+    "navigation": {},
+    "manipulation": {
+      "world / env_pick_carton": {
+        "peak_force_n": 13.519072782354279,
+        "normal_impulse_ns": 21.244998819669426
+      },
+      "right_hand_middle_1_link / env_pick_carton": {
+        "peak_force_n": 10.109607661209168,
+        "normal_impulse_ns": 67.07527961603463
+      },
+      "right_hand_index_1_link / env_pick_carton": {
+        "peak_force_n": 5.413485213610697,
+        "normal_impulse_ns": 2.1146729876884636
+      },
+      "right_hand_thumb_2_link / env_pick_carton": {
+        "peak_force_n": 17.654808385956837,
+        "normal_impulse_ns": 77.89972948956952
+      }
+    }
+  },
+  "scene_fingerprint": "c88cd38cc2d5d2896d99da60947098ec2dd11324ccadcaa5c12cbcd0efb67924",
+  "benchmark_variant": "Catalog meshes on calibrated desk or screened workcell",
+  "object_weld_or_external_force": false,
+  "root_teleport_during_execution": false,
+  "controller": "Released 29-DoF BFM controls body; separate torque-limited Dex3 finger PD",
+  "task_space_servo": true,
+  "state_access": "Head RGB-D object and destination localization; simulator robot proprioception",
+  "settings": {
+    "device": "cuda",
+    "video": false,
+    "seconds": 28.0,
+    "root_y": 0.88,
+    "wrist_forward_offset": 0.11,
+    "wrist_height_offset": 0.06,
+    "wrist_lateral_offset": 0.0,
+    "root_x": 5.16,
+    "root_height": 0.76,
+    "block_x": 5.279763871191251,
+    "block_y": 1.3480664385899714,
+    "run_name": "trial",
+    "scene": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/scene.xml",
+    "navigate_first": false,
+    "navigation_speed": 0.12,
+    "slow_grasp": true,
+    "pose_servo": true,
+    "settled_root_height": 0.78,
+    "transfer": true,
+    "splats": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/scene.spz",
+    "warp_physics": false,
+    "transfer_program": "/home/lhy/Yixuan/AgenticHumanoid/results/coverage_evolution/v1_baseline/program.json",
+    "source_offset": [
+      0.0,
+      0.0
+    ],
+    "destination_offset": [
+      0.0,
+      0.0
+    ],
+    "hide_marker": null,
+    "empty_grasp": false,
+    "structured_task": null,
+    "knowledge": null,
+    "workcell": "/home/lhy/Yixuan/AgenticHumanoid/outputs/dex3_comparison_v2/scenes/japanese_modern/workcell.json",
+    "workcell_index": 0,
+    "checkpoint_dir": "checkpoints",
+    "diagnostic_reverse": false,
+    "family": "transfer",
+    "box_size": null,
+    "box_mass": 0.1,
+    "tabletop": "carton",
+    "tabletop_task": "ordered_sort",
+    "tabletop_objects": [
+      "carton",
+      "orange"
+    ],
+    "tabletop_preview": false,
+    "seed": 601,
+    "llm_config": "/home/lhy/Yixuan/AgenticHumanoid/humanoid_skill_lab/configs/llm.json",
+    "bashrc": false,
+    "vision_snapshot": "/home/lhy/.cache/huggingface/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203",
+    "output": "/home/lhy/Yixuan/AgenticHumanoid/results/coverage_evolution/v1_baseline/trials/horizon4_sort_japanese_modern_carton_orange_s601"
+  },
+  "limitations": [
+    "Exploratory scripted grasp, not a trained autonomous manipulation agent.",
+    "Scene dimensions and object physical properties are provisional."
+  ],
+  "assessment": {
+    "success": false,
+    "first_failed_gate": "release",
+    "pick_success": false,
+    "gate_times_s": {
+      "grasp": 13.9,
+      "lift": 16.48,
+      "carry": 18.78
+    },
+    "safe": true,
+    "peak_unintended_contact_n": 20.39052620942462,
+    "max_lift_m": 0.17263390280122537,
+    "final_xy_error_m": 0.06385476672118165
+  },
+  "physics": "MuJoCo CPU",
+  "destination_m": [
+    5.0865092474608335,
+    1.3520442923933143,
+    0.698
+  ],
+  "visual_observations": [
+    {
+      "time_s": 0.2,
+      "object": "carton",
+      "center_m": [
+        5.276088201368507,
+        1.3390484121161497,
+        0.712
+      ],
+      "yaw_rad": -0.01718846814468126,
+      "carton": [
+        5.276088201368507,
+        1.3390484121161497,
+        0.712
+      ]
+    },
+    {
+      "time_s": 0.2,
+      "destination": "tray",
+      "center_m": [
+        5.086120473048367,
+        1.3559227665364566,
+        0.698
+      ],
+      "tray": [
+        5.086120473048367,
+        1.3559227665364566,
+        0.698
+      ],
+      "carton": [
+        5.276088201368507,
+        1.3390484121161497,
+        0.712
+      ]
+    },
+    {
+      "time_s": 0.2,
+      "carton": [
+        5.276088201368507,
+        1.3390484121161497,
+        0.712
+      ],
+      "tray": [
+        5.086120473048367,
+        1.3559227665364566,
+        0.698
+      ]
+    },
+    {
+      "time_s": 0.9,
+      "carton": [
+        5.276088201368507,
+        1.3390484121161497,
+        0.712
+      ],
+      "tray": [
+        5.086120473048367,
+        1.3559227665364566,
+        0.698
+      ]
+    },
+    {
+      "time_s": 2.0,
+      "object": "carton",
+      "center_m": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "yaw_rad": 0.08715454698540741,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.086120473048367,
+        1.3559227665364566,
+        0.698
+      ]
+    },
+    {
+      "time_s": 2.0,
+      "destination": "tray",
+      "center_m": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ],
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ]
+    },
+    {
+      "time_s": 2.0,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    },
+    {
+      "time_s": 4.5,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    },
+    {
+      "time_s": 9.200000000000001,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    },
+    {
+      "time_s": 15.0,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    },
+    {
+      "time_s": 16.98,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    },
+    {
+      "time_s": 18.0,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    },
+    {
+      "time_s": 23.0,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    },
+    {
+      "time_s": 26.0,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    },
+    {
+      "time_s": 27.98,
+      "carton": [
+        5.277535045378123,
+        1.3381386013145002,
+        0.712
+      ],
+      "tray": [
+        5.0874889480154355,
+        1.3809512692612071,
+        0.698
+      ]
+    }
+  ],
+  "task_type": "ordered_sort",
+  "horizon": 4,
+  "scene_name": "japanese_modern",
+  "first_failed_gate": "perception",
+  "distractor_preserved": true,
+  "perception_backend": "local_qwen3_vl",
+  "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "cost": {
+    "wall_seconds": 32.64314517797902,
+    "simulated_seconds": 27.999999999998714,
+    "perception_calls": 4,
+    "perception_latency_seconds": 6.036937602912076
+  },
+  "support_height_m": 0.69,
+  "desk_collider_shift_m": null,
+  "camera_frames": [
+    {
+      "time_s": 0.2000000000000001,
+      "rgb": "head_0010.png",
+      "depth": "head_0010_depth_m.npy",
+      "position_m": [
+        5.14989640943528,
+        1.0133234362512822,
+        1.2460803658260216
+      ],
+      "rotation": [
+        0.9989277513552834,
+        -0.010513646680397677,
+        -0.04508670320346798,
+        -0.01978379219745332,
+        0.7835338702668597,
+        -0.6210340374817832,
+        0.04185629150517078,
+        0.6212601205438159,
+        0.7824857273352137
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 0.9000000000000007,
+      "rgb": "head_0045.png",
+      "depth": "head_0045_depth_m.npy",
+      "position_m": [
+        5.1545931667041955,
+        1.038889532431284,
+        1.2582808825578393
+      ],
+      "rotation": [
+        0.9975801873453575,
+        0.014533937454849325,
+        -0.06798922324941538,
+        -0.053115481123316835,
+        0.7903103370991946,
+        -0.6104001283905456,
+        0.04486106865689772,
+        0.6125343547395643,
+        0.7891699112249183
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 1.9999999999999793,
+      "rgb": "head_0100.png",
+      "depth": "head_0100_depth_m.npy",
+      "position_m": [
+        5.153609685717107,
+        1.0139350852989324,
+        1.2629646685294005
+      ],
+      "rotation": [
+        0.9972869899145217,
+        0.02189508606992067,
+        -0.07027990433418672,
+        -0.061684599008691415,
+        0.7695823948152706,
+        -0.635561128323255,
+        0.04017051147755799,
+        0.6381720322893998,
+        0.7688450996210144
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 4.499999999999926,
+      "rgb": "head_0225.png",
+      "depth": "head_0225_depth_m.npy",
+      "position_m": [
+        5.163252894707709,
+        0.9171306340860446,
+        1.2724564891731733
+      ],
+      "rotation": [
+        0.999789557707991,
+        -0.004749998270879435,
+        0.019956898919593,
+        0.01808316498454617,
+        0.6634367599969103,
+        -0.7480138131271002,
+        -0.009687076039852957,
+        0.748217283281554,
+        0.6633830398469419
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 9.200000000000038,
+      "rgb": "head_0460.png",
+      "depth": "head_0460_depth_m.npy",
+      "position_m": [
+        5.141686968137606,
+        0.977963419712442,
+        1.2618115966630756
+      ],
+      "rotation": [
+        0.976988131820484,
+        -0.147992271627403,
+        0.15359843039718646,
+        0.21284537595763078,
+        0.7231161298401072,
+        -0.657114836766389,
+        -0.013821585125200542,
+        0.6746861124283086,
+        0.7379753474751041
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 15.000000000000945,
+      "rgb": "head_0750.png",
+      "depth": "head_0750_depth_m.npy",
+      "position_m": [
+        5.12840136747343,
+        1.0662217603721489,
+        1.2343129320187787
+      ],
+      "rotation": [
+        0.9667188867396611,
+        -0.20356776877506796,
+        0.1549669562738048,
+        0.25428697847359544,
+        0.8311869597766495,
+        -0.4944354057670389,
+        -0.028155400895673338,
+        0.517386124101901,
+        0.855288765264231
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 16.980000000000906,
+      "rgb": "head_0849.png",
+      "depth": "head_0849_depth_m.npy",
+      "position_m": [
+        5.130063435045652,
+        0.9669956469922317,
+        1.2705427037140584
+      ],
+      "rotation": [
+        0.9807967316680967,
+        -0.1465774718559456,
+        0.12865774711808917,
+        0.19459791848992625,
+        0.6914519018776089,
+        -0.6957197118877892,
+        0.013016192552767786,
+        0.7073961493633959,
+        0.70669743638793
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 18.000000000000703,
+      "rgb": "head_0900.png",
+      "depth": "head_0900_depth_m.npy",
+      "position_m": [
+        5.131831516640091,
+        0.9579934748810046,
+        1.267874359764281
+      ],
+      "rotation": [
+        0.974359435011854,
+        -0.17479918472558018,
+        0.14166487363722643,
+        0.2234615830308159,
+        0.6783754801467583,
+        -0.6999083003115586,
+        0.026241423603543666,
+        0.7136189129745131,
+        0.7000424520929655
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 22.99999999999971,
+      "rgb": "head_1150.png",
+      "depth": "head_1150_depth_m.npy",
+      "position_m": [
+        5.0385519739879445,
+        1.0974511300131369,
+        1.1672990591824624
+      ],
+      "rotation": [
+        0.9170004875420766,
+        -0.3974600561924404,
+        0.033698806790428276,
+        0.3883688411399392,
+        0.8703585780032757,
+        -0.3027302246683327,
+        0.09099312654930122,
+        0.2906913301555804,
+        0.9524803417883042
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 25.999999999999112,
+      "rgb": "head_1300.png",
+      "depth": "head_1300_depth_m.npy",
+      "position_m": [
+        5.039603785517033,
+        1.0547720689702793,
+        1.2232827439318739
+      ],
+      "rotation": [
+        0.9258548909483024,
+        -0.3711485520765332,
+        0.0710033323062947,
+        0.3564903074871508,
+        0.7955718907518837,
+        -0.48987756359440227,
+        0.12532909309023912,
+        0.4788675379861992,
+        0.8688949876067951
+      ],
+      "fovy_deg": 75.0
+    },
+    {
+      "time_s": 27.979999999998718,
+      "rgb": "head_1399.png",
+      "depth": "head_1399_depth_m.npy",
+      "position_m": [
+        5.0450742807712246,
+        1.0501212170945762,
+        1.225078296694966
+      ],
+      "rotation": [
+        0.9305347708499699,
+        -0.3587303751645585,
+        0.07360406356643154,
+        0.34591745653073747,
+        0.7950816115087463,
+        -0.4981830429751325,
+        0.12019215243309994,
+        0.4890375741954318,
+        0.8639421841295564
+      ],
+      "fovy_deg": 75.0
+    }
+  ],
+  "rgb_source": "Registered Gaussian room, realistically shaded G1 and textured dynamic assets",
+  "depth_source": "Mesh",
+  "camera": "head_rgbd",
+  "splat_sha256": "f4bd3f1b88245a48cb9b1fd9e8017222c53b952de28e7990951d7314dc6b3090",
+  "assets": {
+    "carton": {
+      "dimensions": [
+        0.066,
+        0.05,
+        0.044
+      ],
+      "mass": 0.12,
+      "color": [
+        0.16,
+        0.68,
+        0.28
+      ],
+      "profile": "rectangular tea carton",
+      "forward_offset": 0.115,
+      "height_offset": 0.065,
+      "align_to_major_axis": false,
+      "friction": [
+        0.75,
+        0.005,
+        0.0001
+      ],
+      "label": "green rectangular box",
+      "mesh_sha256": "93e6c976ca7768802f361efc1324e7039a2fc0948aedd26e430ad15ee5ad00ef",
+      "texture_sha256": "03cbc18f828fc750c6db36a020cc63e017e33ce20a371a3d75cd4dd62b12569d",
+      "provenance": "Procedural metric object geometry and texture"
+    },
+    "orange": {
+      "dimensions": [
+        0.074,
+        0.074,
+        0.072
+      ],
+      "mass": 0.15,
+      "color": [
+        0.94,
+        0.45,
+        0.06
+      ],
+      "profile": "spherical citrus fruit",
+      "forward_offset": 0.105,
+      "height_offset": 0.06,
+      "align_to_major_axis": false,
+      "friction": [
+        0.75,
+        0.005,
+        0.0001
+      ],
+      "label": "orange fruit",
+      "mesh_sha256": "ad68149d09eecb0649be39aeb4122a060047d8df4a5aa5d6e9eae0ccc8f6183b",
+      "texture_sha256": "f569c6e98ec3ec0794d9bcc82b3b76b87fa1f58b08d1966cda6fa2a63dc5535b",
+      "provenance": "Procedural metric object geometry and texture"
+    }
+  },
+  "object_assessments": {
+    "carton": {
+      "success": false,
+      "first_failed_gate": "release",
+      "pick_success": false,
+      "gate_times_s": {
+        "grasp": 13.9,
+        "lift": 16.48,
+        "carry": 18.78
+      },
+      "safe": true,
+      "peak_unintended_contact_n": 20.39052620942462,
+      "max_lift_m": 0.17263390280122537,
+      "final_xy_error_m": 0.06385476672118165
+    },
+    "orange": {
+      "success": false,
+      "first_failed_gate": "grasp",
+      "pick_success": false,
+      "gate_times_s": {},
+      "safe": true,
+      "peak_unintended_contact_n": 20.39052620942462,
+      "max_lift_m": 0.0,
+      "final_xy_error_m": 0.19591758971287834
+    }
+  },
+  "actions": {
+    "pick": {
+      "skill": "pick",
+      "version": 1,
+      "parameters": {
+        "forward_offset_m": 0.11,
+        "height_offset_m": 0.06,
+        "lateral_offset_m": 0.0,
+        "lift_m": 0.18
+      },
+      "sha256": "2d6e01f4b478d84642b596be19c5d5c0f36eeafe92eb1dbbd2609077c6637f5f"
+    },
+    "place": {
+      "skill": "place",
+      "version": 1,
+      "parameters": {
+        "release_clearance_m": 0.027,
+        "lateral_adjustment_m": 0.0,
+        "carry_seconds": 3.0
+      },
+      "sha256": "cbfb8479d9ec213126bed0e0f146d26641b16800dc16da34a7d04da46c63120f"
+    }
+  }
+}

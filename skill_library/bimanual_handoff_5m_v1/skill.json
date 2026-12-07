@@ -1,0 +1,7 @@
+{
+  "name": "bimanual_handoff_5m_v1",
+  "version": 1,
+  "task_kind": "bimanual_handoff_5m",
+  "min_travel_m": 5.0,
+  "walk_speed_m_s": 0.32
+}

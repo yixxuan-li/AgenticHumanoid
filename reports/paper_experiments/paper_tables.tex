@@ -1,0 +1,71 @@
+% Auto-generated from verified physical experiment logs in reports/paper_experiments/all_experiments_master.json
+% Requires \usepackage{booktabs} and \usepackage{multirow}
+
+% ===========================================================================
+% Table 1: Frozen Held-Out System Version Evolution (v1 -> v2 -> v3)
+% ===========================================================================
+\begin{table*}[t]
+\centering
+\caption{Frozen held-out evaluation across 30 trials per version (27 positive tasks across 5 realistic textured objects, 3 horizons H1/H2/H4, and 4 reconstructed 3D scenes + 3 negative safety controls). All rollouts use MuJoCo Warp Gaussian-splat RGB-D and frozen ScaleBFM with zero welds.}
+\label{tab:version_evolution}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{System Version} & \textbf{H1 Pick (Office)} & \textbf{Unseen Homes (H2)} & \textbf{H2 Pick-Place} & \textbf{H4 Ordered Sort} & \textbf{Overall Tasks} & \textbf{Neg. Controls} & \textbf{Safe} \\
+\midrule
+v1 Baseline (Uniform) & 8/10 (80.0\%) & 7/8 (87.5\%) & 0/6 (0.0\%) & 0/3 (0.0\%) & 15/27 (55.6\%) & 3/3 & 29/30 \\
+\textbf{v2 Promoted (Per-Obj + Retry)} & 10/10 (100.0\%) & 7/8 (87.5\%) & 3/6 (50.0\%) & 2/3 (66.7\%) & 22/27 (81.5\%) & 3/3 & 30/30 \\
+v3 Candidate (Demo-Guided) & 9/10 (90.0\%) & 7/8 (87.5\%) & 4/6 (66.7\%) & 1/3 (33.3\%) & 21/27 (77.8\%) & 3/3 & 30/30 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ===========================================================================
+% Table 2: Robot Skill Protocol v2.0 Situation Robustness & Multi-Skill Audit
+% ===========================================================================
+\begin{table}[t]
+\centering
+\caption{Physical MuJoCo Warp stress-test of Robot Skill Protocol v2.0 across situation variations (object/base pose shifts, finish-mode switching, out-of-envelope refusal) and pluggable skill adapters (navigation and composite nav+manipulation).}
+\label{tab:protocol_v2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Test Category} & \textbf{Scenario / Skill Adapter} & \textbf{Pass} & \textbf{Outcome / Notes} \\
+\midrule
+\texttt{dex3\_tabletop\_v2} & start\_nominal & \checkmark & success (criterion\_satisfied, 33.2s) \\
+\texttt{dex3\_tabletop\_v2} & start\_shift\_xy\_plus5cm & \checkmark & success (criterion\_satisfied, 33.5s) \\
+\texttt{dex3\_tabletop\_v2} & start\_shift\_yaw\_plus0.10 & $\times$ & failure (stabilize, 33.0s) \\
+\texttt{dex3\_tabletop\_v2} & start\_shift\_yaw\_minus0.10 & $\times$ & failure (placement, 3.5s) \\
+\texttt{dex3\_tabletop\_v2} & start\_out\_of\_envelope\_guard & $\times$ & situation\_out\_of\_envelope (start\_xy\_offset\_exceeded:0.400>0.12, 0.0s) \\
+\texttt{dex3\_tabletop\_v2} & obj\_shift\_plus4cm & \checkmark & success (criterion\_satisfied, 33.0s) \\
+\texttt{dex3\_tabletop\_v2} & obj\_shift\_minus4cm & \checkmark & success (criterion\_satisfied, 32.9s) \\
+\texttt{dex3\_tabletop\_v2} & obj\_shift\_forward3cm & \checkmark & success (criterion\_satisfied, 33.0s) \\
+\texttt{dex3\_tabletop\_v2} & finish\_mode\_hold\_h1 & \checkmark & success (criterion\_satisfied, 23.6s) \\
+\texttt{dex3\_tabletop\_v2} & finish\_mode\_place\_h2 & \checkmark & success (criterion\_satisfied, 32.7s) \\
+\texttt{navigate\_corridor\_v1} & skill\_family\_navigation & \checkmark & success (criterion\_satisfied, 29.2s) \\
+\texttt{navigate\_and\_place\_v1} & skill\_family\_composite\_nav\_place & \checkmark & success (criterion\_satisfied, 61.6s) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ===========================================================================
+% Table 3: Long-Horizon Whole-Body Mobile Manipulation (>= 5.0 m)
+% ===========================================================================
+\begin{table*}[t]
+\centering
+\caption{Long-horizon whole-body mobile manipulation ($\ge 5.0$\,m travel) in reconstructed 3D homes (\texttt{coastal}, \texttt{urban}) with Unitree G1 + dual Dex3-1 hands and frozen ScaleBFM VR-3 (zero welds, zero falls across all 6/6 verified episodes).}
+\label{tab:mobile_wholebody}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Task Family} & \textbf{Scene} & \textbf{Robot Travel} & \textbf{Obj. Travel} & \textbf{Contact / Whole-Body Milestone} & \textbf{Drop Err.} & \textbf{Falls} & \textbf{Success} \\
+\midrule
+Ground Pick \& Deliver & \texttt{coastal} & 5.63\,m & 5.51\,m & Squat 0.31\,m, 1078/1078 hold & 2.0\,cm & 0 & \checkmark \\
+Ground Pick \& Deliver & \texttt{urban} & 5.54\,m & 5.50\,m & Squat 0.31\,m, 991/991 hold & 17.3\,cm & 0 & \checkmark \\
+Bimanual Carry & \texttt{coastal} & 5.59\,m & 5.87\,m & 0.30\,kg crate, 1078/1078 bilateral & 14.9\,cm & 0 & \checkmark \\
+Bimanual Carry & \texttt{urban} & 5.49\,m & 5.82\,m & 0.30\,kg crate, 991/991 bilateral & 8.4\,cm & 0 & \checkmark \\
+Mobile Bimanual Handoff & \texttt{coastal} & 5.59\,m & 0.26\,m & 173 overlap, 212 L-only & 5.6\,cm & 0 & \checkmark \\
+Mobile Bimanual Handoff & \texttt{urban} & 5.49\,m & 0.21\,m & 183 overlap, 231 L-only & 5.9\,cm & 0 & \checkmark \\
+\bottomrule
+\end{tabular}}
+\end{table*}

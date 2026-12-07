@@ -1,0 +1,20 @@
+{
+  "name": "navigate_and_place",
+  "version": 1,
+  "steps": [
+    {
+      "package": "../navigate_corridor_v1",
+      "input_map": {
+        "goal_xy": "$goal_xy"
+      }
+    },
+    {
+      "package": "../dex3_tabletop_v2",
+      "input_map": {
+        "object": "$object",
+        "destination": "$destination",
+        "finish_config": "$finish_config"
+      }
+    }
+  ]
+}

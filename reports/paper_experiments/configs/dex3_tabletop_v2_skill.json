@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "pick": {
+    "forward_offset_m": 0.11,
+    "height_offset_m": 0.06,
+    "lateral_offset_m": 0.0,
+    "lift_m": 0.18,
+    "surface_bias_scale": 0.0,
+    "contact_retry": {
+      "setback_delta_m": 0.02,
+      "height_delta_m": -0.01
+    },
+    "object_overrides": {
+      "apple": {
+        "forward_offset_m": 0.095,
+        "height_offset_m": 0.06
+      },
+      "banana": {
+        "forward_offset_m": 0.14,
+        "height_offset_m": 0.06
+      },
+      "orange": {
+        "forward_offset_m": 0.105,
+        "height_offset_m": 0.06
+      },
+      "can": {
+        "forward_offset_m": 0.115,
+        "height_offset_m": 0.065
+      },
+      "carton": {
+        "forward_offset_m": 0.115,
+        "height_offset_m": 0.065
+      }
+    }
+  },
+  "place": {
+    "release_clearance_m": 0.025,
+    "lateral_adjustment_m": 0.0,
+    "carry_seconds": 3.0
+  }
+}

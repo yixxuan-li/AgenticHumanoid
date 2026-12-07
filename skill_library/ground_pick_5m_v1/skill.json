@@ -1,0 +1,9 @@
+{
+  "name": "ground_pick_5m_v1",
+  "version": 1,
+  "task_kind": "ground_pick_5m",
+  "min_travel_m": 5.0,
+  "walk_speed_m_s": 0.28,
+  "crouch_pelvis_z_m": 0.35,
+  "bimanual_squeeze_x_m": 0.125
+}

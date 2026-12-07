@@ -1,0 +1,142 @@
+{
+  "protocol_version": "2.0",
+  "name": "ground_pick_5m_v1",
+  "skill_version": 1,
+  "description": "Whole-body squat (0.312 m pelvis) to pick floor crate from ground (z=0), stand upright, walk >=5.5 m, and squat to deliver on floor drop pad.",
+  "implementation": {
+    "kind": "wholebody_mobile_skill",
+    "path": "skill.json",
+    "schema_version": 1,
+    "sha256": "f4091bc989db8b202d0c5f7d120681e458151b418f67a964e0fbcfd814b16651"
+  },
+  "inputs": {
+    "scene": {
+      "type": "string",
+      "enum": [
+        "coastal",
+        "urban"
+      ],
+      "default": "coastal"
+    },
+    "finish_config": {
+      "type": "finish_config",
+      "allowed_modes": [
+        "deliver_5m",
+        "handoff_and_place_5m"
+      ],
+      "default": {
+        "mode": "deliver_5m",
+        "min_travel_m": 5.0
+      }
+    }
+  },
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "world",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "situation_contract": {
+    "reference_frame": "world",
+    "supported_finish_modes": [
+      "deliver_5m",
+      "handoff_and_place_5m"
+    ],
+    "recovery_policy": "integral_wholebody_servo"
+  },
+  "requirements": [
+    "MuJoCo",
+    "frozen ScaleBFM VR-3",
+    "Unitree G1 29-DOF + dual Dex3-1 hands",
+    "collision-free >=5m corridor"
+  ],
+  "preconditions": [
+    "robot_ready",
+    "collision_free_corridor_ge_5m({scene})"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 120.0
+  },
+  "success_criterion": "wholebody_mobile_{finish_config}",
+  "declared_effects": [
+    "robot_traveled_ge_5m",
+    "completed(ground_pick_5m)"
+  ],
+  "validation": {
+    "scenes_verified": [
+      "coastal",
+      "urban"
+    ],
+    "pass_rate": "2/2 (100%)",
+    "coastal": {
+      "task_kind": "ground_pick_5m",
+      "scene": "coastal",
+      "success": true,
+      "first_failed_gate": null,
+      "gates": {
+        "no_fall": true,
+        "robot_travel_ge_5m": true,
+        "object_travel_ge_5m": true,
+        "destination_xy_ok": true,
+        "crouch_reached": true,
+        "stood_back_up": true,
+        "right_grasp_contact": true,
+        "held_during_walk": true
+      },
+      "planned_path_length_m": 6.032,
+      "robot_travel_m": 5.635,
+      "object_travel_m": 5.506,
+      "destination_xy_err_m": 0.02,
+      "fall_detected": false,
+      "min_pelvis_z_m": 0.312,
+      "max_pelvis_z_after_crouch_m": 0.799,
+      "max_obj_z_m": 0.839,
+      "min_obj_z_during_walk_m": 0.795,
+      "right_contact_frames": 1522,
+      "left_contact_frames": 1729,
+      "bilateral_contact_frames": 1495,
+      "bilateral_walk_frames": 1078,
+      "walk_total_frames": 1078,
+      "left_only_airborne_frames": 0,
+      "dest_contact_frames": 158,
+      "simulated_seconds": 44.54,
+      "wall_seconds": 54.3
+    },
+    "urban": {
+      "task_kind": "ground_pick_5m",
+      "scene": "urban",
+      "success": true,
+      "first_failed_gate": null,
+      "gates": {
+        "no_fall": true,
+        "robot_travel_ge_5m": true,
+        "object_travel_ge_5m": true,
+        "destination_xy_ok": true,
+        "crouch_reached": true,
+        "stood_back_up": true,
+        "right_grasp_contact": true,
+        "held_during_walk": true
+      },
+      "planned_path_length_m": 5.546,
+      "robot_travel_m": 5.537,
+      "object_travel_m": 5.502,
+      "destination_xy_err_m": 0.173,
+      "fall_detected": false,
+      "min_pelvis_z_m": 0.312,
+      "max_pelvis_z_after_crouch_m": 0.8,
+      "max_obj_z_m": 0.835,
+      "min_obj_z_during_walk_m": 0.797,
+      "right_contact_frames": 1509,
+      "left_contact_frames": 1634,
+      "bilateral_contact_frames": 1479,
+      "bilateral_walk_frames": 991,
+      "walk_total_frames": 991,
+      "left_only_airborne_frames": 0,
+      "dest_contact_frames": 157,
+      "simulated_seconds": 42.8,
+      "wall_seconds": 52.06
+    }
+  }
+}

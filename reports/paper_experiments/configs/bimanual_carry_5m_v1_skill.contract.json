@@ -1,0 +1,140 @@
+{
+  "protocol_version": "2.0",
+  "name": "bimanual_carry_5m_v1",
+  "skill_version": 1,
+  "description": "Bimanual two-handed inward-palm lift of a 0.22 m wide, 0.30 kg crate, 90-deg turn, >=5.5 m bilateral walk carry, 90-deg turn, and placement on destination table.",
+  "implementation": {
+    "kind": "wholebody_mobile_skill",
+    "path": "skill.json",
+    "schema_version": 1,
+    "sha256": "29bf3666e06bcbd4a658440f750881ad60d38f1737792dc342fb373d04e391f1"
+  },
+  "inputs": {
+    "scene": {
+      "type": "string",
+      "enum": [
+        "coastal",
+        "urban"
+      ],
+      "default": "coastal"
+    },
+    "finish_config": {
+      "type": "finish_config",
+      "allowed_modes": [
+        "deliver_5m",
+        "handoff_and_place_5m"
+      ],
+      "default": {
+        "mode": "deliver_5m",
+        "min_travel_m": 5.0
+      }
+    }
+  },
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "world",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "situation_contract": {
+    "reference_frame": "world",
+    "supported_finish_modes": [
+      "deliver_5m",
+      "handoff_and_place_5m"
+    ],
+    "recovery_policy": "integral_wholebody_servo"
+  },
+  "requirements": [
+    "MuJoCo",
+    "frozen ScaleBFM VR-3",
+    "Unitree G1 29-DOF + dual Dex3-1 hands",
+    "collision-free >=5m corridor"
+  ],
+  "preconditions": [
+    "robot_ready",
+    "collision_free_corridor_ge_5m({scene})"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 120.0
+  },
+  "success_criterion": "wholebody_mobile_{finish_config}",
+  "declared_effects": [
+    "robot_traveled_ge_5m",
+    "completed(bimanual_carry_5m)"
+  ],
+  "validation": {
+    "scenes_verified": [
+      "coastal",
+      "urban"
+    ],
+    "pass_rate": "2/2 (100%)",
+    "coastal": {
+      "task_kind": "bimanual_carry_5m",
+      "scene": "coastal",
+      "success": true,
+      "first_failed_gate": null,
+      "gates": {
+        "no_fall": true,
+        "robot_travel_ge_5m": true,
+        "object_travel_ge_5m": true,
+        "destination_xy_ok": true,
+        "bilateral_grasp_contact": true,
+        "bimanual_walk_contact": true,
+        "held_during_walk": true
+      },
+      "planned_path_length_m": 6.032,
+      "robot_travel_m": 5.595,
+      "object_travel_m": 5.872,
+      "destination_xy_err_m": 0.149,
+      "fall_detected": false,
+      "min_pelvis_z_m": 0.687,
+      "max_pelvis_z_after_crouch_m": 0.813,
+      "max_obj_z_m": 0.937,
+      "min_obj_z_during_walk_m": 0.798,
+      "right_contact_frames": 1648,
+      "left_contact_frames": 1909,
+      "bilateral_contact_frames": 1645,
+      "bilateral_walk_frames": 1078,
+      "walk_total_frames": 1078,
+      "left_only_airborne_frames": 0,
+      "dest_contact_frames": 355,
+      "simulated_seconds": 44.14,
+      "wall_seconds": 54.11
+    },
+    "urban": {
+      "task_kind": "bimanual_carry_5m",
+      "scene": "urban",
+      "success": true,
+      "first_failed_gate": null,
+      "gates": {
+        "no_fall": true,
+        "robot_travel_ge_5m": true,
+        "object_travel_ge_5m": true,
+        "destination_xy_ok": true,
+        "bilateral_grasp_contact": true,
+        "bimanual_walk_contact": true,
+        "held_during_walk": true
+      },
+      "planned_path_length_m": 5.546,
+      "robot_travel_m": 5.492,
+      "object_travel_m": 5.823,
+      "destination_xy_err_m": 0.084,
+      "fall_detected": false,
+      "min_pelvis_z_m": 0.687,
+      "max_pelvis_z_after_crouch_m": 0.775,
+      "max_obj_z_m": 0.939,
+      "min_obj_z_during_walk_m": 0.849,
+      "right_contact_frames": 1680,
+      "left_contact_frames": 1673,
+      "bilateral_contact_frames": 1668,
+      "bilateral_walk_frames": 991,
+      "walk_total_frames": 991,
+      "left_only_airborne_frames": 0,
+      "dest_contact_frames": 253,
+      "simulated_seconds": 42.4,
+      "wall_seconds": 51.7
+    }
+  }
+}

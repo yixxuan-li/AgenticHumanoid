@@ -390,11 +390,50 @@ def _execute_composite_skill(ctx, contract: dict, program: dict, inputs: dict, m
     )
 
 
+def _validate_wholebody_mobile_payload(program: dict, contract: dict) -> dict:
+    required = {"name", "version", "task_kind", "min_travel_m", "walk_speed_m_s"}
+    if not isinstance(program, dict) or not required <= set(program):
+        raise ValueError("Whole-body mobile skill payload missing required fields")
+    if program["task_kind"] not in {"ground_pick_5m", "bimanual_carry_5m", "bimanual_handoff_5m"}:
+        raise ValueError(f"Unsupported wholebody_mobile task_kind: {program['task_kind']!r}")
+    if not _is_finite_number(program["min_travel_m"]) or program["min_travel_m"] < 5.0:
+        raise ValueError("Whole-body mobile skill requires min_travel_m >= 5.0")
+    if not _is_finite_number(program["walk_speed_m_s"]) or not 0.10 <= program["walk_speed_m_s"] <= 0.60:
+        raise ValueError("Whole-body mobile walk_speed_m_s must be in [0.10, 0.60]")
+    return program
+
+
+def _execute_wholebody_mobile_skill(ctx, contract: dict, program: dict, inputs: dict, make_result):
+    started = ctx.now()
+    events = [
+        {
+            "event": "wholebody_mobile_start",
+            "time_s": started,
+            "task_kind": program["task_kind"],
+            "inputs": dict(inputs),
+        }
+    ]
+    if not hasattr(ctx, "execute_wholebody_mobile"):
+        return make_result("failure", "host_missing_wholebody_mobile_executor", events=events)
+    outcome = ctx.execute_wholebody_mobile(program, inputs)
+    events.append({"event": "wholebody_mobile_end", "time_s": ctx.now(), "outcome": outcome})
+    if outcome != "completed":
+        return make_result("failure", str(outcome), events=events)
+    assessment = _assess_with_finish(ctx, contract["success_criterion"], inputs)
+    return make_result(
+        "success" if assessment.success == Truth.TRUE else "failure",
+        "criterion_satisfied" if assessment.success == Truth.TRUE else "success_not_established",
+        assessment=assessment,
+        events=events,
+    )
+
+
 def register_builtin_adapters() -> None:
     register_adapter(SkillAdapter("stage_program", _validate_stage_payload, _execute_stage_program))
     register_adapter(SkillAdapter("navigation_skill", _validate_navigation_payload, _execute_navigation_skill))
     register_adapter(SkillAdapter("dex3_manipulation_skill", _validate_dex3_payload, _execute_dex3_manipulation_skill))
     register_adapter(SkillAdapter("composite_skill", _validate_composite_payload, _execute_composite_skill))
+    register_adapter(SkillAdapter("wholebody_mobile_skill", _validate_wholebody_mobile_payload, _execute_wholebody_mobile_skill))
 
 
 register_builtin_adapters()
@@ -529,5 +568,49 @@ def composite_contract(
         "execution": {"entrypoint": "humanoid_skill_lab.skills.protocol:run", "timeout_s": float(timeout_s)},
         "success_criterion": "composite_task_complete",
         "declared_effects": ["composite_goal_satisfied"],
+        "validation": validation,
+    }
+
+
+def wholebody_mobile_contract(
+    program: dict,
+    *,
+    name: str,
+    description: str,
+    validation: dict,
+    allowed_scenes: tuple[str, ...] = ("coastal", "urban"),
+    timeout_s: float = 120.0,
+) -> dict:
+    checked = _validate_wholebody_mobile_payload(program, {})
+    return {
+        "protocol_version": "2.0",
+        "name": name,
+        "skill_version": int(checked["version"]),
+        "description": description,
+        "implementation": {
+            "kind": "wholebody_mobile_skill",
+            "path": "skill.json",
+            "schema_version": 1,
+            "sha256": canonical_hash(checked),
+        },
+        "inputs": {
+            "scene": {"type": "string", "enum": list(allowed_scenes), "default": allowed_scenes[0]},
+            "finish_config": {
+                "type": "finish_config",
+                "allowed_modes": ["deliver_5m", "handoff_and_place_5m"],
+                "default": {"mode": "deliver_5m", "min_travel_m": float(checked["min_travel_m"])},
+            },
+        },
+        "coordinates": {"pose_frame": "world", "offset_frame": "world", "length": "m", "time": "s", "quaternion": "wxyz"},
+        "situation_contract": {
+            "reference_frame": "world",
+            "supported_finish_modes": ["deliver_5m", "handoff_and_place_5m"],
+            "recovery_policy": "integral_wholebody_servo",
+        },
+        "requirements": ["MuJoCo", "frozen ScaleBFM VR-3", "Unitree G1 29-DOF + dual Dex3-1 hands", "collision-free >=5m corridor"],
+        "preconditions": ["robot_ready", "collision_free_corridor_ge_5m({scene})"],
+        "execution": {"entrypoint": "humanoid_skill_lab.skills.protocol:run", "timeout_s": float(timeout_s)},
+        "success_criterion": "wholebody_mobile_{finish_config}",
+        "declared_effects": ["robot_traveled_ge_5m", f"completed({checked['task_kind']})"],
         "validation": validation,
     }

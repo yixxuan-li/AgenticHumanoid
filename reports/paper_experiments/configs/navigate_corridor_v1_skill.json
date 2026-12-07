@@ -1,0 +1,8 @@
+{
+  "name": "navigate_corridor",
+  "version": 1,
+  "planner": "astar_grid",
+  "max_speed_m_s": 0.22,
+  "goal_tolerance_m": 0.15,
+  "clearance_radius_m": 0.32
+}

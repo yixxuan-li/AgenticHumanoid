@@ -1,0 +1,409 @@
+{
+  "round": 2,
+  "selected_name": "v3_cand_a_demo_guided_com_grasp_and_center_place",
+  "selected_program": {
+    "version": 3,
+    "pick": {
+      "forward_offset_m": 0.11,
+      "height_offset_m": 0.058,
+      "lateral_offset_m": 0.0,
+      "lift_m": 0.18,
+      "surface_bias_scale": 0.0,
+      "contact_retry": {
+        "setback_delta_m": 0.02,
+        "height_delta_m": -0.01
+      },
+      "object_overrides": {
+        "apple": {
+          "forward_offset_m": 0.095,
+          "height_offset_m": 0.058
+        },
+        "banana": {
+          "forward_offset_m": 0.14,
+          "height_offset_m": 0.058
+        },
+        "orange": {
+          "forward_offset_m": 0.108,
+          "height_offset_m": 0.056
+        },
+        "can": {
+          "forward_offset_m": 0.115,
+          "height_offset_m": 0.048
+        },
+        "carton": {
+          "forward_offset_m": 0.115,
+          "height_offset_m": 0.062
+        }
+      }
+    },
+    "place": {
+      "release_clearance_m": 0.025,
+      "lateral_adjustment_m": -0.008,
+      "forward_adjustment_m": 0.0,
+      "carry_seconds": 3.2
+    }
+  },
+  "dev_passed": 3,
+  "dev_total": 4,
+  "cost": {
+    "proposal_calls": 2,
+    "proposal_latency_seconds": 1.9218344079563394,
+    "demo_cue_extraction_seconds": 6.645098497043364,
+    "demonstrations_used": 2,
+    "dev_episodes": 8,
+    "dev_wall_seconds": 253.90364041598514,
+    "dev_simulated_seconds": 223.39999999998983,
+    "dev_perception_calls": 20,
+    "dev_perception_latency_seconds": 34.97712095314637
+  },
+  "candidates_tested": [
+    {
+      "name": "v3_cand_a_demo_guided_com_grasp_and_center_place",
+      "program": {
+        "version": 3,
+        "pick": {
+          "forward_offset_m": 0.11,
+          "height_offset_m": 0.058,
+          "lateral_offset_m": 0.0,
+          "lift_m": 0.18,
+          "surface_bias_scale": 0.0,
+          "contact_retry": {
+            "setback_delta_m": 0.02,
+            "height_delta_m": -0.01
+          },
+          "object_overrides": {
+            "apple": {
+              "forward_offset_m": 0.095,
+              "height_offset_m": 0.058
+            },
+            "banana": {
+              "forward_offset_m": 0.14,
+              "height_offset_m": 0.058
+            },
+            "orange": {
+              "forward_offset_m": 0.108,
+              "height_offset_m": 0.056
+            },
+            "can": {
+              "forward_offset_m": 0.115,
+              "height_offset_m": 0.048
+            },
+            "carton": {
+              "forward_offset_m": 0.115,
+              "height_offset_m": 0.062
+            }
+          }
+        },
+        "place": {
+          "release_clearance_m": 0.025,
+          "lateral_adjustment_m": -0.008,
+          "forward_adjustment_m": 0.0,
+          "carry_seconds": 3.2
+        }
+      },
+      "passed": 3,
+      "total": 4,
+      "safe_all": true,
+      "wall_seconds": 118.25994646002073,
+      "simulated_seconds": 111.39999999999498,
+      "perception_calls": 10,
+      "perception_latency_seconds": 17.497450330876745,
+      "trials": [
+        {
+          "id": "dev_pick_banana_s101",
+          "cohort": "dev",
+          "scene": "office",
+          "task_type": "pick",
+          "horizon": 1,
+          "objects": [
+            "banana",
+            "apple"
+          ],
+          "seed": 101,
+          "control": null,
+          "returncode": 0,
+          "success": true,
+          "control_passed": null,
+          "fall": false,
+          "safe": true,
+          "first_failed_gate": null,
+          "distractor_preserved": true,
+          "retries": 0,
+          "wall_seconds": 21.7702170079574,
+          "simulated_seconds": 19.000000000000504,
+          "perception_calls": 1,
+          "perception_latency_seconds": 2.851410184055567,
+          "perception_backend": "local_qwen3_vl",
+          "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "metrics_path": "results/coverage_evolution/round2_demo_guided_explore/v3_cand_a_demo_guided_com_grasp_and_center_place/trials/dev_pick_banana_s101/metrics.json",
+          "metrics_sha256": "79a3c2bb359f9c6ce2481cacfca70d61d8f9c4d5a0555ab60101df1a649c085d",
+          "cached": false
+        },
+        {
+          "id": "dev_place_apple_s101",
+          "cohort": "dev",
+          "scene": "office",
+          "task_type": "pick_place",
+          "horizon": 2,
+          "objects": [
+            "apple",
+            "carton"
+          ],
+          "seed": 101,
+          "control": null,
+          "returncode": 0,
+          "success": true,
+          "control_passed": null,
+          "fall": false,
+          "safe": true,
+          "first_failed_gate": null,
+          "distractor_preserved": true,
+          "retries": 0,
+          "wall_seconds": 30.887477212003432,
+          "simulated_seconds": 30.199999999998276,
+          "perception_calls": 2,
+          "perception_latency_seconds": 3.813288412988186,
+          "perception_backend": "local_qwen3_vl",
+          "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "metrics_path": "results/coverage_evolution/round2_demo_guided_explore/v3_cand_a_demo_guided_com_grasp_and_center_place/trials/dev_place_apple_s101/metrics.json",
+          "metrics_sha256": "db9bf1c02b80f096926ec436fc57a049aeccbbb6c59c441a250be8b79189fb81",
+          "cached": false
+        },
+        {
+          "id": "dev_place_can_s101",
+          "cohort": "dev",
+          "scene": "office",
+          "task_type": "pick_place",
+          "horizon": 2,
+          "objects": [
+            "can",
+            "apple"
+          ],
+          "seed": 101,
+          "control": null,
+          "returncode": 0,
+          "success": true,
+          "control_passed": null,
+          "fall": false,
+          "safe": true,
+          "first_failed_gate": null,
+          "distractor_preserved": true,
+          "retries": 0,
+          "wall_seconds": 30.692965927999467,
+          "simulated_seconds": 30.199999999998276,
+          "perception_calls": 2,
+          "perception_latency_seconds": 3.843006535898894,
+          "perception_backend": "local_qwen3_vl",
+          "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "metrics_path": "results/coverage_evolution/round2_demo_guided_explore/v3_cand_a_demo_guided_com_grasp_and_center_place/trials/dev_place_can_s101/metrics.json",
+          "metrics_sha256": "c847f5f6bae7b9df8b8c7733ef2de997298bf7d6bd7344c17414b6bedde5c89a",
+          "cached": false
+        },
+        {
+          "id": "dev_sort_carton_orange_s101",
+          "cohort": "dev",
+          "scene": "office",
+          "task_type": "ordered_sort",
+          "horizon": 4,
+          "objects": [
+            "carton",
+            "orange"
+          ],
+          "seed": 101,
+          "control": null,
+          "returncode": 0,
+          "success": false,
+          "control_passed": null,
+          "fall": false,
+          "safe": true,
+          "first_failed_gate": "lift",
+          "distractor_preserved": true,
+          "retries": 1,
+          "wall_seconds": 34.90928631206043,
+          "simulated_seconds": 31.999999999997918,
+          "perception_calls": 5,
+          "perception_latency_seconds": 6.9897451979340985,
+          "perception_backend": "local_qwen3_vl",
+          "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "metrics_path": "results/coverage_evolution/round2_demo_guided_explore/v3_cand_a_demo_guided_com_grasp_and_center_place/trials/dev_sort_carton_orange_s101/metrics.json",
+          "metrics_sha256": "8d4420b0332f85c9f7071a88085c999672fbf44c24bcf7794084e1e7796d0089",
+          "cached": false
+        }
+      ]
+    },
+    {
+      "name": "v3_cand_b_demo_guided_wider_retry_slower_carry",
+      "program": {
+        "version": 3,
+        "pick": {
+          "forward_offset_m": 0.11,
+          "height_offset_m": 0.058,
+          "lateral_offset_m": 0.0,
+          "lift_m": 0.18,
+          "surface_bias_scale": 0.1,
+          "contact_retry": {
+            "setback_delta_m": 0.022,
+            "height_delta_m": -0.012
+          },
+          "object_overrides": {
+            "apple": {
+              "forward_offset_m": 0.098,
+              "height_offset_m": 0.058
+            },
+            "banana": {
+              "forward_offset_m": 0.142,
+              "height_offset_m": 0.058
+            },
+            "orange": {
+              "forward_offset_m": 0.11,
+              "height_offset_m": 0.056
+            },
+            "can": {
+              "forward_offset_m": 0.118,
+              "height_offset_m": 0.05
+            },
+            "carton": {
+              "forward_offset_m": 0.115,
+              "height_offset_m": 0.064
+            }
+          }
+        },
+        "place": {
+          "release_clearance_m": 0.025,
+          "lateral_adjustment_m": -0.01,
+          "forward_adjustment_m": 0.006,
+          "carry_seconds": 3.5
+        }
+      },
+      "passed": 3,
+      "total": 4,
+      "safe_all": true,
+      "wall_seconds": 118.2751503540203,
+      "simulated_seconds": 111.99999999999486,
+      "perception_calls": 10,
+      "perception_latency_seconds": 17.479670622269623,
+      "trials": [
+        {
+          "id": "dev_pick_banana_s101",
+          "cohort": "dev",
+          "scene": "office",
+          "task_type": "pick",
+          "horizon": 1,
+          "objects": [
+            "banana",
+            "apple"
+          ],
+          "seed": 101,
+          "control": null,
+          "returncode": 0,
+          "success": true,
+          "control_passed": null,
+          "fall": false,
+          "safe": true,
+          "first_failed_gate": null,
+          "distractor_preserved": true,
+          "retries": 0,
+          "wall_seconds": 21.386472219019197,
+          "simulated_seconds": 19.000000000000504,
+          "perception_calls": 1,
+          "perception_latency_seconds": 2.788138589938171,
+          "perception_backend": "local_qwen3_vl",
+          "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "metrics_path": "results/coverage_evolution/round2_demo_guided_explore/v3_cand_b_demo_guided_wider_retry_slower_carry/trials/dev_pick_banana_s101/metrics.json",
+          "metrics_sha256": "e28e5a0e8b88964cd30ae52ba5f329bc5dffd08b1ab811e58003f328d58d8089",
+          "cached": false
+        },
+        {
+          "id": "dev_place_apple_s101",
+          "cohort": "dev",
+          "scene": "office",
+          "task_type": "pick_place",
+          "horizon": 2,
+          "objects": [
+            "apple",
+            "carton"
+          ],
+          "seed": 101,
+          "control": null,
+          "returncode": 0,
+          "success": true,
+          "control_passed": null,
+          "fall": false,
+          "safe": true,
+          "first_failed_gate": null,
+          "distractor_preserved": true,
+          "retries": 0,
+          "wall_seconds": 30.829457576037385,
+          "simulated_seconds": 30.499999999998217,
+          "perception_calls": 2,
+          "perception_latency_seconds": 3.8505912420805544,
+          "perception_backend": "local_qwen3_vl",
+          "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "metrics_path": "results/coverage_evolution/round2_demo_guided_explore/v3_cand_b_demo_guided_wider_retry_slower_carry/trials/dev_place_apple_s101/metrics.json",
+          "metrics_sha256": "bb24335ccbdd56fdf4b20bcf50694d1a22182b68c004520c05328a00369fda9f",
+          "cached": false
+        },
+        {
+          "id": "dev_place_can_s101",
+          "cohort": "dev",
+          "scene": "office",
+          "task_type": "pick_place",
+          "horizon": 2,
+          "objects": [
+            "can",
+            "apple"
+          ],
+          "seed": 101,
+          "control": null,
+          "returncode": 0,
+          "success": true,
+          "control_passed": null,
+          "fall": false,
+          "safe": true,
+          "first_failed_gate": null,
+          "distractor_preserved": true,
+          "retries": 0,
+          "wall_seconds": 31.008246156969108,
+          "simulated_seconds": 30.499999999998217,
+          "perception_calls": 2,
+          "perception_latency_seconds": 3.8372803900856525,
+          "perception_backend": "local_qwen3_vl",
+          "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "metrics_path": "results/coverage_evolution/round2_demo_guided_explore/v3_cand_b_demo_guided_wider_retry_slower_carry/trials/dev_place_can_s101/metrics.json",
+          "metrics_sha256": "8a929e0425043e428346dc37ae97f1111489c99f088efaaae14349578ea6c9b6",
+          "cached": false
+        },
+        {
+          "id": "dev_sort_carton_orange_s101",
+          "cohort": "dev",
+          "scene": "office",
+          "task_type": "ordered_sort",
+          "horizon": 4,
+          "objects": [
+            "carton",
+            "orange"
+          ],
+          "seed": 101,
+          "control": null,
+          "returncode": 0,
+          "success": false,
+          "control_passed": null,
+          "fall": false,
+          "safe": true,
+          "first_failed_gate": "lift",
+          "distractor_preserved": true,
+          "retries": 1,
+          "wall_seconds": 35.05097440199461,
+          "simulated_seconds": 31.999999999997918,
+          "perception_calls": 5,
+          "perception_latency_seconds": 7.003660400165245,
+          "perception_backend": "local_qwen3_vl",
+          "perception_model": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "metrics_path": "results/coverage_evolution/round2_demo_guided_explore/v3_cand_b_demo_guided_wider_retry_slower_carry/trials/dev_sort_carton_orange_s101/metrics.json",
+          "metrics_sha256": "4c001a25ca8a097b10915980fe067c17395714d663a7bcbf8d956e3ad419bc20",
+          "cached": false
+        }
+      ]
+    }
+  ]
+}

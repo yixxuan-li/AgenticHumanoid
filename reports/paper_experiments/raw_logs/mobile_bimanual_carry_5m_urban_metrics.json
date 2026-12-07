@@ -1,0 +1,33 @@
+{
+  "task_kind": "bimanual_carry_5m",
+  "scene": "urban",
+  "success": true,
+  "first_failed_gate": null,
+  "gates": {
+    "no_fall": true,
+    "robot_travel_ge_5m": true,
+    "object_travel_ge_5m": true,
+    "destination_xy_ok": true,
+    "bilateral_grasp_contact": true,
+    "bimanual_walk_contact": true,
+    "held_during_walk": true
+  },
+  "planned_path_length_m": 5.546,
+  "robot_travel_m": 5.492,
+  "object_travel_m": 5.823,
+  "destination_xy_err_m": 0.084,
+  "fall_detected": false,
+  "min_pelvis_z_m": 0.687,
+  "max_pelvis_z_after_crouch_m": 0.775,
+  "max_obj_z_m": 0.939,
+  "min_obj_z_during_walk_m": 0.849,
+  "right_contact_frames": 1680,
+  "left_contact_frames": 1673,
+  "bilateral_contact_frames": 1668,
+  "bilateral_walk_frames": 991,
+  "walk_total_frames": 991,
+  "left_only_airborne_frames": 0,
+  "dest_contact_frames": 253,
+  "simulated_seconds": 42.4,
+  "wall_seconds": 51.7
+}

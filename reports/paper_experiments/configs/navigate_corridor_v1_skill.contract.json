@@ -1,0 +1,90 @@
+{
+  "protocol_version": "2.0",
+  "name": "navigate_corridor",
+  "skill_version": 1,
+  "description": "Map-conditioned humanoid corridor navigation in reconstructed rooms",
+  "implementation": {
+    "kind": "navigation_skill",
+    "path": "skill.json",
+    "schema_version": 1,
+    "sha256": "fd3fb0e1ea5b2d71170558060eeadc30ff2494f378029f9835467ccec3597a44"
+  },
+  "inputs": {
+    "goal_xy": {
+      "type": "pose_xy",
+      "bounds": {
+        "x": [
+          -15.0,
+          25.0
+        ],
+        "y": [
+          -15.0,
+          25.0
+        ]
+      }
+    },
+    "start_offset_se2": {
+      "type": "pose_se2",
+      "required": false,
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "finish_config": {
+      "type": "finish_config",
+      "allowed_modes": [
+        "reach_goal",
+        "reach_and_orient"
+      ],
+      "default": {
+        "mode": "reach_goal",
+        "tolerance_m": 0.15,
+        "hold_s": 1.0
+      }
+    }
+  },
+  "coordinates": {
+    "pose_frame": "world",
+    "offset_frame": "episode",
+    "length": "m",
+    "time": "s",
+    "quaternion": "wxyz"
+  },
+  "situation_contract": {
+    "reference_frame": "world",
+    "start_pose_envelope": {
+      "max_xy_offset_m": 2.0,
+      "max_yaw_offset_rad": 3.1416
+    },
+    "supported_finish_modes": [
+      "reach_goal",
+      "reach_and_orient"
+    ],
+    "recovery_policy": "replan_route"
+  },
+  "requirements": [
+    "MuJoCo",
+    "frozen ScaleBFM",
+    "collision_map_or_odometry"
+  ],
+  "preconditions": [
+    "robot_ready",
+    "collision_free_start"
+  ],
+  "execution": {
+    "entrypoint": "humanoid_skill_lab.skills.protocol:run",
+    "timeout_s": 45.0
+  },
+  "success_criterion": "navigation_{finish_config}",
+  "declared_effects": [
+    "robot_at(goal)"
+  ],
+  "validation": {
+    "status": "validated",
+    "evidence": [
+      "reports/merged_system_validation.json"
+    ]
+  }
+}

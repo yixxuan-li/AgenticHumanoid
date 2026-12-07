@@ -1,0 +1,1035 @@
+{
+  "versions": {
+    "v1_baseline": {
+      "freeze": {
+        "version": "v1_baseline",
+        "notes": "Frozen v1 uniform baseline: no surface-bias compensation, no contact recovery, no per-object overrides",
+        "program_sha256": "bc709d69cb0c2820f40b9b0fdd3e1bfb78ce6dc836ce3756cfa40ace7ccc871e",
+        "checkpoint_sha256": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+        "backend": "local_qwen3_vl",
+        "model": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_hashes": {
+          "scripts/run_pick.py": "ac416b5b95caa73d421300fc4387e55bee5d2261892ea32530d42670820d314d",
+          "humanoid_skill_lab/integrations/tabletop.py": "499ed2e5002f15ea1e8a57e3d01ed49737dd8cdb9a027867f7d9e1e95703d88d",
+          "humanoid_skill_lab/perception/tabletop.py": "6835ebf206cdf2bc3f7cc96cf5c54fcb2c869a3d3b411290a1df8e2e8a06ba67",
+          "humanoid_skill_lab/perception/robot_visuals.py": "f7e18e415a0775043f0fca43827213c3fd1282ccb429b9d7f5b9cc1bcff69813",
+          "humanoid_skill_lab/perception/warp_scene.py": "05fa6409677dc9694e3c99632f332e9adf19ba56d632ea1d83e3c9fa00a693f2",
+          "humanoid_skill_lab/symbolic/openai_planner.py": "49c5b10d4ae63a5ff3a61979ab3048753c6204e3098a662915baa0a44f8480f2",
+          "humanoid_skill_lab/skills/dex3_transfer.py": "6228a409e1f4229e90b7580c5d9d5c160281cfadff2de08caaaed277c991e380"
+        },
+        "scene_hashes": {
+          "office": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+          "japanese_modern": "a9720b549312873e6e34ff26c0e7b4b9ddd35035131bfc3ada97648ea8305e07",
+          "coastal": "f0d14d67ca377ea9f319682b4dc7fc8d8cf75dcff58c76e82da0882885257853",
+          "urban": "485581cc7be2d6aa90f6218f3effd1fbc73fd89f55a8cfbb12ad358590944810"
+        },
+        "freeze_sha256": "17ab20327430468a9d0fcfebb33781996c310cb836c667537226d614dea503db"
+      },
+      "aggregate": {
+        "total_trials": 30,
+        "task_trials": 27,
+        "task_passed": 15,
+        "task_pass_rate": 0.5555555555555556,
+        "controls_passed": 3,
+        "controls_total": 3,
+        "safety_passed": 29,
+        "total_wall_seconds": 808.2203665677225,
+        "total_simulated_seconds": 703.9999999999842,
+        "total_perception_calls": 62,
+        "total_perception_latency_seconds": 116.0629737880081,
+        "by_cohort": {
+          "object_coverage_h1": {
+            "total": 10,
+            "passed": 8,
+            "safe": 10,
+            "retries": 0,
+            "failures": {
+              "lift": 2
+            }
+          },
+          "unseen_scenes_same_task": {
+            "total": 8,
+            "passed": 7,
+            "safe": 8,
+            "retries": 0,
+            "failures": {
+              "stabilize": 1
+            }
+          },
+          "overlapping_h2_place": {
+            "total": 6,
+            "passed": 0,
+            "safe": 5,
+            "retries": 0,
+            "failures": {
+              "release": 4,
+              "placement": 1,
+              "lift": 1
+            }
+          },
+          "horizon4_ordered_sort": {
+            "total": 3,
+            "passed": 0,
+            "safe": 3,
+            "retries": 0,
+            "failures": {
+              "perception": 3
+            }
+          },
+          "controls": {
+            "total": 3,
+            "passed": 3,
+            "safe": 3,
+            "retries": 0,
+            "failures": {}
+          }
+        }
+      }
+    },
+    "v2_recovered_per_object": {
+      "freeze": {
+        "version": "v2_recovered_per_object",
+        "notes": "Frozen v2 from Round 1 exploration: tray rims, +2s settle window, contact-guided grasp recovery, per-object bounded grasp offsets, low-clearance release",
+        "program_sha256": "d15bb0508f35e016b488a2425a2d1d31f9b222a4f7ed5958eff925a68c506d57",
+        "checkpoint_sha256": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+        "backend": "local_qwen3_vl",
+        "model": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_hashes": {
+          "scripts/run_pick.py": "7e04dffc933974ff2602d0c8377073e2cf5fb80f96509b6bade97d28ffd57c4a",
+          "humanoid_skill_lab/integrations/tabletop.py": "0c39b050486eeab4e85ab4a287d8d99a3db7a87e510989553104f644172b980e",
+          "humanoid_skill_lab/perception/tabletop.py": "6835ebf206cdf2bc3f7cc96cf5c54fcb2c869a3d3b411290a1df8e2e8a06ba67",
+          "humanoid_skill_lab/perception/robot_visuals.py": "f7e18e415a0775043f0fca43827213c3fd1282ccb429b9d7f5b9cc1bcff69813",
+          "humanoid_skill_lab/perception/warp_scene.py": "05fa6409677dc9694e3c99632f332e9adf19ba56d632ea1d83e3c9fa00a693f2",
+          "humanoid_skill_lab/symbolic/openai_planner.py": "49c5b10d4ae63a5ff3a61979ab3048753c6204e3098a662915baa0a44f8480f2",
+          "humanoid_skill_lab/skills/dex3_transfer.py": "6228a409e1f4229e90b7580c5d9d5c160281cfadff2de08caaaed277c991e380"
+        },
+        "scene_hashes": {
+          "office": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+          "japanese_modern": "a9720b549312873e6e34ff26c0e7b4b9ddd35035131bfc3ada97648ea8305e07",
+          "coastal": "f0d14d67ca377ea9f319682b4dc7fc8d8cf75dcff58c76e82da0882885257853",
+          "urban": "485581cc7be2d6aa90f6218f3effd1fbc73fd89f55a8cfbb12ad358590944810"
+        },
+        "freeze_sha256": "fe4541098e168dfdd575f2874d3f5d32e42c0b217ee29b69e180420b2e6391b1"
+      },
+      "aggregate": {
+        "total_trials": 30,
+        "task_trials": 27,
+        "task_passed": 22,
+        "task_pass_rate": 0.8148148148148148,
+        "controls_passed": 3,
+        "controls_total": 3,
+        "safety_passed": 30,
+        "total_wall_seconds": 934.1239796407754,
+        "total_simulated_seconds": 873.0000000000238,
+        "total_perception_calls": 65,
+        "total_perception_latency_seconds": 122.06288264098112,
+        "by_cohort": {
+          "object_coverage_h1": {
+            "total": 10,
+            "passed": 10,
+            "safe": 10,
+            "retries": 0,
+            "failures": {}
+          },
+          "unseen_scenes_same_task": {
+            "total": 8,
+            "passed": 7,
+            "safe": 8,
+            "retries": 0,
+            "failures": {
+              "stabilize": 1
+            }
+          },
+          "overlapping_h2_place": {
+            "total": 6,
+            "passed": 3,
+            "safe": 6,
+            "retries": 1,
+            "failures": {
+              "carry": 2,
+              "release": 1
+            }
+          },
+          "horizon4_ordered_sort": {
+            "total": 3,
+            "passed": 2,
+            "safe": 3,
+            "retries": 0,
+            "failures": {
+              "stabilize": 1
+            }
+          },
+          "controls": {
+            "total": 3,
+            "passed": 3,
+            "safe": 3,
+            "retries": 0,
+            "failures": {}
+          }
+        }
+      },
+      "exploration_cost": {
+        "proposal_calls": 2,
+        "proposal_latency_seconds": 4.348482550121844,
+        "dev_episodes": 8,
+        "dev_wall_seconds": 339.8310940559022,
+        "dev_simulated_seconds": 325.59999999999764,
+        "dev_perception_calls": 27,
+        "dev_perception_latency_seconds": 42.30280093604233
+      }
+    },
+    "v3_demo_guided": {
+      "freeze": {
+        "version": "v3_demo_guided",
+        "notes": "Frozen v3 from Round 2 demo-guided exploration (Wan 2.6 human demo + ARX retrieved demo): CoM grasp height for tall cylinders, centered lateral placement (-8 mm), 3.2 s smooth carry",
+        "program_sha256": "139cb918367135bed139a9f7c3e6b922ea34feaa7b168abe05d125a4d87ed77d",
+        "checkpoint_sha256": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+        "backend": "local_qwen3_vl",
+        "model": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_hashes": {
+          "scripts/run_pick.py": "0206f68a6c28d88bca537cba38f15bcf2aa05e287114fa6a2635592416cf0515",
+          "humanoid_skill_lab/integrations/tabletop.py": "69d1e29e0a64897e54a9d31e34a14c47213fce0f9f91c0ac1fb426cd92108abb",
+          "humanoid_skill_lab/perception/tabletop.py": "6835ebf206cdf2bc3f7cc96cf5c54fcb2c869a3d3b411290a1df8e2e8a06ba67",
+          "humanoid_skill_lab/perception/robot_visuals.py": "f7e18e415a0775043f0fca43827213c3fd1282ccb429b9d7f5b9cc1bcff69813",
+          "humanoid_skill_lab/perception/warp_scene.py": "05fa6409677dc9694e3c99632f332e9adf19ba56d632ea1d83e3c9fa00a693f2",
+          "humanoid_skill_lab/symbolic/openai_planner.py": "49c5b10d4ae63a5ff3a61979ab3048753c6204e3098a662915baa0a44f8480f2",
+          "humanoid_skill_lab/skills/dex3_transfer.py": "6228a409e1f4229e90b7580c5d9d5c160281cfadff2de08caaaed277c991e380"
+        },
+        "scene_hashes": {
+          "office": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+          "japanese_modern": "a9720b549312873e6e34ff26c0e7b4b9ddd35035131bfc3ada97648ea8305e07",
+          "coastal": "f0d14d67ca377ea9f319682b4dc7fc8d8cf75dcff58c76e82da0882885257853",
+          "urban": "485581cc7be2d6aa90f6218f3effd1fbc73fd89f55a8cfbb12ad358590944810"
+        },
+        "freeze_sha256": "7af3e2e01ccf36147b373f99775432a2bb588ff8fa625119e345bd5f5a2032d4"
+      },
+      "aggregate": {
+        "total_trials": 30,
+        "task_trials": 27,
+        "task_passed": 21,
+        "task_pass_rate": 0.7777777777777778,
+        "controls_passed": 3,
+        "controls_total": 3,
+        "safety_passed": 30,
+        "total_wall_seconds": 931.5290432161419,
+        "total_simulated_seconds": 882.6000000000149,
+        "total_perception_calls": 68,
+        "total_perception_latency_seconds": 123.61578105215449,
+        "by_cohort": {
+          "object_coverage_h1": {
+            "total": 10,
+            "passed": 9,
+            "safe": 10,
+            "retries": 1,
+            "failures": {
+              "hold": 1
+            }
+          },
+          "unseen_scenes_same_task": {
+            "total": 8,
+            "passed": 7,
+            "safe": 8,
+            "retries": 1,
+            "failures": {
+              "carry": 1
+            }
+          },
+          "overlapping_h2_place": {
+            "total": 6,
+            "passed": 4,
+            "safe": 6,
+            "retries": 2,
+            "failures": {
+              "lift": 2
+            }
+          },
+          "horizon4_ordered_sort": {
+            "total": 3,
+            "passed": 1,
+            "safe": 3,
+            "retries": 0,
+            "failures": {
+              "release": 2
+            }
+          },
+          "controls": {
+            "total": 3,
+            "passed": 3,
+            "safe": 3,
+            "retries": 0,
+            "failures": {}
+          }
+        }
+      },
+      "exploration_cost": {
+        "proposal_calls": 2,
+        "proposal_latency_seconds": 1.9218344079563394,
+        "demo_cue_extraction_seconds": 6.645098497043364,
+        "demonstrations_used": 2,
+        "dev_episodes": 8,
+        "dev_wall_seconds": 253.90364041598514,
+        "dev_simulated_seconds": 223.39999999998983,
+        "dev_perception_calls": 20,
+        "dev_perception_latency_seconds": 34.97712095314637
+      }
+    }
+  },
+  "promoted_version": "v2_recovered_per_object",
+  "protocol_v2_robustness": {
+    "cases": [
+      {
+        "case": "start_nominal",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "carton",
+          "destination": "tray",
+          "start_offset_se2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "dex3_place_in_region",
+          "finish_config": {
+            "mode": "place_in_region"
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": 0.022368181121772183,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/start_nominal/proto_dex3_00_carton/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "carton",
+              "destination": "tray",
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "object_offset_xy": [
+                0.0,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "place_in_region"
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 29.999999999998316,
+            "outcome": "completed"
+          }
+        ],
+        "wall_seconds": 33.18178463506047
+      },
+      {
+        "case": "start_shift_xy_plus5cm",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "carton",
+          "destination": "tray",
+          "start_offset_se2": [
+            0.04,
+            -0.04,
+            0.0
+          ],
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "dex3_place_in_region",
+          "finish_config": {
+            "mode": "place_in_region"
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": 0.03314248979013888,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/start_shift_xy_plus5cm/proto_dex3_00_carton/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "carton",
+              "destination": "tray",
+              "start_offset_se2": [
+                0.04,
+                -0.04,
+                0.0
+              ],
+              "object_offset_xy": [
+                0.0,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "place_in_region"
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 29.999999999998316,
+            "outcome": "completed"
+          }
+        ],
+        "wall_seconds": 33.51939580508042
+      },
+      {
+        "case": "start_shift_yaw_plus0.10",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "carton",
+          "destination": "tray",
+          "start_offset_se2": [
+            0.0,
+            0.0,
+            0.1
+          ],
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "failure",
+        "reason": "stabilize",
+        "measurements": {
+          "criterion": "dex3_place_in_region",
+          "finish_config": {
+            "mode": "place_in_region"
+          },
+          "first_failed_gate": "stabilize",
+          "final_xy_error_m": 0.027384830437458,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/start_shift_yaw_plus0.10/proto_dex3_00_carton/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "carton",
+              "destination": "tray",
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                0.1
+              ],
+              "object_offset_xy": [
+                0.0,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "place_in_region"
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 29.999999999998316,
+            "outcome": "stabilize"
+          }
+        ],
+        "wall_seconds": 32.99655612499919
+      },
+      {
+        "case": "start_shift_yaw_minus0.10",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "carton",
+          "destination": "tray",
+          "start_offset_se2": [
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "failure",
+        "reason": "placement",
+        "measurements": {
+          "criterion": "dex3_place_in_region",
+          "finish_config": {
+            "mode": "place_in_region"
+          },
+          "first_failed_gate": "placement",
+          "final_xy_error_m": null,
+          "retries": 0,
+          "safe": false
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/start_shift_yaw_minus0.10/proto_dex3_00_carton/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "carton",
+              "destination": "tray",
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                -0.1
+              ],
+              "object_offset_xy": [
+                0.0,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "place_in_region"
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 0.0,
+            "outcome": "placement"
+          }
+        ],
+        "wall_seconds": 3.519701067940332
+      },
+      {
+        "case": "start_out_of_envelope_guard",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "carton",
+          "destination": "tray",
+          "start_offset_se2": [
+            0.4,
+            0.0,
+            0.0
+          ],
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "situation_out_of_envelope",
+        "reason": "start_xy_offset_exceeded:0.400>0.12",
+        "measurements": {},
+        "evidence": [],
+        "events": [],
+        "wall_seconds": 0.0003963400376960635
+      },
+      {
+        "case": "obj_shift_plus4cm",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "carton",
+          "destination": "tray",
+          "object_offset_xy": [
+            0.04,
+            0.0
+          ],
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "dex3_place_in_region",
+          "finish_config": {
+            "mode": "place_in_region"
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": 0.031795672501576056,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/obj_shift_plus4cm/proto_dex3_00_carton/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "carton",
+              "destination": "tray",
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "object_offset_xy": [
+                0.04,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "place_in_region"
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 29.999999999998316,
+            "outcome": "completed"
+          }
+        ],
+        "wall_seconds": 32.982419429928996
+      },
+      {
+        "case": "obj_shift_minus4cm",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "carton",
+          "destination": "tray",
+          "object_offset_xy": [
+            -0.04,
+            0.0
+          ],
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "dex3_place_in_region",
+          "finish_config": {
+            "mode": "place_in_region"
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": 0.029076336273975763,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/obj_shift_minus4cm/proto_dex3_00_carton/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "carton",
+              "destination": "tray",
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "object_offset_xy": [
+                -0.04,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "place_in_region"
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 29.999999999998316,
+            "outcome": "completed"
+          }
+        ],
+        "wall_seconds": 32.8769423449412
+      },
+      {
+        "case": "obj_shift_forward3cm",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "carton",
+          "destination": "tray",
+          "object_offset_xy": [
+            0.0,
+            0.03
+          ],
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "dex3_place_in_region",
+          "finish_config": {
+            "mode": "place_in_region"
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": 0.027439226125887832,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/obj_shift_forward3cm/proto_dex3_00_carton/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "carton",
+              "destination": "tray",
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "object_offset_xy": [
+                0.0,
+                0.03
+              ],
+              "finish_config": {
+                "mode": "place_in_region"
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 29.999999999998316,
+            "outcome": "completed"
+          }
+        ],
+        "wall_seconds": 32.97782124904916
+      },
+      {
+        "case": "finish_mode_hold_h1",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "orange",
+          "destination": "office_desk",
+          "finish_config": {
+            "mode": "hold",
+            "min_lift_m": 0.075,
+            "hold_s": 0.75
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "dex3_hold",
+          "finish_config": {
+            "mode": "hold",
+            "min_lift_m": 0.075,
+            "hold_s": 0.75
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": 0.012543806780194594,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/finish_mode_hold_h1/proto_dex3_00_orange/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "orange",
+              "destination": "office_desk",
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "object_offset_xy": [
+                0.0,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "hold",
+                "min_lift_m": 0.075,
+                "hold_s": 0.75
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 19.000000000000504,
+            "outcome": "completed"
+          }
+        ],
+        "wall_seconds": 23.628071704064496
+      },
+      {
+        "case": "finish_mode_place_h2",
+        "package": "dex3_tabletop_v2",
+        "inputs": {
+          "object": "orange",
+          "destination": "tray",
+          "finish_config": {
+            "mode": "place_in_region",
+            "radius_m": 0.045,
+            "settle_s": 0.75
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "dex3_place_in_region",
+          "finish_config": {
+            "mode": "place_in_region",
+            "radius_m": 0.045,
+            "settle_s": 0.75
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": 0.04134029674607318,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/finish_mode_place_h2/proto_dex3_00_orange/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "dex3_manipulation_start",
+            "time_s": 0.0,
+            "version": 2,
+            "inputs": {
+              "object": "orange",
+              "destination": "tray",
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "object_offset_xy": [
+                0.0,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "place_in_region",
+                "radius_m": 0.045,
+                "settle_s": 0.75
+              }
+            }
+          },
+          {
+            "event": "dex3_manipulation_end",
+            "time_s": 29.999999999998316,
+            "outcome": "completed"
+          }
+        ],
+        "wall_seconds": 32.68621652503498
+      },
+      {
+        "case": "skill_family_navigation",
+        "package": "navigate_corridor_v1",
+        "inputs": {
+          "goal_xy": [
+            2.2,
+            2.2
+          ],
+          "finish_config": {
+            "mode": "reach_goal",
+            "tolerance_m": 0.15
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "navigation_reach_goal",
+          "finish_config": {
+            "mode": "reach_goal",
+            "tolerance_m": 0.15
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": null,
+          "retries": 0,
+          "safe": false
+        },
+        "evidence": [
+          "/home/lhy/Yixuan/AgenticHumanoid/reports/skill_agent_proto_nav_00.json"
+        ],
+        "events": [
+          {
+            "event": "navigation_start",
+            "time_s": 0.0,
+            "planner": "astar_grid",
+            "inputs": {
+              "goal_xy": [
+                2.2,
+                2.2
+              ],
+              "start_offset_se2": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "finish_config": {
+                "mode": "reach_goal",
+                "tolerance_m": 0.15
+              }
+            }
+          },
+          {
+            "event": "route_planned",
+            "time_s": 0.0,
+            "waypoints": 138
+          },
+          {
+            "event": "navigation_exec",
+            "time_s": 10.0,
+            "host_status": "completed"
+          }
+        ],
+        "wall_seconds": 29.172025913954712
+      },
+      {
+        "case": "skill_family_composite_nav_place",
+        "package": "navigate_and_place_v1",
+        "inputs": {
+          "goal_xy": [
+            2.2,
+            2.2
+          ],
+          "object": "carton",
+          "destination": "tray",
+          "finish_config": {
+            "mode": "place_in_region"
+          }
+        },
+        "status": "success",
+        "reason": "criterion_satisfied",
+        "measurements": {
+          "criterion": "composite_task_complete",
+          "finish_config": {
+            "mode": "place_in_region"
+          },
+          "first_failed_gate": null,
+          "final_xy_error_m": 0.022368181121772183,
+          "retries": 0,
+          "safe": true
+        },
+        "evidence": [
+          "results/coverage_evolution/protocol_v2_robustness/skill_family_composite_nav_place/proto_dex3_01_carton/metrics.json"
+        ],
+        "events": [
+          {
+            "event": "composite_start",
+            "time_s": 0.0,
+            "steps": 2
+          },
+          {
+            "event": "composite_step",
+            "step": 0,
+            "package": "../navigate_corridor_v1",
+            "status": "success",
+            "reason": "criterion_satisfied"
+          },
+          {
+            "event": "composite_step",
+            "step": 1,
+            "package": "../dex3_tabletop_v2",
+            "status": "success",
+            "reason": "criterion_satisfied"
+          }
+        ],
+        "wall_seconds": 61.56052046199329
+      }
+    ]
+  },
+  "llm_generated_tasks": {
+    "scene": "worldlabs_office",
+    "planner_backend": "local_qwen3_vl",
+    "latency_seconds": 9.770261185942218,
+    "free_form_accepted": 3,
+    "constrained_selected": 2,
+    "tasks": [
+      {
+        "id": "task1",
+        "instruction": "Pick the orange from the table.",
+        "task_type": "pick",
+        "objects": [
+          "orange"
+        ],
+        "destinations": [
+          "tray"
+        ],
+        "horizon": 1,
+        "finish_mode": "place_in_region"
+      },
+      {
+        "id": "task4",
+        "instruction": "Pick the carton from the table.",
+        "task_type": "pick",
+        "objects": [
+          "carton"
+        ],
+        "destinations": [
+          "tray"
+        ],
+        "horizon": 1,
+        "finish_mode": "place_in_region"
+      },
+      {
+        "id": "task5",
+        "instruction": "Pick the can from the table.",
+        "task_type": "pick",
+        "objects": [
+          "can"
+        ],
+        "destinations": [
+          "tray2"
+        ],
+        "horizon": 1,
+        "finish_mode": "place_in_region"
+      },
+      {
+        "id": "llm_sort_carton_orange",
+        "instruction": "First place the green carton into the cyan tray, then place the orange fruit into the purple tray.",
+        "task_type": "ordered_sort",
+        "objects": [
+          "carton",
+          "orange"
+        ],
+        "destinations": [
+          "tray",
+          "tray2"
+        ],
+        "horizon": 4,
+        "finish_mode": "ordered_sort"
+      },
+      {
+        "id": "llm_place_orange",
+        "instruction": "Pick the orange fruit from the desk and set it stably in the cyan tray.",
+        "task_type": "pick_place",
+        "objects": [
+          "orange"
+        ],
+        "destinations": [
+          "tray"
+        ],
+        "horizon": 2,
+        "finish_mode": "place_in_region"
+      }
+    ],
+    "tasks_sha256": "a98c23dfddab88fbf1ee6fb013d094a10b3a0b8e4987a78e037ad405d2903b54"
+  }
+}
