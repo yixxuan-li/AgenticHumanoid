@@ -51,6 +51,23 @@ For the full four-case fixed-base office matrix, add `--level-place` to that con
 
 The [office-apple-mode1-v1 baseline](../reports/office_apple_skill_baseline.json) records the passing controller-only command, input fingerprints, physical metrics, and local video paths.
 
+## Frozen controller transfer
+
+The office baseline was recorded at commit `5bca711d7ef1f8c875f18e0bbf650ba4085ab984`. To repeat its transfer experiment, use the same controller flags for every run. Supply `--scene-dir` for Coastal or Urban and omit it for the original office desk. Use `--object apple` or `--object orange` to choose the generated fixture asset and corresponding task instruction. The simulator places the robot and props at the first screened workcell in the scene bundle. The workcell data is used for fixture setup, outside inference.
+
+```bash
+PYTHONPATH=/tmp/reconstructed-hybrid-runtime .venv-skill-lab/bin/python \
+  scripts/evaluate_reconstructed_manipulation.py --controller-only \
+  --cartesian-wrist-reference --side-grasp right --index-pinch --level-pinch \
+  --level-place --thumb-delay .46 --preserve-lift-wrist \
+  --scene-dir outputs/dex3_comparison_v2/scenes/coastal --object apple \
+  --output /tmp/office-apple-mode1-transfer-coastal-apple
+```
+
+The transfer matrix measures the fixed-base controller and its current red-target detector. The Coastal and Urban workcell tables are 50 mm lower than the office desk, so scene transfer here includes a support-height change. Each run repeats lift and hold, nominal placement, shifted placement, and the hidden-object control. A hidden-object stop is a meaningful negative control for an object that the controller detects with the object present.
+
+The [transfer report](../reports/office_apple_skill_transfer.json) records all 24 trial outcomes. The office apple passed all three visible tasks. The Coastal apple lost its grip at the start of lift. Urban stopped before motion because the side surface could not be verified, including in the hidden controls. Those controls failed the original reason-code criterion.
+
 ## Stationary cart push
 
 ```bash

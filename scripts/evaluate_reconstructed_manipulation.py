@@ -1,4 +1,4 @@
-"""Evaluate stationary manipulation in the reconstructed office."""
+"""Evaluate stationary manipulation in reconstructed scenes."""
 import argparse
 import json
 from pathlib import Path
@@ -85,21 +85,32 @@ class TrialVideo:
             self.renderer = None
 
 
-def configure_office(spec, directory, *, hidden):
+def configure_fixture(spec, directory, *, hidden, object_name, workcell):
     """Set up physical props and spawn pose on the evaluator side."""
     fixture = mujoco.MjSpec.from_file(str(ROOT / "humanoid_skill_lab/scenes/tabletop.xml"))
-    asset = tabletop.layout(seed=0)[1]
-    orientation = tabletop.FRAME * Rotation.from_euler("z", np.pi)
-    spawn = asset - orientation.apply([.45, -.18, 0.])
+    if workcell is None:
+        asset = tabletop.layout(seed=0)[1]
+        orientation = tabletop.FRAME * Rotation.from_euler("z", np.pi)
+        spawn = asset - orientation.apply([.45, -.18, 0.])
+        support_height = tabletop.HEIGHT
+        overview_target = np.array([4.08, 2.74, .78])
+        tabletop.configure(spec, (), None)
+    else:
+        orientation = Rotation.from_euler("z", workcell["yaw"])
+        spawn = np.array(workcell["position"], dtype=float)
+        support_height = tabletop.WORKCELL_TABLE_HEIGHT
+        asset = np.r_[spawn[:2], support_height] + orientation.apply([.45, -.18, 0.])
+        overview_target = asset + [0., 0., .04]
+        table_rotation = orientation * Rotation.from_euler("z", -np.pi / 2)
+        tabletop.configure(spec, (), None, workcell_origin=np.r_[spawn[:2], 0.],
+                           table_rotation=table_rotation)
     pelvis = spec.body("pelvis")
     pelvis.pos = [*spawn[:2], .76]
     pelvis.quat = orientation.as_quat(scalar_first=True)
-    # The room's textured meshes stay in group 5 for metric depth only.
-    tabletop.configure(spec, (), None)
     azimuth, elevation = np.deg2rad([35., -15.])
     forward = np.array([np.cos(azimuth) * np.cos(elevation),
                         np.sin(azimuth) * np.cos(elevation), np.sin(elevation)])
-    position = np.array([4.08, 2.74, .78]) - 1.65 * forward
+    position = overview_target - 1.65 * forward
     right = np.cross(forward, [0., 0., 1.])
     right /= np.linalg.norm(right)
     up = np.cross(right, forward)
@@ -108,7 +119,7 @@ def configure_office(spec, directory, *, hidden):
                               quat=rotation.as_quat(scalar_first=True))
     frame = spec.worldbody.add_frame(name="bench_frame")
     source_height = fixture.body("target").pos[2] - .003
-    frame.pos = [*spawn[:2], tabletop.HEIGHT - source_height]
+    frame.pos = [*spawn[:2], support_height - source_height]
     frame.quat = orientation.as_quat(scalar_first=True)
     target = frame.attach_body(fixture.body("target"), prefix="bench_")
     target.name = "env_target"
@@ -118,7 +129,7 @@ def configure_office(spec, directory, *, hidden):
     marker.material = material.name
     marker.rgba = [.5, .5, .5, 1.]
     marker.group = 2
-    tabletop.add_asset(spec, "apple", asset, directory, hidden=hidden, orientation=orientation)
+    tabletop.add_asset(spec, object_name, asset, directory, hidden=hidden, orientation=orientation)
 
 
 def plan(output, config, instruction, expected_task, bashrc, rgb):
@@ -131,7 +142,7 @@ def plan(output, config, instruction, expected_task, bashrc, rgb):
             "prompt": (
                 "Translate the operator's task intent into one supported stationary skill. "
                 "Return JSON with exactly one field, task. Select lift_hold for lifting and "
-                "keeping hold of the red apple, or pick_place for placing it on the green "
+                "keeping hold of the requested object, or pick_place for placing it on the green "
                 "square. The controller independently validates visibility before grasping."
             ),
             "instruction": instruction,
@@ -146,6 +157,9 @@ def plan(output, config, instruction, expected_task, bashrc, rgb):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scene-dir", type=Path, help="Reconstructed scene bundle with a screened workcell")
+    parser.add_argument("--object", choices=("apple", "orange"), default="apple",
+                        help="Generated target object used by the evaluation fixture")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bashrc", action="store_true", help="Load the API key from interactive bash")
     parser.add_argument("--controller-only", action="store_true", help="Run physics diagnostics without the API")
@@ -190,8 +204,15 @@ def main():
         parser.error("--latch-index-pinch requires --index-pinch")
     if args.level_pinch and not args.index_pinch:
         parser.error("--level-pinch requires --index-pinch")
-    registration = json.loads(tabletop.SCENE.with_name("manifest.json").read_text())
-    splats = registered_splats(tabletop.SPLATS, registration["worldlabs_native_to_sim"])
+    scene = tabletop.SCENE
+    splat_path = tabletop.SPLATS
+    workcell = None
+    if args.scene_dir is not None:
+        scene = args.scene_dir / "scene.xml"
+        splat_path = args.scene_dir / "scene.spz"
+        workcell = json.loads((args.scene_dir / "workcell.json").read_text())["selected"][0]
+    registration = json.loads(scene.with_name("manifest.json").read_text())
+    splats = registered_splats(splat_path, registration["worldlabs_native_to_sim"])
 
     def make_camera(model, data, name, resolution):
         return WarpSceneCamera(model, data, name, splats, resolution=resolution,
@@ -207,6 +228,7 @@ def main():
     }, indent=2) + "\n")
     results = []
     for task, case, instruction in TRIALS:
+        instruction = instruction.replace("red apple", tabletop.ASSETS[args.object].label)
         output = args.output / f"{task}_{case}"
         planner = None
         if not args.controller_only:
@@ -216,9 +238,11 @@ def main():
         video = TrialVideo(output / "synchronized.mp4", make_camera) if args.video else None
         try:
             metrics = run(
-                output, scene=tabletop.SCENE, task=task,
-                configure_fixture=lambda spec: configure_office(spec, output, hidden=case == "hidden_object"),
-                object_body="env_pick_apple", object_vertices=tabletop.vertices("apple"),
+                output, scene=scene, task=task,
+                configure_fixture=lambda spec: configure_fixture(
+                    spec, output, hidden=case == "hidden_object", object_name=args.object, workcell=workcell,
+                ),
+                object_body=f"env_pick_{args.object}", object_vertices=tabletop.vertices(args.object),
                 hybrid_camera_factory=make_camera,
                 plan_task=planner, record_frame=video.record if video else None, shaded_robot=True,
                 case=case, palm_yaw_deg=25., fingertip_target=True,
@@ -263,6 +287,7 @@ def main():
         print(f"{task} {case}: {trial['status']} {trial.get('first_failure') or trial.get('error', '')}", flush=True)
         (args.output / "summary.json").write_text(json.dumps({
             "model": None if args.controller_only else MODEL,
+            "scene": str(scene), "object": args.object,
             "renderer": "warp_gaussian_rgb_mesh_depth",
             "control": args.control,
             "cartesian_wrist_reference": args.cartesian_wrist_reference,

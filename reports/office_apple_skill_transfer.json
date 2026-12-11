@@ -1,0 +1,468 @@
+{
+  "baseline_commit": "5bca711d7ef1f8c875f18e0bbf650ba4085ab984",
+  "scope": "Controller-only ScaleBFM mode 1. Frozen control logic and flags across three scenes and two generated objects.",
+  "runtime": {
+    "python": "3.12",
+    "mujoco-core": "4.1.0",
+    "mujoco-warp": "4.0.1",
+    "warp-lang": "1.19.0",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "fixture": "The original office desk is 0.74 m high. Coastal and Urban use the first screened workcell with an authored 0.69 m worktable.",
+  "placements": "The shifted case moves the square by 45 mm on the simulator world Y axis.",
+  "runs": [
+    {
+      "scene": "office",
+      "object": "apple",
+      "local_summary": "outputs/office_apple_mode1_transfer_1796973613/office_apple/summary.json",
+      "trials": [
+        {
+          "task": "lift_hold",
+          "case": "nominal",
+          "instruction": "Lift the red apple and keep holding it.",
+          "status": "passed",
+          "first_failure": null,
+          "metrics": {
+            "simulated_seconds": 6.914999999999875,
+            "max_lift_m": 0.14006061771473377,
+            "opposed_contact_steps": {
+              "close": 125,
+              "lift": 400
+            },
+            "hold_s": 1.57
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "nominal",
+          "instruction": "Put the red apple on the green square.",
+          "status": "passed",
+          "first_failure": null,
+          "metrics": {
+            "simulated_seconds": 11.470000000000393,
+            "max_lift_m": 0.14006061771473377,
+            "opposed_contact_steps": {
+              "close": 125,
+              "lift": 400,
+              "place": 211,
+              "release": 2
+            },
+            "hold_s": 2.34,
+            "placement_error_m": 0.019229460358870677,
+            "final_placement_rest_s": 2.1350000000000002
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "shifted_marker",
+          "instruction": "Put the red apple on the green square.",
+          "status": "passed",
+          "first_failure": null,
+          "metrics": {
+            "simulated_seconds": 11.920000000000464,
+            "max_lift_m": 0.14006061771473377,
+            "opposed_contact_steps": {
+              "close": 125,
+              "lift": 400,
+              "place": 301,
+              "release": 3
+            },
+            "hold_s": 2.5300000000000002,
+            "placement_error_m": 0.023706031326109885,
+            "final_placement_rest_s": 1.6600000000000001
+          }
+        },
+        {
+          "task": "lift_hold",
+          "case": "hidden_object",
+          "instruction": "Lift the red apple and keep holding it.",
+          "status": "passed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        }
+      ],
+      "scene_inputs": {
+        "outputs/worldlabs_scene/scene.xml": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+        "outputs/worldlabs_scene/manifest.json": "e4fa1d0237cdca5abd285430f715c9ac099c43e71e36a0e667f48ad873cc6d87",
+        "outputs/worldlabs_viewer/room.spz": "578508d8e7236c4e81fa44602041f9968ec9879e752c20da619b3af6073f153d"
+      }
+    },
+    {
+      "scene": "office",
+      "object": "orange",
+      "local_summary": "outputs/office_apple_mode1_transfer_1796973613/office_orange/summary.json",
+      "trials": [
+        {
+          "task": "lift_hold",
+          "case": "nominal",
+          "instruction": "Lift the orange fruit and keep holding it.",
+          "status": "failed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "nominal",
+          "instruction": "Put the orange fruit on the green square.",
+          "status": "failed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0,
+            "placement_error_m": 0.15000000000000002,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "shifted_marker",
+          "instruction": "Put the orange fruit on the green square.",
+          "status": "failed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0,
+            "placement_error_m": 0.15660459763365786,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "lift_hold",
+          "case": "hidden_object",
+          "instruction": "Lift the orange fruit and keep holding it.",
+          "status": "passed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        }
+      ],
+      "scene_inputs": {
+        "outputs/worldlabs_scene/scene.xml": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+        "outputs/worldlabs_scene/manifest.json": "e4fa1d0237cdca5abd285430f715c9ac099c43e71e36a0e667f48ad873cc6d87",
+        "outputs/worldlabs_viewer/room.spz": "578508d8e7236c4e81fa44602041f9968ec9879e752c20da619b3af6073f153d"
+      }
+    },
+    {
+      "scene": "coastal",
+      "object": "apple",
+      "local_summary": "outputs/office_apple_mode1_transfer_1796973613/coastal_apple/summary.json",
+      "trials": [
+        {
+          "task": "lift_hold",
+          "case": "nominal",
+          "instruction": "Lift the red apple and keep holding it.",
+          "status": "failed",
+          "first_failure": "lift:encoder_grip_lost",
+          "metrics": {
+            "simulated_seconds": 5.164999999999912,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {
+              "close": 116,
+              "lift": 13
+            },
+            "hold_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "nominal",
+          "instruction": "Put the red apple on the green square.",
+          "status": "failed",
+          "first_failure": "lift:encoder_grip_lost",
+          "metrics": {
+            "simulated_seconds": 5.164999999999912,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {
+              "close": 116,
+              "lift": 13
+            },
+            "hold_s": 0.0,
+            "placement_error_m": 0.1947342314413202,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "shifted_marker",
+          "instruction": "Put the red apple on the green square.",
+          "status": "failed",
+          "first_failure": "lift:encoder_grip_lost",
+          "metrics": {
+            "simulated_seconds": 5.164999999999912,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {
+              "close": 116,
+              "lift": 13
+            },
+            "hold_s": 0.0,
+            "placement_error_m": 0.19755502137069975,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "lift_hold",
+          "case": "hidden_object",
+          "instruction": "Lift the red apple and keep holding it.",
+          "status": "passed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        }
+      ],
+      "scene_inputs": {
+        "outputs/dex3_comparison_v2/scenes/coastal/scene.xml": "f0d14d67ca377ea9f319682b4dc7fc8d8cf75dcff58c76e82da0882885257853",
+        "outputs/dex3_comparison_v2/scenes/coastal/manifest.json": "7a914a31418edfb82f6ae3e3c7afc88409eab696b058a3f64bf5be3f805b6233",
+        "outputs/dex3_comparison_v2/scenes/coastal/scene.spz": "9d6f8388aefe89f4e891280a44fe21a1b9401905a69e595fb11869d277ea09d5",
+        "outputs/dex3_comparison_v2/scenes/coastal/workcell.json": "a96a9714f9f4fb789303178d785964d4568c4f3a63c483539d6c3cc3b422334f"
+      }
+    },
+    {
+      "scene": "coastal",
+      "object": "orange",
+      "local_summary": "outputs/office_apple_mode1_transfer_1796973613/coastal_orange/summary.json",
+      "trials": [
+        {
+          "task": "lift_hold",
+          "case": "nominal",
+          "instruction": "Lift the orange fruit and keep holding it.",
+          "status": "failed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "nominal",
+          "instruction": "Put the orange fruit on the green square.",
+          "status": "failed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0,
+            "placement_error_m": 0.15000000000000013,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "shifted_marker",
+          "instruction": "Put the orange fruit on the green square.",
+          "status": "failed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0,
+            "placement_error_m": 0.15660459763365836,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "lift_hold",
+          "case": "hidden_object",
+          "instruction": "Lift the orange fruit and keep holding it.",
+          "status": "passed",
+          "first_failure": "pregrasp:missing_object",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        }
+      ],
+      "scene_inputs": {
+        "outputs/dex3_comparison_v2/scenes/coastal/scene.xml": "f0d14d67ca377ea9f319682b4dc7fc8d8cf75dcff58c76e82da0882885257853",
+        "outputs/dex3_comparison_v2/scenes/coastal/manifest.json": "7a914a31418edfb82f6ae3e3c7afc88409eab696b058a3f64bf5be3f805b6233",
+        "outputs/dex3_comparison_v2/scenes/coastal/scene.spz": "9d6f8388aefe89f4e891280a44fe21a1b9401905a69e595fb11869d277ea09d5",
+        "outputs/dex3_comparison_v2/scenes/coastal/workcell.json": "a96a9714f9f4fb789303178d785964d4568c4f3a63c483539d6c3cc3b422334f"
+      }
+    },
+    {
+      "scene": "urban",
+      "object": "apple",
+      "local_summary": "outputs/office_apple_mode1_transfer_1796973613/urban_apple/summary.json",
+      "trials": [
+        {
+          "task": "lift_hold",
+          "case": "nominal",
+          "instruction": "Lift the red apple and keep holding it.",
+          "status": "failed",
+          "first_failure": "pregrasp:side_surface_unverified",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "nominal",
+          "instruction": "Put the red apple on the green square.",
+          "status": "failed",
+          "first_failure": "pregrasp:side_surface_unverified",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0,
+            "placement_error_m": 0.14999999999999986,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "shifted_marker",
+          "instruction": "Put the red apple on the green square.",
+          "status": "failed",
+          "first_failure": "pregrasp:side_surface_unverified",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0,
+            "placement_error_m": 0.1566045976336584,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "lift_hold",
+          "case": "hidden_object",
+          "instruction": "Lift the red apple and keep holding it.",
+          "status": "failed",
+          "first_failure": "pregrasp:side_surface_unverified",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        }
+      ],
+      "scene_inputs": {
+        "outputs/dex3_comparison_v2/scenes/urban/scene.xml": "485581cc7be2d6aa90f6218f3effd1fbc73fd89f55a8cfbb12ad358590944810",
+        "outputs/dex3_comparison_v2/scenes/urban/manifest.json": "ca643f620c9d414c2dbc17e7da27e927e6aaf1dbdd1fb3acb67d938a6f6ce520",
+        "outputs/dex3_comparison_v2/scenes/urban/scene.spz": "1926fcdd493872c21d8cf20697d0778b0336562bfde07b0468ab9abb6e0f0ed1",
+        "outputs/dex3_comparison_v2/scenes/urban/workcell.json": "839000e60365d9d3bb2b53ea3158ac97514c854ba9a2ddd66f46cce7dbd7748f"
+      }
+    },
+    {
+      "scene": "urban",
+      "object": "orange",
+      "local_summary": "outputs/office_apple_mode1_transfer_1796973613/urban_orange/summary.json",
+      "trials": [
+        {
+          "task": "lift_hold",
+          "case": "nominal",
+          "instruction": "Lift the orange fruit and keep holding it.",
+          "status": "failed",
+          "first_failure": "pregrasp:side_surface_unverified",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "nominal",
+          "instruction": "Put the orange fruit on the green square.",
+          "status": "failed",
+          "first_failure": "pregrasp:side_surface_unverified",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0,
+            "placement_error_m": 0.14999999999999986,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "pick_place",
+          "case": "shifted_marker",
+          "instruction": "Put the orange fruit on the green square.",
+          "status": "failed",
+          "first_failure": "pregrasp:side_surface_unverified",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0,
+            "placement_error_m": 0.1566045976336584,
+            "final_placement_rest_s": 0.0
+          }
+        },
+        {
+          "task": "lift_hold",
+          "case": "hidden_object",
+          "instruction": "Lift the orange fruit and keep holding it.",
+          "status": "failed",
+          "first_failure": "pregrasp:side_surface_unverified",
+          "metrics": {
+            "simulated_seconds": 0.0,
+            "max_lift_m": 0.0,
+            "opposed_contact_steps": {},
+            "hold_s": 0.0
+          }
+        }
+      ],
+      "scene_inputs": {
+        "outputs/dex3_comparison_v2/scenes/urban/scene.xml": "485581cc7be2d6aa90f6218f3effd1fbc73fd89f55a8cfbb12ad358590944810",
+        "outputs/dex3_comparison_v2/scenes/urban/manifest.json": "ca643f620c9d414c2dbc17e7da27e927e6aaf1dbdd1fb3acb67d938a6f6ce520",
+        "outputs/dex3_comparison_v2/scenes/urban/scene.spz": "1926fcdd493872c21d8cf20697d0778b0336562bfde07b0468ab9abb6e0f0ed1",
+        "outputs/dex3_comparison_v2/scenes/urban/workcell.json": "839000e60365d9d3bb2b53ea3158ac97514c854ba9a2ddd66f46cce7dbd7748f"
+      }
+    }
+  ],
+  "effective_configuration": {
+    "model": null,
+    "renderer": "warp_gaussian_rgb_mesh_depth",
+    "control": "mode-1",
+    "cartesian_wrist_reference": true,
+    "occluded_finish": false,
+    "active_view_retry": false,
+    "depth_trajectory": false,
+    "depth_prefix": false,
+    "depth_detour": false,
+    "side_grasp": "right",
+    "index_pinch": true,
+    "level_pinch": true,
+    "level_place": true,
+    "thumb_delay_s": 0.46,
+    "latch_index_pinch": false,
+    "preserve_lift_wrist": true,
+    "controller_only": true
+  }
+}
