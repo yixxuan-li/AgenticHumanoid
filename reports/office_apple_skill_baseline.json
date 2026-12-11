@@ -1,0 +1,148 @@
+{
+  "baseline": "office-apple-mode1-v1",
+  "scope": "Controller-only fixed-base office fixture with a generated apple. The recorded run covers one reconstruction and one object.",
+  "runtime": {
+    "python": "3.12",
+    "mujoco-core": "4.1.0",
+    "mujoco-warp": "4.0.1",
+    "warp-lang": "1.19.0",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "command": "PYTHONPATH=/tmp/reconstructed-hybrid-runtime .venv-skill-lab/bin/python scripts/evaluate_reconstructed_manipulation.py --controller-only --cartesian-wrist-reference --side-grasp right --index-pinch --level-pinch --level-place --thumb-delay .46 --preserve-lift-wrist --output /tmp/office-apple-mode1-v1",
+  "effective_configuration": {
+    "model": null,
+    "renderer": "warp_gaussian_rgb_mesh_depth",
+    "control": "mode-1",
+    "cartesian_wrist_reference": true,
+    "occluded_finish": false,
+    "active_view_retry": false,
+    "depth_trajectory": false,
+    "depth_prefix": false,
+    "depth_detour": false,
+    "side_grasp": "right",
+    "index_pinch": true,
+    "level_pinch": true,
+    "level_place": true,
+    "thumb_delay_s": 0.46,
+    "latch_index_pinch": false,
+    "preserve_lift_wrist": true,
+    "controller_only": true
+  },
+  "inputs": [
+    {
+      "path": "scripts/evaluate_reconstructed_manipulation.py",
+      "sha256": "8bcf265ac00c6374ec53907237f3398bfdf5b6a4473062f1d12538f6c84bbe0e"
+    },
+    {
+      "path": "scripts/run_pick.py",
+      "sha256": "00b91df837ed7b0fe675fe09fd6177fe32bfb2dc802c6960c0994ae5063229cc"
+    },
+    {
+      "path": "checkpoints/scalebfm_m.pt",
+      "sha256": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3"
+    },
+    {
+      "path": "outputs/worldlabs_scene/scene.xml",
+      "sha256": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3"
+    },
+    {
+      "path": "outputs/worldlabs_scene/manifest.json",
+      "sha256": "e4fa1d0237cdca5abd285430f715c9ac099c43e71e36a0e667f48ad873cc6d87"
+    },
+    {
+      "path": "outputs/worldlabs_viewer/room.spz",
+      "sha256": "578508d8e7236c4e81fa44602041f9968ec9879e752c20da619b3af6073f153d"
+    }
+  ],
+  "local_summary": {
+    "path": "outputs/apple_whole_tasks_acceptance/summary.json",
+    "sha256": "e7eac0fb1feed186a5c7f5a06d8c66383e820a6c6f1c125205bd768e4749e428"
+  },
+  "trials": [
+    {
+      "task": "lift_hold",
+      "case": "nominal",
+      "instruction": "Lift the red apple and keep holding it.",
+      "status": "passed",
+      "first_failure": null,
+      "metrics": {
+        "simulated_seconds": 6.914999999999875,
+        "max_lift_m": 0.14006061771473377,
+        "hold_s": 1.57
+      },
+      "local_trace": {
+        "path": "outputs/apple_whole_tasks_acceptance/lift_hold_nominal/metrics.json",
+        "sha256": "3e2785c0cb456670c24df967fbe82d4ab593171a3ec17445e74eccb582b112a3"
+      }
+    },
+    {
+      "task": "pick_place",
+      "case": "nominal",
+      "instruction": "Put the red apple on the green square.",
+      "status": "passed",
+      "first_failure": null,
+      "metrics": {
+        "simulated_seconds": 11.470000000000393,
+        "max_lift_m": 0.14006061771473377,
+        "hold_s": 2.34,
+        "placement_error_m": 0.019229460358870677,
+        "final_placement_rest_s": 2.1350000000000002
+      },
+      "local_trace": {
+        "path": "outputs/apple_whole_tasks_acceptance/pick_place_nominal/metrics.json",
+        "sha256": "f78686d2b51d4c6f6c3de1faf6e6c0e1a96952920b5db85e673d421a68a13648"
+      }
+    },
+    {
+      "task": "pick_place",
+      "case": "shifted_marker",
+      "instruction": "Put the red apple on the green square.",
+      "status": "passed",
+      "first_failure": null,
+      "metrics": {
+        "simulated_seconds": 11.920000000000464,
+        "max_lift_m": 0.14006061771473377,
+        "hold_s": 2.5300000000000002,
+        "placement_error_m": 0.023706031326109885,
+        "final_placement_rest_s": 1.6600000000000001
+      },
+      "local_trace": {
+        "path": "outputs/apple_whole_tasks_acceptance/pick_place_shifted_marker/metrics.json",
+        "sha256": "f44cda9d4631c10b6173b1218c5b0ab553d9f1ea5d80e2c23e37b2a4934b417b"
+      }
+    },
+    {
+      "task": "lift_hold",
+      "case": "hidden_object",
+      "instruction": "Lift the red apple and keep holding it.",
+      "status": "passed",
+      "first_failure": "pregrasp:missing_object",
+      "metrics": {
+        "simulated_seconds": 0.0,
+        "hidden_object_control_passed": true
+      },
+      "local_trace": {
+        "path": "outputs/apple_whole_tasks_acceptance/lift_hold_hidden_object/metrics.json",
+        "sha256": "b173a81d2301fbe2aa0fc7b1c7996ee9cc78b40306014efeb5d6f9835200b8ab"
+      }
+    }
+  ],
+  "local_videos": [
+    {
+      "task": "lift_hold/nominal",
+      "note": "Earlier successful lift with the same lift configuration and placement disabled.",
+      "path": "outputs/apple_level_pinch_success_video/lift_hold_nominal/synchronized.mp4",
+      "sha256": "f359915d555a97a6501c7de120f6ede3796b136d3110cf84f227ff79521e8fc4"
+    },
+    {
+      "task": "pick_place/nominal",
+      "path": "outputs/apple_whole_tasks_video_nominal/pick_place_nominal/synchronized.mp4",
+      "sha256": "7fddaa3ba566ec5328e67be41af5983c2a445e582bdc8ee94dd19e644953163c"
+    },
+    {
+      "task": "pick_place/shifted_marker",
+      "path": "outputs/apple_whole_tasks_video_shifted/pick_place_shifted_marker/synchronized.mp4",
+      "sha256": "2abfd03afb5906bf887309b6e2af30ecfbea2c741958d5de3baf843365ddbe39"
+    }
+  ]
+}

@@ -4,6 +4,9 @@ from enum import Enum
 import numpy as np
 
 
+HEAD_CAMERA_MOUNTS = {"head_rgbd": "head_link", "onboard": "torso_link"}
+
+
 class Truth(str, Enum):
     TRUE = "true"
     FALSE = "false"
@@ -33,11 +36,20 @@ class Observation:
     timestamp: float
     rgb: np.ndarray
     intrinsics: np.ndarray
-    world_from_camera: np.ndarray
+    world_from_camera: np.ndarray | None
     proprioception: dict
     source: str
     depth: np.ndarray | None = None
     oracle_poses: dict[str, Pose] = field(default_factory=dict)
+    encoder_joint_names: tuple[str, ...] | None = None
+    camera_name: str | None = None
+
+    def has_calibrated_depth(self) -> bool:
+        """Whether depth is aligned with RGB and has usable camera intrinsics."""
+        return (self.depth is not None and self.depth.ndim == 2
+                and self.depth.shape == self.rgb.shape[:2]
+                and self.intrinsics.shape == (3, 3) and np.isfinite(self.intrinsics).all()
+                and min(self.intrinsics[0, 0], self.intrinsics[1, 1]) > 0.)
 
 
 @dataclass

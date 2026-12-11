@@ -6,9 +6,14 @@ from typing import Any, Callable
 
 from humanoid_skill_lab.provenance import canonical_hash
 from humanoid_skill_lab.skills.dex3_transfer import check_program as check_dex3_program
-from humanoid_skill_lab.skills.runtime import SkillRuntime
+from humanoid_skill_lab.skills.runtime import SkillRuntime, onboard_program_unavailable, validate_onboard_belief
 from humanoid_skill_lab.skills.schema import V3_PRIMITIVES, check as check_stage_program
-from humanoid_skill_lab.types import Truth
+from humanoid_skill_lab.types import BeliefState, Truth
+
+
+def observe_onboard(ctx, now) -> BeliefState:
+    """Require fresh camera detections for the scene poses in a protocol belief."""
+    return validate_onboard_belief(ctx.observe(), now)
 
 
 @dataclass(frozen=True)
@@ -17,6 +22,7 @@ class SkillAdapter:
     kind: str
     validate_payload: Callable[[dict, dict], dict]
     execute: Callable[[Any, dict, dict, dict, Callable], Any]
+    unavailable_reason: str | Callable[[dict], str | None] | None = None
 
 
 ADAPTER_REGISTRY: dict[str, SkillAdapter] = {}
@@ -157,17 +163,13 @@ def check_situation_envelope(contract: dict, inputs: dict, belief) -> tuple[bool
         if max_obj is not None and math.hypot(ox, oy) > max_obj:
             return False, f"object_xy_offset_exceeded:{math.hypot(ox, oy):.3f}>{max_obj}"
 
-    # Check live belief root/object distance envelope if belief supplies poses and contract bounds reach.
+    # The robot base is the origin of a calibrated robot-relative detection.
     max_reach = sit.get("max_object_reach_m")
     obj_key = inputs.get("object")
     if max_reach is not None and isinstance(obj_key, str) and hasattr(belief, "poses"):
-        root_pose = belief.poses.get("robot_root")
         obj_pose = belief.poses.get(obj_key)
-        if root_pose is not None and obj_pose is not None:
-            dist = math.hypot(
-                float(obj_pose.position[0]) - float(root_pose.position[0]),
-                float(obj_pose.position[1]) - float(root_pose.position[1]),
-            )
+        if obj_pose is not None and obj_pose.frame == "robot_base" and obj_pose.source == "camera":
+            dist = math.hypot(*obj_pose.position[:2])
             if dist > max_reach:
                 return False, f"object_beyond_reach:{dist:.3f}>{max_reach}"
     return True, "within_envelope"
@@ -211,7 +213,7 @@ def _execute_stage_program(ctx, contract: dict, program: dict, inputs: dict, mak
             return make_result("cancelled", "host_cancelled", events=list(runtime.events))
         if now - started >= contract["execution"]["timeout_s"]:
             return make_result("timeout", "package_deadline", events=list(runtime.events))
-        runtime.update(now, ctx.observe())
+        runtime.update(now, observe_onboard(ctx, now))
         if runtime.outcome == "completed":
             assessment = _assess_with_finish(ctx, contract["success_criterion"], inputs)
             return make_result(
@@ -243,60 +245,7 @@ def _validate_navigation_payload(program: dict, contract: dict) -> dict:
 
 
 def _execute_navigation_skill(ctx, contract: dict, program: dict, inputs: dict, make_result):
-    started = previous = ctx.now()
-    events = [{"event": "navigation_start", "time_s": started, "planner": program["planner"], "inputs": dict(inputs)}]
-    if hasattr(ctx, "plan_navigation"):
-        route = ctx.plan_navigation(inputs, program)
-        if not route:
-            events.append({"event": "route_blocked", "time_s": ctx.now()})
-            return make_result("precondition_unmet", "navigation_route_blocked", events=events)
-        events.append({"event": "route_planned", "time_s": ctx.now(), "waypoints": len(route)})
-    else:
-        route = [inputs.get("goal_xy", [0.0, 0.0])]
-
-    if hasattr(ctx, "execute_navigation"):
-        status = ctx.execute_navigation(route, program, inputs)
-        now = ctx.now()
-        if not math.isfinite(now) or now < previous:
-            raise ValueError("Host clock must be finite and monotonic")
-        events.append({"event": "navigation_exec", "time_s": now, "host_status": status})
-        if ctx.cancelled():
-            return make_result("cancelled", "host_cancelled", events=events)
-        if now - started >= contract["execution"]["timeout_s"]:
-            return make_result("timeout", "package_deadline", events=events)
-        if status != "completed":
-            return make_result("failure", str(status), events=events)
-    else:
-        # Tick-driven navigation host fallback (uses ctx.provider.set_navigation_goal or ctx.advance).
-        goal_xy = route[-1]
-        tol = float(inputs.get("finish_config", {}).get("tolerance_m", program["goal_tolerance_m"]))
-        while True:
-            now = ctx.now()
-            if not math.isfinite(now) or now < previous:
-                raise ValueError("Host clock must be finite and monotonic")
-            previous = now
-            if ctx.cancelled():
-                return make_result("cancelled", "host_cancelled", events=events)
-            if now - started >= contract["execution"]["timeout_s"]:
-                return make_result("timeout", "package_deadline", events=events)
-            belief = ctx.observe()
-            root_pose = belief.poses.get("robot_root") if hasattr(belief, "poses") else None
-            if root_pose is not None:
-                dist = math.hypot(float(root_pose.position[0]) - goal_xy[0], float(root_pose.position[1]) - goal_xy[1])
-                if dist <= tol:
-                    events.append({"event": "goal_reached", "time_s": now, "error_m": dist})
-                    break
-            ctx.advance()
-            if ctx.now() <= now:
-                raise ValueError("Host advance() must advance simulation time")
-
-    assessment = _assess_with_finish(ctx, contract["success_criterion"], inputs)
-    return make_result(
-        "success" if assessment.success == Truth.TRUE else "failure",
-        "criterion_satisfied" if assessment.success == Truth.TRUE else "success_not_established",
-        assessment=assessment,
-        events=events,
-    )
+    return make_result("precondition_unmet", "onboard_navigation_unavailable")
 
 
 def _validate_dex3_payload(program: dict, contract: dict) -> dict:
@@ -404,36 +353,18 @@ def _validate_wholebody_mobile_payload(program: dict, contract: dict) -> dict:
 
 
 def _execute_wholebody_mobile_skill(ctx, contract: dict, program: dict, inputs: dict, make_result):
-    started = ctx.now()
-    events = [
-        {
-            "event": "wholebody_mobile_start",
-            "time_s": started,
-            "task_kind": program["task_kind"],
-            "inputs": dict(inputs),
-        }
-    ]
-    if not hasattr(ctx, "execute_wholebody_mobile"):
-        return make_result("failure", "host_missing_wholebody_mobile_executor", events=events)
-    outcome = ctx.execute_wholebody_mobile(program, inputs)
-    events.append({"event": "wholebody_mobile_end", "time_s": ctx.now(), "outcome": outcome})
-    if outcome != "completed":
-        return make_result("failure", str(outcome), events=events)
-    assessment = _assess_with_finish(ctx, contract["success_criterion"], inputs)
-    return make_result(
-        "success" if assessment.success == Truth.TRUE else "failure",
-        "criterion_satisfied" if assessment.success == Truth.TRUE else "success_not_established",
-        assessment=assessment,
-        events=events,
-    )
+    return make_result("precondition_unmet", "onboard_wholebody_mobile_unavailable")
 
 
 def register_builtin_adapters() -> None:
-    register_adapter(SkillAdapter("stage_program", _validate_stage_payload, _execute_stage_program))
-    register_adapter(SkillAdapter("navigation_skill", _validate_navigation_payload, _execute_navigation_skill))
+    register_adapter(SkillAdapter("stage_program", _validate_stage_payload, _execute_stage_program,
+                                  onboard_program_unavailable))
+    register_adapter(SkillAdapter("navigation_skill", _validate_navigation_payload,
+                                  _execute_navigation_skill, "onboard_navigation_unavailable"))
     register_adapter(SkillAdapter("dex3_manipulation_skill", _validate_dex3_payload, _execute_dex3_manipulation_skill))
     register_adapter(SkillAdapter("composite_skill", _validate_composite_payload, _execute_composite_skill))
-    register_adapter(SkillAdapter("wholebody_mobile_skill", _validate_wholebody_mobile_payload, _execute_wholebody_mobile_skill))
+    register_adapter(SkillAdapter("wholebody_mobile_skill", _validate_wholebody_mobile_payload,
+                                  _execute_wholebody_mobile_skill, "onboard_wholebody_mobile_unavailable"))
 
 
 register_builtin_adapters()

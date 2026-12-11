@@ -1,7 +1,30 @@
 """Feedback stage interpreter. No eval, exec, imports, or simulator handles."""
-from .schema import check
+from .schema import ADAPTIVE_PRIMITIVES, check
 from .primitives import start
-from humanoid_skill_lab.types import Truth
+from humanoid_skill_lab.types import BeliefState, Truth
+
+
+def onboard_program_unavailable(program):
+    """Return a preflight rejection for recipes that require retired inputs."""
+    primitives = {stage["primitive"] for stage in program["stages"]}
+    if "snapshot" in primitives:
+        return "spatial_memory_unavailable"
+    if primitives & ({"navigate_waypoint", "move_root_world"} | ADAPTIVE_PRIMITIVES):
+        return "onboard_navigation_unavailable"
+    if "move_hand_world" in primitives:
+        return "onboard_manipulation_unavailable"
+    return None
+
+
+def validate_onboard_belief(belief, now):
+    if (not isinstance(belief, BeliefState) or not 0. <= now - belief.timestamp <= .25
+            or belief.root_position is not None or "robot_root" in belief.poses
+            or any(pose.source != "camera" or pose.frame not in {"camera_optical", "robot_base"}
+                   or pose.timestamp != belief.timestamp for pose in belief.poses.values())):
+        raise ValueError(
+            "Skill protocol requires current onboard robot-relative observations (invalid, stale, or privileged belief)"
+        )
+    return belief
 
 
 class SkillRuntime:
@@ -16,10 +39,18 @@ class SkillRuntime:
         self.outcome = "running"
         self.reason = None
         self.events = []
-        self.pose_memory = {}
+        self.unavailable_reason = onboard_program_unavailable(self.program)
 
     def update(self, now, belief):
         if self.outcome != "running":
+            return
+        try:
+            if self.unavailable_reason is not None:
+                raise ValueError(self.unavailable_reason)
+            validate_onboard_belief(belief, now)
+        except ValueError as error:
+            self.outcome, self.reason = "failure", str(error)
+            self.events.append({"timestamp": now, "event": "primitive_rejected", "reason": self.reason})
             return
         if self.stage is None:
             if self.next_id is None:
@@ -32,12 +63,9 @@ class SkillRuntime:
             self.started = now
             self.visits += 1
             try:
-                decision = start(self.stage, belief, self.provider, now, self.program.get("frame", "world"), memory=self.pose_memory)
+                decision = start(self.stage, belief, self.provider, now, self.program.get("frame", "world"))
                 if decision is not None:
                     self.events.append({"timestamp": now, "event": "adaptive_decision", "stage": self.stage["id"], **decision})
-                if self.stage["primitive"] == "snapshot":
-                    self.events.append({"timestamp":now,"event":"pose_snapshot", "poses":{
-                        name:vars(self.pose_memory["snapshot_"+name]) for name in self.stage["parameters"]["references"]}})
             except ValueError as error:
                 self.outcome, self.reason = "failure", str(error)
                 self.events.append({"timestamp": now, "event": "primitive_rejected", "reason": self.reason})

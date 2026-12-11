@@ -1,6 +1,8 @@
 """Compatibility and coordinate tests for the merged reconstruction/skill paths."""
 import json
 from pathlib import Path
+import subprocess
+import sys
 import numpy as np
 import pytest
 from humanoid_skill_lab.integrations.reconstructed_scene import load_scene
@@ -57,7 +59,7 @@ def test_online_environment_uses_old_scene_spawn_without_adding_task_objects(sce
     with pytest.raises(KeyError):env.simulator.mujoco_model.body('env_cube')
     camera=OnboardCamera(env.simulator.mujoco_model,object_bodies={})
     try:
-        observation=camera.observe(env.simulator.mujoco_data,'oracle_debug')
+        observation=camera.observe(env.simulator.mujoco_data,'onboard_vision')
         assert observation.oracle_poses=={}
     finally:camera.close()
     assert load_scene(scene)['identity']==context['identity']
@@ -69,3 +71,18 @@ def test_imported_push_requires_declared_benchmark_instead_of_fake_fixture(scene
     with pytest.raises(ValueError,match='declared task bindings'):
         run_episode(load(ROOT/'humanoid_skill_lab/configs/push.json'),{'scene_directory':str(scene)},tmp_path/'rejected')
     assert not (tmp_path/'rejected').exists()
+
+
+@pytest.mark.parametrize(("script", "args", "failure"), [
+    ("run_pick.py", [], "onboard_manipulation_unavailable"),
+    ("run_skill_agent.py", ["--task", "navigate"], "onboard_navigation_unavailable"),
+    ("run_scalebfm.py", ["--task", "squat"], "onboard_control_unavailable"),
+    ("run_scalebfm.py", ["--task", "reach"], "onboard_control_unavailable"),
+    ("run_scalebfm_isaac.py", ["--task", "explore"], "onboard_control_unavailable"),
+])
+def test_retired_runners_refuse_before_reading_scene_or_starting_physics(tmp_path, script, args, failure):
+    result = subprocess.run([sys.executable, str(ROOT / "scripts" / script), *args],
+                            cwd=tmp_path, text=True, capture_output=True, timeout=10)
+    assert result.returncode == 2
+    assert failure in result.stderr
+    assert not list(tmp_path.iterdir())

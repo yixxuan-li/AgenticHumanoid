@@ -30,12 +30,13 @@ class GPTClient:
         import httpx
 
         self.key = os.environ.get(config.get("key_env", "OPENAI_API_KEY")) or os.environ.get("GPT_API_KEY")
-        self.model = os.environ.get("OPENAI_MODEL") or config.get("model")
+        use_env_endpoint = config.get("allow_env_endpoint_override", True)
+        self.model = (os.environ.get("OPENAI_MODEL") if use_env_endpoint else None) or config.get("model")
         if not self.key or not self.model:
             raise GPTError("API credentials and a model must be explicitly configured")
         self.client = OpenAI(
             api_key=self.key,
-            base_url=os.environ.get("OPENAI_BASE_URL") or config.get("base_url"),
+            base_url=(os.environ.get("OPENAI_BASE_URL") if use_env_endpoint else None) or config.get("base_url"),
             timeout=config.get("timeout_seconds", 90),
             max_retries=0,
             http_client=httpx.Client(trust_env=config.get("trust_env", True)),

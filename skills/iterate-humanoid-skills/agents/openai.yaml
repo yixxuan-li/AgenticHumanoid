@@ -1,0 +1,4 @@
+interface:
+  display_name: "Iterate Humanoid Skills"
+  short_description: "Measure and improve onboard robot skills"
+  default_prompt: "Run a controlled improvement cycle on the current onboard humanoid skill."

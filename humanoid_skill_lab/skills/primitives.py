@@ -5,24 +5,25 @@ from humanoid_skill_lab.types import Truth
 from .schema import ADAPTIVE_PRIMITIVES
 
 
-def start(stage, belief, provider, now, frame="world", memory=None):
+def start(stage, belief, provider, now, frame="world"):
     primitive, p = stage["primitive"], stage["parameters"]
-    memory = {} if memory is None else memory
+    if primitive == "snapshot":
+        raise ValueError("spatial_memory_unavailable")
+
     def pose_for(name, max_age=.25):
-        pose = memory.get(name) if name.startswith("snapshot_") else belief.poses.get(name)
-        if pose is None or pose.frame != "world" or now-pose.timestamp > max_age or pose.timestamp > now:
+        if name.startswith("snapshot_"):
+            raise ValueError("spatial_memory_unavailable")
+        pose = belief.poses.get(name)
+        if (pose is None or pose.frame != "world" or pose.timestamp != belief.timestamp
+                or not 0. <= now - pose.timestamp <= min(max_age, .25)):
             raise ValueError("Target pose is absent, stale, or in an unsupported frame")
         return pose
-    if primitive == "snapshot":
-        captured = {"snapshot_"+name:pose_for(name) for name in p["references"]}
-        memory.update(captured)
-        return
     body = p.get("hand", "right") + "_wrist_yaw_link"
     current, _ = provider.sample(now, [0])
     rotation = provider.frame_rotation if frame == "episode" else np.eye(3)
     if p.get("offset_frame") == "goal":
         refs = p["direction_references"]
-        a,b = [np.asarray(pose_for(name,p.get("max_pose_age",.25) if name.startswith("snapshot_") else .25).position) for name in refs]
+        a,b = [np.asarray(pose_for(name).position) for name in refs]
         direction = b-a
         if np.linalg.norm(direction[:2]) < .015:
             raise ValueError("Goal direction is degenerate")

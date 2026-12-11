@@ -42,9 +42,8 @@ def test_retries_have_finite_global_bound():
         {'id':'observe','primitive':'observe','parameters':{'duration':.1},'timeout':.2,
          'success_when':'visible(object)','on_timeout':'observe'}]}
     runtime=SkillRuntime(p,provider())
-    belief=BeliefState(0,{}, {})
     for now in np.arange(0,2,.02):
-        runtime.update(float(now),belief)
+        runtime.update(float(now), BeliefState(float(now), {}, {}))
     assert runtime.outcome=='failure'
     assert runtime.reason=='transition_budget_exhausted'
     assert runtime.visits==2
@@ -66,6 +65,21 @@ def test_stale_pose_rejected(program):
     r.update(1,BeliefState(1,{'object':pose},{}))
     assert r.outcome=='failure'
     assert 'stale' in r.reason
+
+
+@pytest.mark.parametrize(("primitive", "reason"), [
+    ("move_root_world", "onboard_navigation_unavailable"),
+    ("move_hand_world", "onboard_manipulation_unavailable"),
+])
+def test_direct_runtime_rejects_world_motion_before_sampling_provider(primitive, reason):
+    program = {"name": "archived_move", "version": 1, "max_transitions": 1, "stages": [
+        {"id": "move", "primitive": primitive, "parameters": {"position": [.1, 0., .76], "duration": 1.}}
+    ]}
+    runtime = SkillRuntime(program, object())
+    runtime.update(0., BeliefState(0., {}, {}))
+    assert runtime.outcome == "failure"
+    assert runtime.reason == reason
+    assert runtime.visits == 0
 
 
 def test_unknown_and_stale_beliefs():

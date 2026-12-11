@@ -62,10 +62,14 @@ class WarpSceneCamera:
             wp.copy(destination, wp.array(source.reshape(1, len(source), *dtype._shape_),
                                           dtype=dtype, device=destination.device))
 
-    def render(self):
-        for context in (self.rgb_context, self.depth_context):
-            self.mjw.refit_bvh(self.model, self.data, context)
-            self.mjw.render(self.model, self.data, context)
+    def render_rgb(self):
+        self.mjw.refit_bvh(self.model, self.data, self.rgb_context)
+        self.mjw.render(self.model, self.data, self.rgb_context)
         self.mjw.get_rgb(self.rgb_context, 0, self.rgb)
-        rgb = np.rint(np.clip(self.rgb.numpy()[0], 0, 1) * 255).astype(np.uint8)
+        return np.rint(np.clip(self.rgb.numpy()[0], 0, 1) * 255).astype(np.uint8)
+
+    def render(self):
+        rgb = self.render_rgb()
+        self.mjw.refit_bvh(self.model, self.data, self.depth_context)
+        self.mjw.render(self.model, self.data, self.depth_context)
         return rgb, self.depth_context.depth_data.numpy()[0].reshape(self.depth_shape)

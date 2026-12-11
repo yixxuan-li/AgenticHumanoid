@@ -5,7 +5,7 @@ import pytest
 
 from humanoid_skill_lab.skills.protocol import Assessment, load_package, run
 from humanoid_skill_lab.skills.protocol_adapters import wholebody_mobile_contract
-from humanoid_skill_lab.skills.wholebody_mobile import DEFAULT_CORRIDORS, default_spec
+from humanoid_skill_lab.skills.wholebody_mobile import default_spec, run_mobile_manipulation
 from humanoid_skill_lab.types import BeliefState, Truth
 
 
@@ -23,7 +23,7 @@ class _MockMobileHost:
         return BeliefState(self.t, {}, {})
 
     def check(self, condition, belief):
-        return Truth.TRUE
+        pytest.fail(f"Retired package evaluated a host precondition: {condition}")
 
     def cancelled(self):
         return False
@@ -45,13 +45,18 @@ class _MockMobileHost:
 
 @pytest.mark.parametrize("task_kind", ["ground_pick_5m", "bimanual_carry_5m", "bimanual_handoff_5m"])
 @pytest.mark.parametrize("scene_name", ["coastal", "urban"])
-def test_default_spec_corridors_exceed_5m(task_kind, scene_name):
+def test_default_spec_does_not_supply_corridors(task_kind, scene_name):
     spec = default_spec(task_kind, scene_name)
     assert spec.task_kind == task_kind
-    dx = spec.end_xy[0] - spec.start_xy[0]
-    dy = spec.end_xy[1] - spec.start_xy[1]
-    assert (dx * dx + dy * dy) ** 0.5 >= 5.2
-    assert scene_name in DEFAULT_CORRIDORS
+    assert spec.start_xy is None
+    assert spec.end_xy is None
+
+
+def test_legacy_mobile_runner_stops_before_creating_rollout(tmp_path):
+    output = tmp_path / "rollout"
+    with pytest.raises(RuntimeError, match="no_feasible_corridor"):
+        run_mobile_manipulation(default_spec("ground_pick_5m"), output, device="cpu")
+    assert not output.exists()
 
 
 def test_wholebody_mobile_contract_rejects_short_travel():
@@ -78,7 +83,7 @@ def test_wholebody_mobile_contract_rejects_short_travel():
         ("bimanual_handoff_5m_v1", "bimanual_handoff_5m"),
     ],
 )
-def test_exported_wholebody_mobile_packages_load_and_run(pkg_name, expected_kind):
+def test_exported_wholebody_mobile_packages_load_but_block_legacy_execution(pkg_name, expected_kind):
     pkg_dir = Path("skill_library") / pkg_name
     contract, payload = load_package(pkg_dir)
     assert contract["protocol_version"] == "2.0"
@@ -88,5 +93,6 @@ def test_exported_wholebody_mobile_packages_load_and_run(pkg_name, expected_kind
 
     host = _MockMobileHost("completed")
     result = run(host, {"scene": "urban"}, package=pkg_dir)
-    assert result.status == "success"
-    assert host.calls == [(expected_kind, "urban")]
+    assert result.status == "precondition_unmet"
+    assert result.reason == "onboard_wholebody_mobile_unavailable"
+    assert host.calls == []

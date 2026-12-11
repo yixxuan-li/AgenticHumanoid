@@ -2,7 +2,7 @@
 import cv2
 import numpy as np
 from scipy.spatial.transform import Rotation
-from humanoid_skill_lab.types import BeliefState, Pose, Truth
+from humanoid_skill_lab.types import HEAD_CAMERA_MOUNTS, BeliefState, Pose, Truth
 
 
 def observed_region_membership(obj, target, geometry):
@@ -21,21 +21,23 @@ def observed_region_membership(obj, target, geometry):
 
 
 class StateEstimator:
-    def __init__(self, mode, enabled_objects=True, workspace=None, object_geometry=None, waypoints=0):
-        if mode not in {"oracle_debug", "onboard_vision"}:
-            raise ValueError("Unknown observation mode")
-        self.mode = mode
+    def __init__(self, mode, enabled_objects=True, workspace=None, object_geometry=None, waypoints=0,
+                 *, connected_regions=False):
+        if mode != "onboard_vision":
+            raise ValueError("Skill inference requires onboard_vision")
         self.enabled_objects = enabled_objects
-        self.workspace = workspace
-        self.geometry = object_geometry or {"shape":"box", "halfsize":[.04]*3}
         self.waypoints = waypoints
+        self.connected_regions = connected_regions
 
     def update(self, obs):
-        if self.mode == "onboard_vision" and obs.oracle_poses:
+        if obs.oracle_poses:
             raise ValueError("Oracle poses must never enter onboard perception")
+        if (obs.source != "camera" or obs.world_from_camera is not None
+                or not obs.proprioception.keys() <= {"joint_position"}):
+            raise ValueError("Perception accepts only onboard RGB-D and joint encoders")
+        if obs.camera_name not in HEAD_CAMERA_MOUNTS:
+            raise ValueError("Perception requires an identified onboard head camera")
         if not self.enabled_objects:
-            if obs.oracle_poses:
-                raise ValueError("No task object bindings are declared for this scene")
             return BeliefState(obs.timestamp, {}, {})
         masks = {}
         hsv = cv2.cvtColor(obs.rgb, cv2.COLOR_RGB2HSV)
@@ -44,59 +46,30 @@ class StateEstimator:
         for index, (low, high) in enumerate([(85,100),(140,165)][:self.waypoints]):
             masks[f"waypoint_{index+1}"] = ((hsv[:,:,0] >= low) & (hsv[:,:,0] < high)
                                                    & (hsv[:,:,1] > 120) & (hsv[:,:,2] > 40))
-        poses = dict(obs.oracle_poses) if self.mode == "oracle_debug" else {}
+        poses = {}
         confidence = {}
+        depth = obs.depth if obs.has_calibrated_depth() else None
         for name, mask in masks.items():
             count = int(mask.sum())
             confidence[name] = min(1., count/100.)
-            if self.mode == "onboard_vision" and count >= 15 and obs.depth is not None:
-                y, x = np.nonzero(mask & np.isfinite(obs.depth) & (obs.depth > .05) & (obs.depth < 3))
+            if count >= 15 and depth is not None:
+                valid = mask & np.isfinite(depth) & (depth > .05) & (depth < 3)
+                if self.connected_regions:
+                    _, labels, stats, _ = cv2.connectedComponentsWithStats(valid.astype(np.uint8))
+                    regions = stats[1:, cv2.CC_STAT_AREA]
+                    if not len(regions) or regions.max() < 15:
+                        continue
+                    valid = labels == int(np.argmax(regions) + 1)
+                    confidence[name] = min(1., float(regions.max()) / 100.)
+                y, x = np.nonzero(valid)
                 if len(x) < 15:
                     continue
-                z = obs.depth[y, x]
+                z = depth[y, x]
                 points = np.stack([(x-obs.intrinsics[0,2])*z/obs.intrinsics[0,0],
                                    (y-obs.intrinsics[1,2])*z/obs.intrinsics[1,1], z], axis=1)
-                world = points @ obs.world_from_camera[:3,:3].T + obs.world_from_camera[:3,3]
-                if self.workspace:
-                    area = self.workspace
-                    local = (world-np.asarray(area["origin"])) @ Rotation.from_euler("z", area["yaw"]).as_matrix()
-                    keep = np.all((local >= area["lower"]) & (local <= area["upper"]), axis=1)
-                    world = world[keep]
-                    mask[:] = False
-                    mask[y[keep], x[keep]] = True
-                    confidence[name] = min(1., len(world)/100.)
-                    if len(world) < 15:
-                        continue
-                position = np.median(world, axis=0)
-                quaternion = (1., 0, 0, 0)
-                # A surface median is biased toward the visible front face.
-                # Fit the known upright cube's top face in metric world XY.
-                if name == "object":
-                    top_z = np.quantile(world[:,2], .9)
-                    top = world[world[:,2] >= top_z-.003]
-                    if len(top) < 12:
-                        continue
-                    rectangle = cv2.minAreaRect(top[:,:2].astype(np.float32))
-                    if min(rectangle[1]) < min(self.geometry["halfsize"][:2])*.8 or max(rectangle[1]) > max(self.geometry["halfsize"][:2])*2.75:
-                        confidence[name] *= .3
-                        continue
-                    position[:2] = rectangle[0]
-                    position[2] = top_z-self.geometry["halfsize"][2]
-                    angle=rectangle[2]
-                    if self.geometry['shape']=='box':
-                        w,h=rectangle[1];sx,sy=np.asarray(self.geometry['halfsize'][:2])*2
-                        if abs(w-sx)+abs(h-sy)>abs(w-sy)+abs(h-sx):angle+=90
-                    quaternion = tuple(Rotation.from_euler("z", angle, degrees=True).as_quat(scalar_first=True))
-                else:
-                    # Known flat square marker. Visible edge
-                    # extrema reduce perspective and partial-occlusion bias.
-                    plane = world[np.abs(world[:,2]-np.median(world[:,2])) < .003]
-                    if len(plane) < 12:
-                        continue
-                    position[:2] = (plane[:,:2].min(axis=0)+plane[:,:2].max(axis=0))/2
-                    rectangle=cv2.minAreaRect(plane[:,:2].astype(np.float32))
-                    quaternion=tuple(Rotation.from_euler('z',rectangle[2],degrees=True).as_quat(scalar_first=True))
-                poses[name] = Pose(tuple(position), quaternion, "world", obs.timestamp, "camera")
+                position = np.median(points, axis=0)
+                poses[name] = Pose(tuple(position), (1., 0., 0., 0.), "camera_optical",
+                                   obs.timestamp, "camera")
         predicates = {"visible(object)": Truth.TRUE if masks["object"].sum() >= 15 else Truth.UNKNOWN,
                       "hand_free(right)": Truth.UNKNOWN, "object_in_region(object,target)": Truth.UNKNOWN}
         for name in ["target", *[f"waypoint_{i+1}" for i in range(self.waypoints)]]:
@@ -104,9 +77,4 @@ class StateEstimator:
             predicates[f"poses_available(object,{name})"]=Truth.TRUE if {"object",name}<=poses.keys() else Truth.UNKNOWN
             atom=f"object_in_region(object,{name})"
             predicates[atom]=Truth.UNKNOWN
-            if {"object", name} <= poses.keys():
-                inside=observed_region_membership(poses['object'],poses[name],self.geometry)
-                predicates[atom] = Truth.TRUE if inside else Truth.FALSE
-        # Hand occupancy lacks a tactile or gripper detector: keep unknown.
-        root = obs.proprioception.get("root_position")
-        return BeliefState(obs.timestamp, poses, predicates, confidence, tuple(root) if root is not None else None)
+        return BeliefState(obs.timestamp, poses, predicates, confidence)

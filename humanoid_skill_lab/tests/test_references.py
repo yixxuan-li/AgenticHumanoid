@@ -1,4 +1,5 @@
 import numpy as np
+from dataclasses import replace
 import pytest
 import torch
 from scipy.spatial.transform import Rotation
@@ -43,17 +44,41 @@ def test_future_offsets_and_uncontrolled_bodies_are_preserved():
 
 def test_vision_rejects_oracle_truth():
     obs=Observation(0,np.zeros((24,32,3),dtype=np.uint8),np.eye(3),np.eye(4),{},'camera',
-                    np.ones((24,32)),{'object':Pose((0,0,0),(1,0,0,0),'world',0,'oracle')})
+                    np.ones((24,32)),{'object':Pose((0,0,0),(1,0,0,0),'world',0,'oracle')},
+                    camera_name="head_rgbd")
     with pytest.raises(ValueError):StateEstimator('onboard_vision').update(obs)
     obs.oracle_poses={};obs.depth=None
+    with pytest.raises(ValueError, match="only onboard"):
+        StateEstimator('onboard_vision').update(obs)
+    obs.world_from_camera = None
     result=StateEstimator('onboard_vision').update(obs)
     assert not result.poses
+    for camera_name in (None, "overview"):
+        with pytest.raises(ValueError, match="identified onboard head camera"):
+            StateEstimator("onboard_vision").update(replace(obs, camera_name=camera_name))
+
+
+def test_connected_rgbd_detection_uses_one_depth_supported_region():
+    rgb = np.zeros((20, 40, 3), dtype=np.uint8)
+    rgb[5:10, 4:9, 0] = 255
+    rgb[5:10, 25:29, 0] = 255
+    rgb[10:17, 30:37, 0] = 255
+    depth = np.ones(rgb.shape[:2])
+    depth[5:10, 25:29] = 2.
+    depth[10:17, 30:37] = np.nan
+    intrinsics = np.array([[40., 0., 20.], [0., 40., 10.], [0., 0., 1.]])
+    obs = Observation(0., rgb, intrinsics, None, {}, "camera", depth, camera_name="head_rgbd")
+    detector = StateEstimator("onboard_vision", connected_regions=True)
+    np.testing.assert_allclose(detector.update(obs).poses["object"].position, [-.35, -.075, 1.])
+    obs.depth[:] = np.nan
+    assert "object" not in detector.update(obs).poses
 
 
 @pytest.mark.integration
 def test_official_loop_uses_live_references_and_preserves_history(tmp_path):
     from humanoid_skill_lab.integrations.scalebridge.backend import EagerBFMAgent,OnlineEnv
-    from humanoid_skill_lab.runner import make_scene
+    from humanoid_skill_lab.runner import add_fixture_camera, make_scene
+    from humanoid_skill_lab.integrations.scalebridge.backend import SOURCE
     agent=EagerBFMAgent(tmp_path,device='cpu',mode=2)
     provider=ReferenceProvider(agent.get_meta_data())
     env=OnlineEnv(agent.get_meta_data(),make_scene(tmp_path,{}),provider,device='cpu')
@@ -76,24 +101,71 @@ def test_official_loop_uses_live_references_and_preserves_history(tmp_path):
 def test_controlled_rgbd_localizes_from_images_without_object_truth(tmp_path):
     import json
     from humanoid_skill_lab.provenance import ROOT
-    from humanoid_skill_lab.runner import make_scene
+    from humanoid_skill_lab.runner import add_fixture_camera, make_scene
+    from humanoid_skill_lab.integrations.scalebridge.backend import SOURCE
     from humanoid_skill_lab.perception.onboard_camera import OnboardCamera
+    from humanoid_skill_lab.skills.stationary_reach import command_stationary_reach
     import mujoco
     metadata=json.loads((ROOT/'checkpoints/scalebfm_m_metadata.json').read_text())
     m=mujoco.MjModel.from_xml_path(str(make_scene(tmp_path,{})));d=mujoco.MjData(m)
+    asset = SOURCE / "ScaleBridge/scalebridge/data/robot/g1_29dof/g1_29dof.xml"
+    calibration_spec = mujoco.MjSpec.from_file(str(asset))
+    calibration_spec.delete(calibration_spec.geom("floor"))
+    add_fixture_camera(calibration_spec)
+    calibration = calibration_spec.compile()
     d.qpos[:7]=[0,0,.76,1,0,0,0]
     for name,value in zip(metadata['joint_names'],metadata['default_dof_pos']):
         d.qpos[m.jnt_qposadr[m.joint(name).id]]=value
     mujoco.mj_forward(m,d)
-    camera=OnboardCamera(m)
+    camera=OnboardCamera(m, joint_names=metadata["joint_names"])
     try:
         obs=camera.observe(d,'onboard_vision')
         assert obs.oracle_poses=={}
         belief=StateEstimator('onboard_vision').update(obs)
         assert belief.poses['object'].source=='camera'
         assert belief.poses['target'].source=='camera'
-        # Evaluation-only comparison is outside the estimator's input boundary.
-        assert np.linalg.norm(np.array(belief.poses['object'].position)-d.xpos[m.body('env_cube').id])<.01
-        assert np.linalg.norm(np.array(belief.poses['target'].position)[:2]-d.xpos[m.body('env_target').id,:2])<.01
+        assert obs.world_from_camera is None
+        assert set(obs.proprioception) == {"joint_position"}
+        assert obs.encoder_joint_names == tuple(metadata["joint_names"])
+        assert obs.camera_name == "onboard"
+        addresses = [m.joint(name).qposadr[0] for name in metadata["joint_names"]]
+        np.testing.assert_allclose(obs.proprioception["joint_position"], d.qpos[addresses])
+        assert belief.root_position is None
+        assert all(pose.frame == "camera_optical" and pose.position[2] > 0
+                   for pose in belief.poses.values())
+        detection = belief.poses["object"]
+        wrist_name = "right_wrist_yaw_link"
+        provider = ReferenceProvider({"selected_body_names": ["pelvis", wrist_name]})
+        initial = np.array([[0., 0., 0.], [.2, -.2, -.2]])
+        provider.reset(initial, np.tile([1., 0., 0., 0.], (2, 1)))
+        target = command_stationary_reach(provider, calibration, "onboard", metadata["joint_names"], obs)
+        camera_id = m.camera("onboard").id
+        expected = (d.cam_xpos[camera_id] - d.qpos[:3]
+                    + d.cam_xmat[camera_id].reshape(3, 3)
+                    @ (np.array([1., -1., -1.]) * detection.position))
+        # The rendered fixture round-trips its mount through MJCF text.
+        np.testing.assert_allclose(target, expected, atol=1e-6, rtol=0.)
+        positions, _ = provider.sample(obs.timestamp + 2.0, [0])
+        np.testing.assert_allclose(positions[0, 0], initial[0])
+        np.testing.assert_allclose(positions[0, 1], expected, atol=1e-6, rtol=0.)
+        d.qpos[:3] += [1.0, 2.0, 0.3]
+        mujoco.mj_forward(m, d)
+        provider.reset(initial, np.tile([1., 0., 0., 0.], (2, 1)))
+        repeated = command_stationary_reach(provider, calibration, "onboard", metadata["joint_names"], obs)
+        np.testing.assert_array_equal(repeated, target)
+        privileged = replace(obs, world_from_camera=np.eye(4))
+        with pytest.raises(ValueError, match="only onboard"):
+            command_stationary_reach(provider, calibration, "onboard", metadata["joint_names"], privileged)
+        with pytest.raises(ValueError, match="camera differs"):
+            command_stationary_reach(provider, calibration, "onboard", metadata["joint_names"],
+                                     replace(obs, camera_name="head_rgbd"))
+        without_depth = replace(obs, depth=None)
+        with pytest.raises(ValueError, match="RGB-aligned depth"):
+            command_stationary_reach(provider, calibration, "onboard", metadata["joint_names"], without_depth)
+        with pytest.raises(ValueError, match="target is absent"):
+            command_stationary_reach(provider, calibration, "onboard", metadata["joint_names"], replace(obs, rgb=np.zeros_like(obs.rgb)))
+        np.testing.assert_array_equal(provider.goal[1], target)
+        with pytest.raises(ValueError, match="encoder order"):
+            command_stationary_reach(provider, calibration, "onboard", metadata["joint_names"][::-1], obs)
     finally:
         camera.close()

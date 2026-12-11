@@ -90,16 +90,19 @@ def test_goal_frame_rotates_with_observations_not_robot_start():
     np.testing.assert_allclose(p.goal[1],r.apply(expected)+origin)
 
 
-def test_snapshot_memory_is_explicit_bounded_and_not_renewed():
-    p=provider();memory={}
-    start({"primitive":"snapshot","parameters":{"references":["object","target"],"duration":.1}},belief(),p,0,memory=memory)
-    stage={"primitive":"move_hand_relative","parameters":{"reference":"snapshot_object","offset":[-.2,0,.1],"duration":3.,"max_pose_age":10.}}
-    start(stage,BeliefState(2,{},{}),p,2,memory=memory)
-    assert memory["snapshot_object"].timestamp==0
-    with pytest.raises(ValueError,match="stale"):
-        start(stage,BeliefState(11,{},{}),p,11,memory=memory)
-    with pytest.raises(ValueError,match="absent"):
-        start(stage,BeliefState(2,{},{}),p,2,memory={})
+def test_snapshot_stages_and_references_cannot_execute():
+    p = provider()
+    snapshot = {"id": "capture", "primitive": "snapshot",
+                "parameters": {"references": ["object", "target"], "duration": .1}}
+    runtime = SkillRuntime({"name": "archived", "version": 1, "max_transitions": 1,
+                            "stages": [snapshot]}, p)
+    runtime.update(0., belief())
+    assert runtime.outcome == "failure"
+    assert runtime.reason == "spatial_memory_unavailable"
+    stage = {"primitive": "move_hand_relative",
+             "parameters": {"reference": "snapshot_object", "offset": [-.2, 0, .1], "duration": 3.}}
+    with pytest.raises(ValueError, match="spatial_memory_unavailable"):
+        start(stage, BeliefState(0., {}, {}), p, 0.)
 
 
 def test_rax_style_requires_new_measurements_before_contact_and_push():
@@ -187,7 +190,7 @@ def test_ordered_program_reobserves_each_subgoal():
     assert p["max_transitions"]==len(p["stages"])
 
 
-def test_unobserved_targets_scan_then_exit_without_hand_motion():
+def test_direct_runtime_rejects_archived_snapshot_scan_without_motion():
     original=json.loads((ROOT/"skill_library/push_camera_20261124/skill.json").read_text())
     p=provider();commands=[];command=p.command
     def record(now,body,position,duration,quaternion=None):
@@ -195,10 +198,10 @@ def test_unobserved_targets_scan_then_exit_without_hand_motion():
     p.command=record
     runtime=SkillRuntime(active_perception_program(original),p)
     for now in np.arange(0,15,.02):runtime.update(float(now),BeliefState(float(now),{},{}))
-    assert runtime.outcome=="completed"
-    assert commands==["pelvis","pelvis"]
-    assert runtime.pose_memory=={}
-    assert not any(e.get('event')=='pose_snapshot' for e in runtime.events)
+    assert runtime.outcome == "failure"
+    assert runtime.reason == "spatial_memory_unavailable"
+    assert not commands
+    assert runtime.visits == 0
 
 
 def test_root_orientation_commands_cannot_request_roll_or_pitch():

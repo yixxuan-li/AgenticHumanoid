@@ -75,7 +75,7 @@ def main():
         q.add_argument("--device", default="cuda")
         q.add_argument("--mode", type=int, choices=range(8))
         q.add_argument("--seconds", type=float)
-        q.add_argument("--observation-mode", choices=("oracle_debug", "onboard_vision"))
+        q.add_argument("--observation-mode", choices=("onboard_vision",))
         q.add_argument("--no-video", action="store_true")
         if name == "baseline":
             q.add_argument("--task", choices=("replay", "stand"), default="replay")
@@ -148,7 +148,7 @@ def main():
         return
     from .runner import run_episode
     from .skills.schema import load
-    config = {"seed": 0, "split": "development", "observation_mode": "oracle_debug", "seconds": 18., "mode": 2}
+    config = {"seed": 0, "split": "development", "observation_mode": "onboard_vision", "seconds": 18., "mode": 2}
     if args.config:
         config.update(json.loads(args.config.read_text()))
     if args.scene:

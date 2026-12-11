@@ -1,8 +1,50 @@
+from dataclasses import replace
+
+import mujoco
 import numpy as np
 import pytest
 
 from humanoid_skill_lab.integrations.tabletop import ASSETS, CENTER, FRAME, HALF_SIZE, layout, resolve_pick, vertices
+from humanoid_skill_lab.perception.relative_target import camera_kinematic_state
 from humanoid_skill_lab.perception.tabletop import estimate
+from humanoid_skill_lab.types import Observation
+
+
+def test_held_registration_uses_robot_relative_camera_and_wrist_from_encoders():
+    spec = mujoco.MjSpec.from_string("""
+        <mujoco>
+          <worldbody>
+            <body name="pelvis" pos="1 2 3">
+              <freejoint/>
+              <geom type="sphere" size=".05"/>
+              <body name="torso_link">
+                <body name="head_link">
+                  <camera name="head_rgbd" pos="0 0 .3"/>
+                </body>
+              </body>
+              <body name="wrist" pos=".2 0 0">
+                <joint name="arm" axis="0 0 1"/>
+                <geom type="sphere" size=".03"/>
+              </body>
+            </body>
+          </worldbody>
+        </mujoco>
+    """)
+    model = spec.compile()
+    obs = Observation(1., np.zeros((1, 1, 3)), np.eye(3), None,
+                      {"joint_position": np.array([np.pi / 2])}, "camera",
+                      depth=np.ones((1, 1)), encoder_joint_names=("arm",), camera_name="head_rgbd")
+    robot, origin, optical = camera_kinematic_state(model, "head_rgbd", ["arm"], obs)
+    cube_center = origin + optical @ [0.2, -0.1, 0.3]
+    wrist = robot.body("wrist")
+    np.testing.assert_allclose(wrist.xmat.reshape(3, 3).T @ (cube_center - wrist.xpos),
+                               [.1, 0., 0.], atol=1e-12)
+    with pytest.raises(ValueError, match="only onboard"):
+        camera_kinematic_state(model, "head_rgbd", ["arm"], replace(obs, world_from_camera=np.eye(4)))
+    # A composed model may expose both the robot and unobserved scene geometry.
+    spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_PLANE, size=[1., 1., .1])
+    with pytest.raises(ValueError, match="robot-only"):
+        camera_kinematic_state(spec.compile(), "head_rgbd", ["arm"], obs)
 
 
 def test_catalog_commands_and_metric_meshes():

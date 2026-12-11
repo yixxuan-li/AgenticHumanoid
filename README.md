@@ -25,17 +25,15 @@ a verified capability.
 UV_PROJECT_ENVIRONMENT=.venv-skill-lab uv sync --frozen --extra test
 .venv-skill-lab/bin/agentic-humanoid doctor
 .venv-skill-lab/bin/agentic-humanoid scene --scene outputs/worldlabs_scene
-.venv-skill-lab/bin/agentic-humanoid navigate --scene outputs/worldlabs_scene \
-  --run-name my_atlas_navigation --device cuda --video
-.venv-skill-lab/bin/agentic-humanoid probe --task reach \
-  --scene outputs/worldlabs_scene --output outputs/merged_system/my_atlas_reach
 ```
 
-Online controller probes now run directly in the previous reconstructed room,
-with its original spawn point and scene fingerprint. Push learning still uses
-the explicitly modeled tabletop benchmark; reconstructed static furniture has
-no inferred manipulation affordances. For reconstruction/export dependencies,
-install the optional locked group with
+Run the current physical MuJoCo navigation and in-place pick-and-place
+benchmarks from the repository root using the
+[onboard trial commands](docs/ONBOARD_SKILL_ITERATIONS.md#reproduce-the-physical-trials).
+The acceptance table in that log shows which physical cases still need to pass.
+The reconstructed-room navigation and probe launchers stop before execution
+because their former controllers required simulator poses or preset routes.
+For reconstruction/export dependencies, install the optional locked group with
 `UV_PROJECT_ENVIRONMENT=.venv-skill-lab uv sync --frozen --extra test --extra reconstruction`.
 Isaac Lab retains its separate runtime installation. The commands below remain
 available for reconstruction and engine-specific operations.
@@ -57,6 +55,26 @@ table height**, pending a real measurement. Original furniture is static;
 one added free cube supports physics checks. Navigation succeeded in both
 engines. Picking in this Atlas room, symbolic skill discovery and real-robot
 transfer have not been validated.
+
+## Scene-independent mobile skills
+
+Mobile skill versions must use the same executable behavior and parameters across
+scenes. Do not use scene-specific configuration, including preset corridors,
+start or goal coordinates keyed by scene, or scene-specific grasp, gait, timing,
+and recovery settings. During inference, use only onboard sensor observations
+and state derived from them. Task instructions may supply a goal without
+leaking privileged scene state. See [the strict inference rules](AGENTS.md).
+
+When a task omits start and goal locations, select them deterministically from
+clearance in the current onboard observation. Check robot and payload
+clearance along the route and at both manipulation endpoints. If the current
+observation cannot establish a feasible corridor, return
+`no_feasible_corridor` before motion.
+
+The six recorded Coastal and Urban passes came from the retired runner with
+predefined corridors and a global collision grid. The onboard-only versions
+still need physical validation in those layouts and in an additional
+reconstructed scene with the same controller configuration.
 
 ## Reusable reconstruction skill
 
@@ -101,10 +119,10 @@ The shared controller tools use the released medium checkpoint from
 [ScaleBFM](https://github.com/zengweishuai/ScaleBFM), with pinned source revision,
 checkpoint and deployment metadata. The adapter supplies task mode, three
 history states and six future reference states at 50 Hz; physics/PD run at
-200 Hz. Supported adapter tasks are `squat`, `navigate`, `explore` and `reach` in
-MuJoCo; Isaac Lab supports `squat`, `navigate` and `explore`. Exploration uses a
-known collision map and simulator state. Raw upstream mode indices are model
-conditioning labels, not independently validated skills.
+200 Hz. The physical MuJoCo navigation benchmark supplies the controller with
+head-camera-derived attitude and current joint encoder readings. Archived
+ScaleBFM launchers for MuJoCo and Isaac Lab fail closed at the onboard inference
+boundary. Raw upstream mode indices are model conditioning labels.
 
 Set up reconstruction dependencies with `pip install -r requirements.txt` in a
 Python environment. Isaac Lab requires its own compatible installation;
@@ -126,20 +144,10 @@ Expected metadata SHA-256:
 Robot USD layers can be regenerated with `scripts/import_dex3_isaac.py` when
 needed; inspect that script's options for the local Isaac runtime.
 
-```bash
-.venv/bin/python scripts/run_skill_agent.py --task navigate \
-  --scene outputs/worldlabs_scene --run-name atlas_explore --device cuda --video
-scripts/run_isaac.sh scripts/run_scalebfm_isaac.py --task explore \
-  --scene outputs/worldlabs_scene/scene.usda \
-  --plan outputs/worldlabs/final_navigation_plan.json --seconds 38 \
-  --run-name atlas_native --headless --fast-exit --device cuda:0
-```
-
-The saved native-engine route is scene-bound and included in the local delivery
-bundle. MuJoCo exploration also writes its route into its decision report.
-Generic Dex3 grasp tools are retained for future configured targets; the skill
-router rejects picking without a declared affordance and a validated controller
-profile. Static Atlas furniture is not automatically a manipulation target.
+The legacy map-based router and ScaleBFM runners are retired. Current
+MuJoCo trials use head-camera RGB-D and joint encoders. See the
+[onboard skill iteration log](docs/ONBOARD_SKILL_ITERATIONS.md)
+for the navigation and manipulation results.
 
 The [version 5 figure notes](docs/FIGURES_V5.md) document the native MuJoCo
 teaser and system diagram, using the reconstructed office and official G1 URDF.

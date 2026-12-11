@@ -6,7 +6,7 @@ import pytest
 
 from humanoid_skill_lab.exploration.curriculum import adapt_program
 from humanoid_skill_lab.skills.protocol import Assessment, load_package, push_contract, run
-from humanoid_skill_lab.types import BeliefState, Truth
+from humanoid_skill_lab.types import BeliefState, Pose, Truth
 
 
 @pytest.fixture
@@ -89,6 +89,40 @@ def test_host_error_stops_motion(package):
     assert host.stopped
 
 
+@pytest.mark.parametrize(("source", "frame", "age", "root"), [
+    ("oracle", "robot_base", 0., None),
+    ("proprioception", "robot_base", 0., None),
+    ("camera", "world", 0., None),
+    ("camera", "robot_base", .01, None),
+    ("camera", "robot_base", 0., (0., 0., .76)),
+])
+def test_protocol_rejects_privileged_or_stale_belief(package, source, frame, age, root):
+    host = Host()
+    host.observe = lambda: BeliefState(host.t, {
+        "object": Pose((.4, 0., .2), (1., 0., 0., 0.), frame, host.t - age, source),
+    }, {}, root_position=root)
+    with pytest.raises(ValueError, match="current onboard"):
+        run(host, INPUTS, package=package)
+    assert host.stopped and host.t == 0.
+
+
+def test_protocol_rechecks_belief_after_advancing(package):
+    host = Host()
+    host.observe = lambda: BeliefState(host.t, {}, {}, root_position=(0., 0., .76) if host.t else None)
+    with pytest.raises(ValueError, match="current onboard"):
+        run(host, INPUTS, package=package)
+    assert host.stopped and host.t == .1
+
+
+def test_protocol_rejects_a_stale_frame_even_without_poses(package):
+    host = Host()
+    host.t = .3
+    host.observe = lambda: BeliefState(0., {}, {})
+    with pytest.raises(ValueError, match="current onboard"):
+        run(host, INPUTS, package=package)
+    assert host.stopped and host.t == .3
+
+
 def test_changed_program_requires_reexport(package):
     path = package / "skill.json"
     program = json.loads(path.read_text())
@@ -127,10 +161,41 @@ def test_adaptive_package_declares_schema_and_root_observation(package):
     assert load_package(package) == (contract, program)
     assert contract["implementation"]["schema_version"] == 3
     assert "timestamped world-frame root position" in contract["requirements"]
+    host = Host()
+    assert run(host, INPUTS, package=package).reason == "spatial_memory_unavailable"
+    assert host.stopped and host.t == 0.
     contract["implementation"]["schema_version"] = 2
     contract_path.write_text(json.dumps(contract))
     with pytest.raises(ValueError, match="requires payload schema version 3"):
         load_package(package)
+
+
+@pytest.mark.parametrize(("primitive", "position", "schema_version", "reason"), [
+    ("navigate_waypoint", [.1, 0.], 3, "onboard_navigation_unavailable"),
+    ("move_root_world", [.1, 0., .76], 2, "onboard_navigation_unavailable"),
+    ("move_hand_world", [.4, -.2, .65], 2, "onboard_manipulation_unavailable"),
+])
+def test_authored_motion_cannot_bypass_onboard_planning(package, primitive, position, schema_version, reason):
+    program = json.loads((package / "skill.json").read_text())
+    program["frame"] = "episode"
+    program["stages"][0].update(
+        primitive=primitive,
+        parameters={"duration": 2., "position": position},
+    )
+    manifest = {"status": "experimental", "acquisition_type": "parameter_refinement",
+                "symbolic_rules_validated": False}
+    contract = push_contract(program, manifest)
+    contract["implementation"]["schema_version"] = schema_version
+    (package / "skill.json").write_text(json.dumps(program))
+    (package / "skill.contract.json").write_text(json.dumps(contract))
+
+    host = Host()
+    host.observe = lambda: pytest.fail("Archived motion must stop before requesting observations")
+    host.check = lambda *_: pytest.fail("Archived motion must stop before checking preconditions")
+    result = run(host, INPUTS, package=package)
+    assert result.status == "precondition_unmet"
+    assert result.reason == reason
+    assert host.stopped and host.samples == 0 and host.t == 0.
 
 
 def test_migrated_push_preserves_program_and_evidence():

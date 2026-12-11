@@ -49,10 +49,12 @@ class MultiSkillHost:
         return self.t
 
     def observe(self):
+        # Synthetic sensor host reports a fresh base-relative detection after
+        # each simulated move. The private fixture root stays in the host.
+        observed_object = np.array(self.object_pos) - [*self.root_xy, 0.]
         poses = {
-            "robot_root": Pose(np.array([self.root_xy[0], self.root_xy[1], 0.76]), np.array([1.0, 0.0, 0.0, 0.0]), "world", self.t, "proprioception"),
-            "apple": Pose(np.array(self.object_pos), np.array([1.0, 0.0, 0.0, 0.0]), "world", self.t, "camera"),
-            "orange": Pose(np.array(self.object_pos), np.array([1.0, 0.0, 0.0, 0.0]), "world", self.t, "camera"),
+            "apple": Pose(observed_object, np.array([1.0, 0.0, 0.0, 0.0]), "robot_base", self.t, "camera"),
+            "orange": Pose(observed_object, np.array([1.0, 0.0, 0.0, 0.0]), "robot_base", self.t, "camera"),
         }
         return BeliefState(self.t, poses, {})
 
@@ -196,17 +198,15 @@ def test_protocol_v2_navigation_composite_and_custom_extension(tmp_path):
         dex_prog,
     )
 
-    # Navigation skill succeeds and blocks when route is obstructed.
+    # Archived navigation requests must stop before a host plans a global route.
     host = MultiSkillHost()
     nav_res = run(host, {"goal_xy": [2.0, 1.5]}, package=nav_pkg)
-    assert nav_res.status == "success"
-    assert host.root_xy == [2.0, 1.5]
+    assert nav_res.status == "precondition_unmet"
+    assert nav_res.reason == "onboard_navigation_unavailable"
+    assert host.checked_conditions == []
+    assert host.nav_calls == []
 
-    host.route_blocked = True
-    blocked = run(host, {"goal_xy": [2.0, 1.5]}, package=nav_pkg)
-    assert blocked.status == "precondition_unmet" and blocked.reason == "navigation_route_blocked"
-
-    # Composite skill chains navigation -> dex3_manipulation seamlessly.
+    # A composite must propagate the unavailable navigation stage.
     comp_pkg = tmp_path / "nav_and_pick"
     comp_prog = {
         "name": "nav_and_place",
@@ -234,8 +234,9 @@ def test_protocol_v2_navigation_composite_and_custom_extension(tmp_path):
     )
     host_comp = MultiSkillHost(root_xy=(0.0, 0.0), object_pos=(1.5, 1.0, 0.75))
     comp_res = run(host_comp, {"goal_xy": [1.0, 1.0], "object": "apple", "destination": "tray"}, package=comp_pkg)
-    assert comp_res.status == "success"
-    assert len(host_comp.nav_calls) == 1 and len(host_comp.dex3_calls) == 1
+    assert comp_res.status == "precondition_unmet"
+    assert host_comp.nav_calls == []
+    assert host_comp.dex3_calls == []
 
     # Registering a brand-new external skill family requires zero changes to protocol.py.
     def _val_drawer(prog, contract):

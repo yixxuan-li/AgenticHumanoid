@@ -100,8 +100,9 @@ def render_case_sequence(
     from dataclasses import replace
     out_dir.mkdir(parents=True, exist_ok=True)
     task = default_spec(task_kind, scene_name)
-    if corridor_override is not None:
-        task = replace(task, start_xy=corridor_override[0], end_xy=corridor_override[1])
+    if corridor_override is None:
+        raise ValueError("Offline rendering requires explicit corridor coordinates")
+    task = replace(task, start_xy=corridor_override[0], end_xy=corridor_override[1])
     scene_xml = task.scene_dir / "scene.xml"
     splats_path = task.scene_dir / "scene.spz"
     manifest = json.loads((task.scene_dir / "manifest.json").read_text())

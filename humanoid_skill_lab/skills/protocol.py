@@ -14,6 +14,7 @@ from .protocol_adapters import (
     get_adapter,
     instantiate_template,
     navigation_contract,
+    observe_onboard,
     register_adapter,
     validate_typed_inputs,
 )
@@ -39,7 +40,7 @@ class SkillResult:
 
 
 class SkillContext(Protocol):
-    """The host owns physics, perception, bindings, assessment and stop behavior."""
+    """The host keeps evaluation state outside perception and control callbacks."""
     provider: object
 
     def now(self) -> float: ...  # monotonic simulation seconds
@@ -221,7 +222,11 @@ def run(ctx: SkillContext, inputs: dict, *, package) -> SkillResult:
             raise ValueError("Host clock must be finite and monotonic")
         if ctx.cancelled():
             return make_result("cancelled", "host_cancelled")
-        belief = ctx.observe()
+        unavailable = adapter.unavailable_reason
+        reason = unavailable(program) if callable(unavailable) else unavailable
+        if reason is not None:
+            return make_result("precondition_unmet", reason)
+        belief = observe_onboard(ctx, started)
         in_envelope, env_reason = check_situation_envelope(contract, resolved_inputs, belief)
         if not in_envelope:
             return make_result("situation_out_of_envelope", env_reason)
