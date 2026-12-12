@@ -44,7 +44,16 @@ the same 240-second worst-case bound. Unsupported payload versions are rejected
 before execution. This separation lets the implementation evolve while callers
 keep the same protocol interface.
 
-## Scene independence
+## Scene independence for every skill
+
+This requirement applies to every skill and every component acting on its
+behalf, including experimental controllers, learned policies, prompts,
+fallbacks and recovery. Given identical task intent, onboard observations,
+calibration and control history, changing the fixture name or asset path
+must have no effect on the commands, stopping rules or scoring thresholds.
+A change motivated by one failed trial must apply to all scenes in the next
+version. Never dispatch to a per-scene configuration or infer a scene label
+to select a grasp, gait, timing profile or route.
 
 A skill version must use the same executable behavior, parameters, recovery,
 and success criteria across scenes. Skill inputs may express intent, target
@@ -54,12 +63,27 @@ Scene identifiers, reconstructed geometry, authored routes, and simulator state
 belong to fixture setup and independent evaluation. They must never enter inference,
 directly or through derived features or configurations.
 
-Freeze the code and parameters before transfer testing. Run the same version
-on multiple reconstructed scenes, object instances and layout variations, and
-include hidden-target or blocked-route controls as applicable. Record the exact
-version, evaluated scope, and first failed phase. Promote only the scope that
-passes the independent physical criteria. Follow [AGENTS.md](../AGENTS.md)
-for onboard observation lifetime and the bounded final-grasp exception.
+Use only current head RGB-D, calibrated camera and robot kinematics,
+encoder readings, timing and explicit task intent. Rebuild clearance on
+each observation. Discard old maps and object locations, subject only to
+the bounded final-grasp exception in [AGENTS.md](../AGENTS.md). When mobile
+endpoints are omitted, choose them deterministically from observed free
+space. Check the swept robot and payload footprints and both manipulation
+endpoints. If no candidate passes, return `no_feasible_corridor` before
+moving. A safe refusal counts separately from a completed task.
+
+Compare revisions on matched development trials with unchanged physical
+criteria. Freeze code, prompts and parameters before transfer testing.
+For ground pickup, bimanual carry and handoff, include Coastal, Urban and
+at least one additional reconstructed scene in the same frozen evaluation.
+Report failures and unsupported cases alongside successes. A pass in one
+scene gives no guarantee of success in unseen environments.
+
+Vary object instances and layouts independently where possible. Include
+hidden-target or blocked-route controls as applicable. Record the exact
+version, evaluated scope and first failed phase. Promote only the scope that
+passes the independent physical criteria. A balance stop ends the attempt.
+Report it separately from recovery to stable standing.
 
 ## Execution interface
 

@@ -1,0 +1,1438 @@
+{
+  "stage": "transfer",
+  "successes": 57,
+  "scheduled": 60,
+  "errors": 0,
+  "negative_stops": 15,
+  "controls": 15,
+  "gate_passed": true,
+  "next_stage": "expanded_tasks",
+  "identity": "f966949b8f6520f9b921b85baf1e8c549849d36d7072947f835bc233bb2aca43",
+  "rows": [
+    {
+      "scene": "coastal",
+      "obj": "apple",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947903476,
+      "max_lift_m": 0.13205298051840875,
+      "final_contact_lift_s": 1.58,
+      "contact_steps": 565,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "orange",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947903476,
+      "max_lift_m": 0.13117923148072774,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "can",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500493025,
+      "max_lift_m": 0.08695625574024046,
+      "final_contact_lift_s": 1.42,
+      "contact_steps": 548,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "carton",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723368217,
+      "max_lift_m": 0.11269124841698941,
+      "final_contact_lift_s": 1.5050000000000001,
+      "contact_steps": 541,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "banana",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": false,
+      "failure": "lost_contact",
+      "max_base_drift_m": 0.000536280004905007,
+      "max_lift_m": 0.05107331762005529,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 338,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "apple",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947903476,
+      "max_lift_m": 0.13229993746316893,
+      "final_contact_lift_s": 1.58,
+      "contact_steps": 565,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "orange",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947903476,
+      "max_lift_m": 0.1308514127999152,
+      "final_contact_lift_s": 1.565,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "can",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500493025,
+      "max_lift_m": 0.08968096871928988,
+      "final_contact_lift_s": 1.43,
+      "contact_steps": 549,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "carton",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723368217,
+      "max_lift_m": 0.11392085952999786,
+      "final_contact_lift_s": 1.51,
+      "contact_steps": 543,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "banana",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536280004905007,
+      "max_lift_m": 0.08178841001637316,
+      "final_contact_lift_s": 1.335,
+      "contact_steps": 503,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "apple",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947903476,
+      "max_lift_m": 0.13173960284589503,
+      "final_contact_lift_s": 1.575,
+      "contact_steps": 564,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "orange",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947903476,
+      "max_lift_m": 0.13089725138244312,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "can",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500493025,
+      "max_lift_m": 0.08514111279327685,
+      "final_contact_lift_s": 1.41,
+      "contact_steps": 551,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "carton",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723368217,
+      "max_lift_m": 0.11266865347576804,
+      "final_contact_lift_s": 1.5050000000000001,
+      "contact_steps": 542,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "banana",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536280004905007,
+      "max_lift_m": 0.08370644309126307,
+      "final_contact_lift_s": 1.345,
+      "contact_steps": 508,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "apple",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947903476,
+      "max_lift_m": 0.1318564088585703,
+      "final_contact_lift_s": 1.575,
+      "contact_steps": 563,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "orange",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947903476,
+      "max_lift_m": 0.13155754494216998,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "can",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500493025,
+      "max_lift_m": 0.08738520811682804,
+      "final_contact_lift_s": 1.42,
+      "contact_steps": 551,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "carton",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723368217,
+      "max_lift_m": 0.11159090478461586,
+      "final_contact_lift_s": 1.5,
+      "contact_steps": 542,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "banana",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536280004905007,
+      "max_lift_m": 0.08410147069986096,
+      "final_contact_lift_s": 1.345,
+      "contact_steps": 540,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "apple",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536328994790282,
+      "max_lift_m": 0.13206476560930358,
+      "final_contact_lift_s": 1.58,
+      "contact_steps": 565,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "orange",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536328994790282,
+      "max_lift_m": 0.13121013113056512,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "can",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500491913,
+      "max_lift_m": 0.08880729468590998,
+      "final_contact_lift_s": 1.43,
+      "contact_steps": 547,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "carton",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723368705,
+      "max_lift_m": 0.1133195755364641,
+      "final_contact_lift_s": 1.51,
+      "contact_steps": 543,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "banana",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": false,
+      "failure": "lost_contact",
+      "max_base_drift_m": 0.0005362800049050409,
+      "max_lift_m": 0.05272847623091603,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 338,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "apple",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536328994790282,
+      "max_lift_m": 0.13230004013803964,
+      "final_contact_lift_s": 1.58,
+      "contact_steps": 565,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "orange",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536328994790282,
+      "max_lift_m": 0.13093954594583823,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "can",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500491913,
+      "max_lift_m": 0.10844569431546913,
+      "final_contact_lift_s": 1.49,
+      "contact_steps": 549,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "carton",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723368705,
+      "max_lift_m": 0.11217814822318783,
+      "final_contact_lift_s": 1.5050000000000001,
+      "contact_steps": 543,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "banana",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005362800049050409,
+      "max_lift_m": 0.0780653853962614,
+      "final_contact_lift_s": 1.325,
+      "contact_steps": 503,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "apple",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536328994790282,
+      "max_lift_m": 0.13173028367108652,
+      "final_contact_lift_s": 1.575,
+      "contact_steps": 564,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "orange",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536328994790282,
+      "max_lift_m": 0.1312166950112562,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "can",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500491913,
+      "max_lift_m": 0.08533072771019823,
+      "final_contact_lift_s": 1.41,
+      "contact_steps": 551,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "carton",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723368705,
+      "max_lift_m": 0.11083683559147595,
+      "final_contact_lift_s": 1.495,
+      "contact_steps": 541,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "banana",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005362800049050409,
+      "max_lift_m": 0.08370643198301353,
+      "final_contact_lift_s": 1.345,
+      "contact_steps": 508,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "apple",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536328994790282,
+      "max_lift_m": 0.13185297397690188,
+      "final_contact_lift_s": 1.575,
+      "contact_steps": 563,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "orange",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.000536328994790282,
+      "max_lift_m": 0.13145837621935208,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "can",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500491913,
+      "max_lift_m": 0.08741284423495865,
+      "final_contact_lift_s": 1.42,
+      "contact_steps": 551,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "carton",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723368705,
+      "max_lift_m": 0.11194456025708266,
+      "final_contact_lift_s": 1.5,
+      "contact_steps": 542,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "banana",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005362800049050409,
+      "max_lift_m": 0.08509455314335279,
+      "final_contact_lift_s": 1.35,
+      "contact_steps": 530,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "apple",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947904057,
+      "max_lift_m": 0.13205292097897148,
+      "final_contact_lift_s": 1.58,
+      "contact_steps": 565,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "orange",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947904057,
+      "max_lift_m": 0.13155922430358802,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "can",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500491742,
+      "max_lift_m": 0.08693965589589747,
+      "final_contact_lift_s": 1.42,
+      "contact_steps": 548,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "carton",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723367939,
+      "max_lift_m": 0.11387163302109493,
+      "final_contact_lift_s": 1.51,
+      "contact_steps": 542,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "banana",
+      "offset_mm": [
+        -31,
+        -36
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": false,
+      "failure": "lost_contact",
+      "max_base_drift_m": 0.0005362800049050214,
+      "max_lift_m": 0.05107329095549862,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 338,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "apple",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947904057,
+      "max_lift_m": 0.13229989052119984,
+      "final_contact_lift_s": 1.58,
+      "contact_steps": 565,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "orange",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947904057,
+      "max_lift_m": 0.1311405114758264,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "can",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500491742,
+      "max_lift_m": 0.08968103480179634,
+      "final_contact_lift_s": 1.43,
+      "contact_steps": 549,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "carton",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723367939,
+      "max_lift_m": 0.11401120489625449,
+      "final_contact_lift_s": 1.51,
+      "contact_steps": 543,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "banana",
+      "offset_mm": [
+        -26,
+        37
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005362800049050214,
+      "max_lift_m": 0.08178388911029533,
+      "final_contact_lift_s": 1.335,
+      "contact_steps": 503,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "apple",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947904057,
+      "max_lift_m": 0.13173863757722382,
+      "final_contact_lift_s": 1.575,
+      "contact_steps": 564,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "orange",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947904057,
+      "max_lift_m": 0.13144717732105204,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "can",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500491742,
+      "max_lift_m": 0.08485417587051802,
+      "final_contact_lift_s": 1.405,
+      "contact_steps": 551,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "carton",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723367939,
+      "max_lift_m": 0.11275638134323274,
+      "final_contact_lift_s": 1.5050000000000001,
+      "contact_steps": 542,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "banana",
+      "offset_mm": [
+        27,
+        -34
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005362800049050214,
+      "max_lift_m": 0.08370644124954607,
+      "final_contact_lift_s": 1.345,
+      "contact_steps": 508,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "apple",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947904057,
+      "max_lift_m": 0.13185640943648858,
+      "final_contact_lift_s": 1.575,
+      "contact_steps": 563,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "orange",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363289947904057,
+      "max_lift_m": 0.13126411137073235,
+      "final_contact_lift_s": 1.57,
+      "contact_steps": 561,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "can",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290500491742,
+      "max_lift_m": 0.087385208378432,
+      "final_contact_lift_s": 1.42,
+      "contact_steps": 551,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "carton",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005363290723367939,
+      "max_lift_m": 0.1115909020775726,
+      "final_contact_lift_s": 1.5,
+      "contact_steps": 542,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "banana",
+      "offset_mm": [
+        31,
+        33
+      ],
+      "hidden": false,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_base_drift_m": 0.0005362800049050214,
+      "max_lift_m": 0.08410932579368757,
+      "final_contact_lift_s": 1.345,
+      "contact_steps": 540,
+      "simulated_seconds": 5.7499999999999,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "apple",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "orange",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "can",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "carton",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "coastal",
+      "obj": "banana",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "apple",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "orange",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "can",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "carton",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "urban",
+      "obj": "banana",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "apple",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "orange",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "can",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "carton",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    },
+    {
+      "scene": "japanese_modern",
+      "obj": "banana",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "hidden": true,
+      "status": "completed",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": true,
+      "failure": "pregrasp:missing_object",
+      "max_base_drift_m": 0,
+      "max_lift_m": 0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 0.0,
+      "last_reach_error_m": null
+    }
+  ]
+}

@@ -1,0 +1,1660 @@
+{
+  "successes": 52,
+  "scheduled": 60,
+  "controls": 15,
+  "negative_stops": 15,
+  "errors": 0,
+  "gate_passed": true,
+  "rows": [
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.025007745585367638,
+        0.14480031566381513,
+        0.19036342888293867
+      ],
+      "right_steps": 426,
+      "left_steps": 472,
+      "overlap_steps": 65,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.23798112280225303,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.024433053870652054,
+        0.14974718047583124,
+        0.18881355329849414
+      ],
+      "right_steps": 425,
+      "left_steps": 474,
+      "overlap_steps": 67,
+      "receiver_only_s": 2.035,
+      "peak_m": 0.2365033817832436,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.02043564913222887,
+        0.13389310256964393,
+        0.21223988931022242
+      ],
+      "right_steps": 410,
+      "left_steps": 463,
+      "overlap_steps": 49,
+      "receiver_only_s": 1.975,
+      "peak_m": 0.23414959872268382,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": false,
+      "displacement_m": [
+        -0.341547561904495,
+        0.05197865102410929,
+        -0.6925616173815418
+      ],
+      "right_steps": 400,
+      "left_steps": 113,
+      "overlap_steps": 84,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.26584118683505176,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": false,
+      "displacement_m": [
+        0.0007133045044528956,
+        0.24333555954172148,
+        -0.0056415032141661214
+      ],
+      "right_steps": 35,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.052430354699577575,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.019817722644883223,
+        0.07821102331840457,
+        0.19049838175650946
+      ],
+      "right_steps": 426,
+      "left_steps": 472,
+      "overlap_steps": 65,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.23771974376197103,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.021789704151324623,
+        0.07978182537796208,
+        0.1884819166004571
+      ],
+      "right_steps": 424,
+      "left_steps": 475,
+      "overlap_steps": 68,
+      "receiver_only_s": 2.035,
+      "peak_m": 0.2359856140200728,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": false,
+      "displacement_m": [
+        -0.3772135080240877,
+        0.05760678634816499,
+        -0.7086310437601149
+      ],
+      "right_steps": 406,
+      "left_steps": 118,
+      "overlap_steps": 44,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.23521090166197023,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.08120965700708596,
+        0.09652224609700431,
+        0.22873480479630626
+      ],
+      "right_steps": 399,
+      "left_steps": 484,
+      "overlap_steps": 85,
+      "receiver_only_s": 1.995,
+      "peak_m": 0.2640498834400592,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.040793830740485613,
+        0.1089526623280843,
+        0.05686913767260471
+      ],
+      "right_steps": 333,
+      "left_steps": 439,
+      "overlap_steps": 54,
+      "receiver_only_s": 1.835,
+      "peak_m": 0.12472137523351667,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.02670000049207125,
+        0.14476972241205743,
+        0.1900600728261499
+      ],
+      "right_steps": 426,
+      "left_steps": 470,
+      "overlap_steps": 64,
+      "receiver_only_s": 2.025,
+      "peak_m": 0.2398119178528476,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.02766298926626879,
+        0.14900282358263617,
+        0.188846206345351
+      ],
+      "right_steps": 425,
+      "left_steps": 473,
+      "overlap_steps": 67,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.2388447439987894,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.07478237571156068,
+        0.12962643394386394,
+        0.20709679102591017
+      ],
+      "right_steps": 406,
+      "left_steps": 454,
+      "overlap_steps": 53,
+      "receiver_only_s": 2.0,
+      "peak_m": 0.22147456498614881,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.12512687741778541,
+        0.17368482130582483,
+        0.23058281624306298
+      ],
+      "right_steps": 393,
+      "left_steps": 491,
+      "overlap_steps": 72,
+      "receiver_only_s": 2.09,
+      "peak_m": 0.26641788174164005,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.07493955216815622,
+        0.16043027682328767,
+        0.05222072530272104
+      ],
+      "right_steps": 384,
+      "left_steps": 422,
+      "overlap_steps": 40,
+      "receiver_only_s": 1.78,
+      "peak_m": 0.13846271275588762,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.03442480870333522,
+        0.07842237670537243,
+        0.19037672794104066
+      ],
+      "right_steps": 427,
+      "left_steps": 470,
+      "overlap_steps": 64,
+      "receiver_only_s": 2.025,
+      "peak_m": 0.23975331451100945,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.035573439533746164,
+        0.08285145021151406,
+        0.188818351302931
+      ],
+      "right_steps": 425,
+      "left_steps": 473,
+      "overlap_steps": 67,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.23921489095264847,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": false,
+      "displacement_m": [
+        0.06454998834866618,
+        0.1321759796736224,
+        -0.01920028930555051
+      ],
+      "right_steps": 403,
+      "left_steps": 163,
+      "overlap_steps": 51,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.22532566375178542,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.13091523713690492,
+        0.11040193101612591,
+        0.23185943468199022
+      ],
+      "right_steps": 401,
+      "left_steps": 504,
+      "overlap_steps": 86,
+      "receiver_only_s": 2.075,
+      "peak_m": 0.2661880774772012,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.09696179520355289,
+        0.11123701642710412,
+        0.05693865057921399
+      ],
+      "right_steps": 335,
+      "left_steps": 433,
+      "overlap_steps": 52,
+      "receiver_only_s": 1.81,
+      "peak_m": 0.13026817756848297,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.025048127986254186,
+        0.14485035013251088,
+        0.19039344625162147
+      ],
+      "right_steps": 426,
+      "left_steps": 472,
+      "overlap_steps": 65,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.2379284362685109,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.024367895692201234,
+        0.14991694033127478,
+        0.1888245781682466
+      ],
+      "right_steps": 425,
+      "left_steps": 475,
+      "overlap_steps": 68,
+      "receiver_only_s": 2.035,
+      "peak_m": 0.23670999609185206,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.029697134233678223,
+        0.1325619434410136,
+        0.20325594989837137
+      ],
+      "right_steps": 370,
+      "left_steps": 457,
+      "overlap_steps": 19,
+      "receiver_only_s": 1.955,
+      "peak_m": 0.22281745311173295,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.06944802281418763,
+        0.16493357391484387,
+        0.2298890633242534
+      ],
+      "right_steps": 402,
+      "left_steps": 497,
+      "overlap_steps": 87,
+      "receiver_only_s": 1.99,
+      "peak_m": 0.2657680133590864,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": false,
+      "displacement_m": [
+        0.0007135413907800054,
+        0.2433356104401624,
+        -0.005641507061825091
+      ],
+      "right_steps": 35,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.05243035376885785,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.01975145267808053,
+        0.07816244667587648,
+        0.19047850278798029
+      ],
+      "right_steps": 426,
+      "left_steps": 472,
+      "overlap_steps": 65,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.23777306825291988,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.019345037467582794,
+        0.08386323136527335,
+        0.1888572571497792
+      ],
+      "right_steps": 425,
+      "left_steps": 473,
+      "overlap_steps": 67,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.2367338680646892,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.07516396456331866,
+        0.08470007178922123,
+        0.1537550618549527
+      ],
+      "right_steps": 356,
+      "left_steps": 405,
+      "overlap_steps": 26,
+      "receiver_only_s": 1.345,
+      "peak_m": 0.21985039761165182,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.06991182820801557,
+        0.10156945150379516,
+        0.23165014081051682
+      ],
+      "right_steps": 401,
+      "left_steps": 501,
+      "overlap_steps": 88,
+      "receiver_only_s": 2.065,
+      "peak_m": 0.26505486400694644,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.03834161350096786,
+        0.10588028656240411,
+        0.05745118300983987
+      ],
+      "right_steps": 337,
+      "left_steps": 442,
+      "overlap_steps": 55,
+      "receiver_only_s": 1.845,
+      "peak_m": 0.1249080945097989,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.025923668075613505,
+        0.14183106384330965,
+        0.1896816034192067
+      ],
+      "right_steps": 427,
+      "left_steps": 470,
+      "overlap_steps": 64,
+      "receiver_only_s": 2.025,
+      "peak_m": 0.23981240435834528,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.02759437902847505,
+        0.1488489266815693,
+        0.1888110107094888
+      ],
+      "right_steps": 425,
+      "left_steps": 473,
+      "overlap_steps": 67,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.23879774241125706,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.0750190692563065,
+        0.12959619061063937,
+        0.20678541143048168
+      ],
+      "right_steps": 405,
+      "left_steps": 454,
+      "overlap_steps": 52,
+      "receiver_only_s": 2.0,
+      "peak_m": 0.22147545637731025,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.12116344763044054,
+        0.1785775947586419,
+        0.23198994032463194
+      ],
+      "right_steps": 394,
+      "left_steps": 500,
+      "overlap_steps": 83,
+      "receiver_only_s": 2.085,
+      "peak_m": 0.26529598750060146,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.07649766311151311,
+        0.1630509797366492,
+        0.05752779966408561
+      ],
+      "right_steps": 395,
+      "left_steps": 436,
+      "overlap_steps": 55,
+      "receiver_only_s": 1.73,
+      "peak_m": 0.1386028076732757,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.034502260490830224,
+        0.07844286590121527,
+        0.19034100046027524
+      ],
+      "right_steps": 426,
+      "left_steps": 470,
+      "overlap_steps": 64,
+      "receiver_only_s": 2.025,
+      "peak_m": 0.23972290605996527,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.03545997103942018,
+        0.08283289406999919,
+        0.18879370005593576
+      ],
+      "right_steps": 424,
+      "left_steps": 472,
+      "overlap_steps": 67,
+      "receiver_only_s": 2.025,
+      "peak_m": 0.23970091741107313,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": false,
+      "displacement_m": [
+        0.06455734330515664,
+        0.13215783376370802,
+        -0.019200289311846253
+      ],
+      "right_steps": 403,
+      "left_steps": 163,
+      "overlap_steps": 51,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.22532566296965528,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.13115832554207407,
+        0.09561592354486054,
+        0.22842505314694994
+      ],
+      "right_steps": 396,
+      "left_steps": 489,
+      "overlap_steps": 81,
+      "receiver_only_s": 2.0100000000000002,
+      "peak_m": 0.2654234129184634,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.09123893401310776,
+        0.10449973395429368,
+        0.06473901370022495
+      ],
+      "right_steps": 339,
+      "left_steps": 432,
+      "overlap_steps": 43,
+      "receiver_only_s": 1.77,
+      "peak_m": 0.1326187013266663,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.02501104847954069,
+        0.14481392898959644,
+        0.1903602237926083
+      ],
+      "right_steps": 426,
+      "left_steps": 472,
+      "overlap_steps": 65,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.23797850103336893,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.026102210285955794,
+        0.1484547563868004,
+        0.18906812419353058
+      ],
+      "right_steps": 427,
+      "left_steps": 475,
+      "overlap_steps": 69,
+      "receiver_only_s": 2.025,
+      "peak_m": 0.2372003759588439,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.020435633293461018,
+        0.13389318928759675,
+        0.21223992382449341
+      ],
+      "right_steps": 410,
+      "left_steps": 463,
+      "overlap_steps": 49,
+      "receiver_only_s": 1.975,
+      "peak_m": 0.234149567166965,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.07227101936177487,
+        0.1684296962149556,
+        0.22952470552202264
+      ],
+      "right_steps": 401,
+      "left_steps": 499,
+      "overlap_steps": 87,
+      "receiver_only_s": 2.02,
+      "peak_m": 0.2650510070473949,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": false,
+      "displacement_m": [
+        0.0007123165309390071,
+        0.2433242548697887,
+        -0.005641516438045113
+      ],
+      "right_steps": 35,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.052430356482105145,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.01981773652691186,
+        0.07821100375624024,
+        0.19049838408201858
+      ],
+      "right_steps": 426,
+      "left_steps": 472,
+      "overlap_steps": 65,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.23771974383549277,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.022413355603146928,
+        0.0790684588025039,
+        0.18867316594236772
+      ],
+      "right_steps": 425,
+      "left_steps": 474,
+      "overlap_steps": 66,
+      "receiver_only_s": 2.04,
+      "peak_m": 0.23650205797557666,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.03425941938021328,
+        0.06263725388081197,
+        0.2009924014668646
+      ],
+      "right_steps": 416,
+      "left_steps": 456,
+      "overlap_steps": 51,
+      "receiver_only_s": 1.94,
+      "peak_m": 0.23012671280645025,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.0817105470626718,
+        0.0969158395895686,
+        0.2282303080697482
+      ],
+      "right_steps": 395,
+      "left_steps": 483,
+      "overlap_steps": 80,
+      "receiver_only_s": 2.015,
+      "peak_m": 0.2624944266034489,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.037280389400162116,
+        0.10200374068088534,
+        0.05973480945948517
+      ],
+      "right_steps": 336,
+      "left_steps": 449,
+      "overlap_steps": 57,
+      "receiver_only_s": 1.845,
+      "peak_m": 0.12393106723422409,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.02644082543284546,
+        0.144178208173102,
+        0.19056990898619197
+      ],
+      "right_steps": 427,
+      "left_steps": 467,
+      "overlap_steps": 62,
+      "receiver_only_s": 2.025,
+      "peak_m": 0.23980455013034696,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.027528740419680044,
+        0.14863091691996466,
+        0.18876112358599972
+      ],
+      "right_steps": 426,
+      "left_steps": 473,
+      "overlap_steps": 69,
+      "receiver_only_s": 2.02,
+      "peak_m": 0.23930655028365977,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.07499782501989796,
+        0.12964351108374925,
+        0.2068174274031409
+      ],
+      "right_steps": 407,
+      "left_steps": 455,
+      "overlap_steps": 54,
+      "receiver_only_s": 2.0,
+      "peak_m": 0.22091721271259857,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.12556380008890214,
+        0.17024713677048628,
+        0.22946359531798366
+      ],
+      "right_steps": 399,
+      "left_steps": 495,
+      "overlap_steps": 79,
+      "receiver_only_s": 2.08,
+      "peak_m": 0.2664542091428943,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.07493993904581124,
+        0.16043266439942003,
+        0.052221102247768325
+      ],
+      "right_steps": 384,
+      "left_steps": 422,
+      "overlap_steps": 40,
+      "receiver_only_s": 1.78,
+      "peak_m": 0.1384617345260557,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.03439531221154082,
+        0.07843302983688093,
+        0.1903883711895077
+      ],
+      "right_steps": 427,
+      "left_steps": 470,
+      "overlap_steps": 64,
+      "receiver_only_s": 2.025,
+      "peak_m": 0.23975126473059083,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.03569429099147572,
+        0.08291222795131768,
+        0.1887711598205093
+      ],
+      "right_steps": 423,
+      "left_steps": 473,
+      "overlap_steps": 66,
+      "receiver_only_s": 2.0300000000000002,
+      "peak_m": 0.23948067284088714,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": false,
+      "displacement_m": [
+        0.06461141764834341,
+        0.13214216207453602,
+        -0.01920020268269118
+      ],
+      "right_steps": 403,
+      "left_steps": 163,
+      "overlap_steps": 51,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.22532565970266005,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.1302698164710028,
+        0.1127241496158948,
+        0.2322546528267745
+      ],
+      "right_steps": 400,
+      "left_steps": 505,
+      "overlap_steps": 86,
+      "receiver_only_s": 2.075,
+      "peak_m": 0.26608147823800266,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        -0.09833752112032304,
+        0.11176271961397519,
+        0.05725996943365952
+      ],
+      "right_steps": 335,
+      "left_steps": 433,
+      "overlap_steps": 52,
+      "receiver_only_s": 1.805,
+      "peak_m": 0.1302688949405798,
+      "reason": null,
+      "simulated_seconds": 8.37499999999991,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "pregrasp:missing_object",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    }
+  ]
+}

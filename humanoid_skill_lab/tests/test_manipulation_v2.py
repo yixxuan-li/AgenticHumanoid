@@ -277,3 +277,38 @@ def test_independent_placement_evaluator(fault):
     assert evaluator.metrics()["physical_success"] is (fault is None)
     if fault in ("no_contact", "no_lift", "outside", "moving", "no_release"):
         assert evaluator.metrics()["placement_center_distance_m"] is None
+
+
+@pytest.mark.parametrize("mode,gain", [(0, 0.43), (2, 0.53)])
+def test_walking_ramp_preserves_current_heading_and_height(mode, gain):
+    route = np.array([0.24, -0.18])
+    assert np.allclose(agent.walking_reference(route, mode, 0, -0.01), [0, 0, -0.01])
+    half = agent.walking_reference(route, mode, 0.125, 0.02)
+    assert np.allclose(half, np.r_[route * gain / 2, 0.02])
+    for elapsed in (0.25, 1.5):
+        assert np.allclose(agent.walking_reference(route, mode, elapsed, 0), np.r_[route * gain, 0])
+
+
+def test_approach_lead_is_bounded_by_encoder_position():
+    wrist = np.array([0.2, -0.1, 0.05])
+    for delta in (np.zeros(3), np.array([0.01, 0.01, -0.01])):
+        assert np.allclose(agent.approach_reference(wrist, wrist + delta), wrist + delta)
+    goal = wrist + [0.3, 0.0, -0.4]
+    assert np.allclose(agent.approach_reference(wrist, goal), wrist + [0.072, 0, -0.096])
+
+
+def test_balance_limit_ends_approach_without_retry(monkeypatch, tmp_path):
+    task = "ground_pickup"
+    responses = iter([
+        {"task": task, "stages": agent.ROUTES[task].split(), "target": "fruit"},
+        *[{"action": "continue", "judgment": "unknown", "reason": "visible"}] * 2,
+    ])
+    monkeypatch.setattr(agent, "request", lambda *a, **kw: next(responses))
+    monkeypatch.setattr(agent, "command", lambda *a: {})
+
+    def stop(stage, cmd):
+        assert stage == "approach"
+        raise Uncertain("balance_limit")
+
+    result = agent.run_agent("pick up fruit", task, None, tmp_path, frame, stop, None, None, None, [])
+    assert result == ("unknown", "approach:balance_limit")

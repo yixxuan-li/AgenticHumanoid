@@ -1,0 +1,372 @@
+{
+  "successes": 11,
+  "scheduled": 12,
+  "controls": 6,
+  "negative_stops": 6,
+  "errors": 0,
+  "gate_passed": true,
+  "rows": [
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.0967323214576723,
+        -0.0027249400994264544,
+        0.011721688468129238
+      ],
+      "right_steps": 474,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017505508264985467,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09632398989184021,
+        -0.002629568871697053,
+        0.011580433266290574
+      ],
+      "right_steps": 470,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017567501905605826,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09261825246639344,
+        -0.0017084471824801788,
+        0.012040512640483308
+      ],
+      "right_steps": 443,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017945367716029226,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "handle_missing",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "blocked",
+      "passed": true,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09668206953692293,
+        -0.0026873282349207787,
+        0.011736955546019168
+      ],
+      "right_steps": 474,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017531960594258697,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09621439150651723,
+        -0.0025799170655452755,
+        0.011590097688608553
+      ],
+      "right_steps": 470,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017567170086935494,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09270362318788877,
+        -0.0016443235739848699,
+        0.012028917118464072
+      ],
+      "right_steps": 444,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.018000169400748278,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.0930134799841398,
+        -0.0015737043265188467,
+        0.011789032331504579
+      ],
+      "right_steps": 437,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.018469394757934535,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "handle_missing",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "blocked",
+      "passed": true,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -29,
+        -35
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09673232153466005,
+        -0.002724940231580298,
+        0.011721688440842912
+      ],
+      "right_steps": 474,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017505508231930686,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -24,
+        31
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09632398989179403,
+        -0.002629568871730804,
+        0.01158043326629872
+      ],
+      "right_steps": 470,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017567501905614916,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        23,
+        -34
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09261023426788673,
+        -0.0017209916402984653,
+        0.012041228286500075
+      ],
+      "right_steps": 443,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017944297730630054,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        31,
+        32
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09297377831919151,
+        -0.0015132753969160156,
+        0.011795584643110577
+      ],
+      "right_steps": 437,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.018489967392714177,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "handle_missing",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "blocked",
+      "passed": true,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    }
+  ]
+}

@@ -42,9 +42,12 @@ from humanoid_skill_lab.skills.manipulation_v2 import (
     MOBILE,
     MODES,
     ROUTES,
+    approach_reference,
+    camera_kinematic_state,
     command,
     run_agent,
     supported,
+    walking_reference,
 )
 from humanoid_skill_lab.skills.onboard_navigation import estimate_floor
 
@@ -247,25 +250,42 @@ def rollout(case, out, config, log):
             rates = (q - previous) / dt
             previous = q
             if step % round(0.02 / dt) == 0:
-                if case["task"] == "locomotion" and step % round(0.08 / dt) == 0:
-                    # Issue one short command per current swept-footprint check.
+                walking = case["task"] == "locomotion"
+                reaching = case["task"] in MOBILE and stage == "approach"
+                if walking or reaching:
+                    # Refresh balance at the policy rate from current head depth.
                     frame = camera.observe(data, "onboard_vision")
-                    update = command(
-                        frame, {}, {"task": "locomotion"}, stage, 0, calibration, names, pads, {}
-                    )
+                    if walking:
+                        update = command(
+                            frame, {}, {"task": "locomotion"}, stage, 0, calibration, names, pads, {}
+                        )
                     floor = estimate_floor(calibration, "head_rgbd", names, frame)
                     if floor is None:
                         raise Uncertain("no_feasible_corridor")
                     up, height = floor
                     level = Rotation.align_vectors([0.0, 0.0, 1.0], up)[0]
                     old = Rotation.from_quat(attitude, scalar_first=True)
-                    measured = (old.inv() * level).as_rotvec() / 0.08
+                    measured = (old.inv() * level).as_rotvec() / 0.02
                     angular = 0.4 * angular + 0.6 * np.clip(measured, -4.0, 4.0)
                     attitude = level.as_quat(scalar_first=True)
-                    pelvis = level.inv().apply(np.r_[update["travel"] * 0.18, stance_height - height])
+                    if walking:
+                        pelvis = level.inv().apply(
+                            walking_reference(update["travel"], case["mode"], elapsed, stance_height - height)
+                        )
+                    else:
+                        if up[2] < 0.80:
+                            raise Uncertain("balance_limit")
+                        fk, _, _ = camera_kinematic_state(calibration, "head_rgbd", names, frame)
+                        if pelvis is not None:
+                            if step == 0:
+                                target_height = height - cmd.get("lowering", 0.0)
+                            dz = np.clip(target_height - height, -0.04, 0.04)
+                            pelvis = dz * up
                 for hand, (xyz, quat) in cmd["poses"].items():
                     if stage == "release" and elapsed < 0.35:
                         continue
+                    if reaching:
+                        xyz = approach_reference(fk.body(hand + "_wrist_yaw_link").xpos, xyz)
                     orientation = Rotation.from_quat(quat, scalar_first=True)
                     if hand == "right":
                         control.command(xyz, orientation)
@@ -444,7 +464,7 @@ def main():
         root / "freeze.json",
         {
             "model": MODEL,
-            "version": "2.1",
+            "version": "2.2",
             "command": sys.argv,
             "renderer": "warp_gaussian_rgb_mesh_depth",
             "files": {

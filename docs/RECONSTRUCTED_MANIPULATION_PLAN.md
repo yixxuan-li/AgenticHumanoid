@@ -1,5 +1,7 @@
 # Reconstructed office manipulation test plan
 
+See the [reconstructed lift curriculum](RECONSTRUCTED_LIFT_CURRICULUM.md) for the 90% object and position gate and 85% scene transfer gate.
+
 This page describes the historical green-square benchmark. See [Manipulation V2](MANIPULATION_V2.md) for the general language and fixed-mode experiments.
 
 Run two stationary Dex3 tasks at the reconstructed office desk. The simulator sets up the apple, square and fixed-base robot. The agent receives the operator's instruction and the initial head-camera RGB image and selects a supported task. The controller uses current head RGB-D, robot and camera calibration, joint encoders and timing. The simulator evaluates contact, lift and placement independently. All cases use the same controller parameters.

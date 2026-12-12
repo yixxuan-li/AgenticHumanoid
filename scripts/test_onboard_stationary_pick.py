@@ -14,6 +14,7 @@ from scipy.optimize import least_squares, nnls
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from humanoid_skill_lab.perception.tabletop_color import raised_target, supported_center
 from humanoid_skill_lab.perception.head_mount import add_dex3_head_camera
 from humanoid_skill_lab.perception.onboard_camera import OnboardCamera
 from humanoid_skill_lab.perception.relative_target import (
@@ -449,7 +450,7 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
         keep_target_visible=False, scalebfm_mode=None, cartesian_wrist_reference=False, occluded_finish=False,
         active_view_retry=False, depth_trajectory=False, side_grasp=0, depth_prefix=False,
         depth_detour=False, index_pinch=False, level_pinch=False, level_place=False, object_detector=None,
-        gentle_transfer=False, reach_lean=False):
+        gentle_transfer=False, reach_lean=False, target_color=None, pinch_feedback=None, adapt_feedback=False, brake_feedback=None):
     output.mkdir(parents=True, exist_ok=True)
     if scalebfm_mode is not None and (scalebfm_mode != 1 or free_standing):
         raise ValueError("ScaleBFM mode 1 requires the level, fixed-base fixture")
@@ -596,6 +597,9 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
     arm_bodies = {int(model.jnt_bodyid[joints[i]]) for i in arm} | hand_bodies
     max_lift = 0.
     hold_steps = 0
+    held_contact_steps = 0
+    feedback_gain = 1.
+    feedback_braking = False
     longest_hold = 0
     first_failure = None
     top_fit_updates = 0
@@ -957,7 +961,7 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                                     reach_reversal_updates > 0 or support_escape_updates > 0)
                     if not extend_phase:
                         break
-                encoders = data.qpos[encoder_addresses].copy()
+                encoders = camera.joint_positions(data)
                 encoder_velocity = (encoders - previous_encoders) / model.opt.timestep
                 previous_encoders = encoders
                 filtered_arm_velocity += settle_alpha * (encoder_velocity[arm] - filtered_arm_velocity)
@@ -1049,6 +1053,9 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                             obs = camera.observe(data, "onboard_vision")
                         label = "target" if phase == "place" else "object"
                         object_mask = object_detector(obs) if object_detector is not None else None
+                        if target_color:
+                            origin, axes = camera_optical_in_base(calibration, "head_rgbd", names, obs)
+                            object_mask = raised_target(obs, target_color, origin, axes)
                         poses = estimator.update(obs, object_mask=object_mask).poses
                         detection = poses.get(label)
                         if depth_trajectory and phase == "pregrasp" and step == 0 and detection is not None:
@@ -1138,6 +1145,13 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                                 if side_grasp:
                                     fit = fit_round_rgbd(obs, ray_origin, optical_rotation,
                                                          target, detection.position[2], object_mask)
+                                    if fit is None and target_color:
+                                        plane = observed_support_height(obs, ray_origin, optical_rotation, target)
+                                        if plane is not None:
+                                            center = supported_center(obs, object_mask, ray_origin, optical_rotation, plane)
+                                            if center is not None:
+                                                fit = (center, None)
+                                                side_fit_checks["supported_center"] += 1
                                     side_fit_checks["accepted" if fit is not None else "rejected"] += 1
                                     if fit is None:
                                         first_failure = f"{phase}:side_surface_unverified"
@@ -2152,6 +2166,33 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                         two_point.update(encoders, encoder_velocity, desired[arm])
                         next_policy_update += policy_ticks * model.opt.timestep
                     torque[two_point.indices] = two_point.torque(encoders, encoder_velocity)
+                if pinch_feedback is not None and phase in ("reach", "close", "lift"):
+                    # Only track an active command. A visibility retreat must
+                    # never acquire an extra forward force.
+                    elapsed = step * model.opt.timestep
+                    if phase == "reach":
+                        # Reduce extra impedance when the wrist already leads
+                        # its command. Freeze only the scalar gain for closure.
+                        if adapt_feedback and step == round(.30 / model.opt.timestep):
+                            lead = kinematics.xpos[calibrated_wrist, 0] - two_point.right_position[0]
+                            feedback_gain = float(np.clip((.015 - lead) / .008, 0., 1.))
+                            if brake_feedback is not None and lead > .018:
+                                feedback_braking = True
+                                feedback_gain = float(np.clip((lead - .018) / .004, 0., 1.))
+                        weight = np.clip((elapsed - .35) / .30, 0., 1.) if side_center is not None else 0.
+                    elif phase == "lift":
+                        weight = max(0., 1. - elapsed / .15)
+                    else:
+                        weight = 1.
+                    jac = np.zeros((3, calibration.nv))
+                    mujoco.mj_jacBody(calibration, kinematics, jac, None, calibrated_wrist)
+                    arm_jac = jac[:, velocity_indices]
+                    feedback = brake_feedback if feedback_braking else pinch_feedback
+                    correction = feedback(
+                        two_point.right_position, kinematics.xpos[calibrated_wrist],
+                        arm_jac, encoder_velocity[arm],
+                    )
+                    torque[arm] += feedback_gain * weight * correction
                 if ((level_place and phase in {"place", "release"})
                         or (reach_waist_active and phase in {"reach", "close", "lift"})):
                     torque[place_waist_index] = (
@@ -2252,6 +2293,7 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                     })
                 max_lift = max(max_lift, lift)
                 hold_steps = hold_steps + 1 if lift >= .05 else 0
+                held_contact_steps = held_contact_steps + 1 if touching and lift >= .05 else 0
                 longest_hold = max(longest_hold, hold_steps)
                 if phase == "release":
                     if release_start_cube_offset is None:
@@ -2401,6 +2443,8 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
               "last_place_delta_m": last_place_delta,
               "release_start_cube_offset_m": release_start_cube_offset,
               "palm_yaw_deg": palm_yaw_deg, "wrist_standoff_m": wrist_standoff_m, "reach_increment_rad": reach_increment, "arm_gain": arm_gain, "max_lift_m": max_lift, "hold_s": hold, "placement_error_m": error,
+              "feedback_gain": feedback_gain, "feedback_braking": feedback_braking,
+              "final_contact_lift_s": held_contact_steps * model.opt.timestep,
               "contact_steps": contact_steps, "last_reach_error_m": reach_error, "preclosure": preclosure,
               "phase_contact_steps": dict(phase_contacts), "opposed_contact_steps": dict(opposed_contacts),
               "thumb_delay_s": thumb_delay, "thumb_base_rad": thumb_base, "lift_ramp_s": lift_ramp,

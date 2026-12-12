@@ -152,3 +152,14 @@ def command_stationary_reach(
     target = camera_target_in_base(robot_model, camera_name, joint_names, observation, detection)
     base_reference.command(observation.timestamp, f"{hand}_wrist_yaw_link", target, duration)
     return target
+
+
+def pinch_feedback(command, wrist, jacobian, rates, *, bias=(.015, 0., .008)):
+    """Apply bounded Cartesian impedance around the calibrated pinch reference.
+
+    Bias is a shared wrist correction in metres along robot axes. The default
+    approximates observed encoder tracking error on successful pinches.
+    """
+    error = command + bias - wrist
+    force = 500. * error - 18. * (jacobian @ rates)
+    return jacobian.T @ np.clip(force, -8., 8.)

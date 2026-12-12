@@ -109,6 +109,18 @@ def external_points(calibration, state, points, origin):
     return points[keep]
 
 
+def walking_reference(travel, mode, elapsed, height_error):
+    """Ramp the level-frame pelvis command over the first quarter second."""
+    gain = {0: 0.43, 2: 0.53}[mode]
+    return np.r_[travel * gain * min(1.0, elapsed / 0.25), height_error]
+
+
+def approach_reference(measured, goal):
+    """Limit lead over encoder FK even when the wrist cannot follow the trajectory."""
+    delta = goal - measured
+    return measured + delta * min(1.0, 0.12 / max(np.linalg.norm(delta), 1e-8))
+
+
 def available_lowering(calibration, state, height):
     """Conservative pelvis travel from current floor range and a flexed leg model."""
     hip, knee, ankle = (
@@ -291,7 +303,7 @@ def run_agent(instruction, task, config, output, observe, execute, calibration, 
             issue = None
         except Uncertain as error:
             issue = entry["failure"] = str(error)
-            if issue == "no_feasible_corridor" or retries[stage] >= 3:
+            if issue in ("no_feasible_corridor", "balance_limit") or retries[stage] >= 3:
                 return answer["judgment"] if stage == "verify" else "unknown", stage + ":" + issue
             retries[stage] += 1
             if action == "alternate":

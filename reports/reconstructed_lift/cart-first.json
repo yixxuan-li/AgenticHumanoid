@@ -1,0 +1,302 @@
+{
+  "successes": 4,
+  "scheduled": 12,
+  "controls": 6,
+  "negative_stops": 5,
+  "errors": 0,
+  "gate_passed": false,
+  "rows": [
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -27,
+        -33
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09711530924513179,
+        -0.0026987876828225904,
+        0.011798235194590737
+      ],
+      "right_steps": 444,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017399763878239577,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -21,
+        36
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.0967896169964626,
+        -0.0022954409944801807,
+        0.012489515537963833
+      ],
+      "right_steps": 434,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.01804824977988713,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        26,
+        -31
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "unreachable",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        32,
+        30
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "handle_missing",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "coastal",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "blocked",
+      "passed": true,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -27,
+        -33
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -21,
+        36
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        26,
+        -31
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        32,
+        30
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": false,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "urban",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "blocked",
+      "passed": true,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -27,
+        -33
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.0971153972271408,
+        -0.0026985563384833494,
+        0.011797714630274458
+      ],
+      "right_steps": 444,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.017399074321234373,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        -21,
+        36
+      ],
+      "control": null,
+      "passed": true,
+      "displacement_m": [
+        0.09678029774820018,
+        -0.0023153221022340414,
+        0.012482841447264179
+      ],
+      "right_steps": 434,
+      "left_steps": 0,
+      "overlap_steps": 0,
+      "receiver_only_s": 0.0,
+      "peak_m": 0.018041749067350427,
+      "reason": null,
+      "simulated_seconds": 5.0999999999999135,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        26,
+        -31
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "unreachable",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        32,
+        30
+      ],
+      "control": null,
+      "passed": false,
+      "reason": "unreachable",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden",
+      "passed": true,
+      "reason": "handle_missing",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "cart",
+      "obj": "cart",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "blocked",
+      "passed": true,
+      "reason": "no_feasible_corridor",
+      "simulated_seconds": 0.0,
+      "status": "completed"
+    }
+  ]
+}

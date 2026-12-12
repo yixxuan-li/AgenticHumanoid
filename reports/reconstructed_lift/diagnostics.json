@@ -1,0 +1,513 @@
+{
+  "probe": [
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.001426481350624842,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 191,
+      "simulated_seconds": 5.26499999999991,
+      "last_reach_error_m": 0.012700157418125812,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "orange",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.07257038391258341,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 267,
+      "simulated_seconds": 5.6649999999999014,
+      "last_reach_error_m": 0.013749793728875597,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "can",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.15021871640176632,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 365,
+      "simulated_seconds": 6.564999999999882,
+      "last_reach_error_m": 0.012457718075771295,
+      "offset_mm": [
+        25,
+        30
+      ]
+    }
+  ],
+  "force": [
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.13887722915895573,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 376,
+      "simulated_seconds": 6.21499999999989,
+      "last_reach_error_m": 0.013051782334022943,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "orange",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.13402481861328963,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 368,
+      "simulated_seconds": 6.314999999999888,
+      "last_reach_error_m": 0.015332271723264066,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "can",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.14658218775727816,
+      "final_contact_lift_s": 1.58,
+      "contact_steps": 547,
+      "simulated_seconds": 6.914999999999875,
+      "last_reach_error_m": 0.013333918239629953,
+      "offset_mm": [
+        25,
+        30
+      ]
+    }
+  ],
+  "servo2": [
+    {
+      "obj": "can",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.14739014626084945,
+      "final_contact_lift_s": 1.585,
+      "contact_steps": 547,
+      "simulated_seconds": 7.014999999999873,
+      "last_reach_error_m": 0.012821464494637527,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.1385888325888739,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 382,
+      "simulated_seconds": 6.3649999999998865,
+      "last_reach_error_m": 0.013277365331565226,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "orange",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.13433753929090975,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 448,
+      "simulated_seconds": 6.714999999999879,
+      "last_reach_error_m": 0.015200132970718327,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "carton",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.013941754952109253,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 177,
+      "simulated_seconds": 5.364999999999908,
+      "last_reach_error_m": 0.012316218918048016,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "banana",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": false,
+      "failure": "reach:not_settled",
+      "max_lift_m": 0.0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 0,
+      "simulated_seconds": 6.999999999999873,
+      "last_reach_error_m": 0.02183411862942377,
+      "offset_mm": [
+        25,
+        30
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "obj": "orange",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.06424573280729395,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 242,
+      "simulated_seconds": 5.564999999999904,
+      "last_reach_error_m": 0.01688091706865889,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.13562065761209197,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 431,
+      "simulated_seconds": 6.514999999999883,
+      "last_reach_error_m": 0.016152217155436865,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "can",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.15142708892771495,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 320,
+      "simulated_seconds": 5.864999999999897,
+      "last_reach_error_m": 0.012302086173762848,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "carton",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.01234056330285005,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 149,
+      "simulated_seconds": 4.914999999999917,
+      "last_reach_error_m": 0.017065798563335215,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "banana",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 17,
+      "simulated_seconds": 5.26499999999991,
+      "last_reach_error_m": 0.018709680255894468,
+      "offset_mm": [
+        25,
+        30
+      ]
+    }
+  ],
+  "level": [
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": false,
+      "failure": "lost_contact",
+      "max_lift_m": 0.13941665755749855,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 557,
+      "simulated_seconds": 7.014999999999873,
+      "last_reach_error_m": 0.007779089830512464,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "orange",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.1349035568513519,
+      "final_contact_lift_s": 1.545,
+      "contact_steps": 567,
+      "simulated_seconds": 7.014999999999873,
+      "last_reach_error_m": 0.009040982037441168,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "banana",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 70,
+      "simulated_seconds": 5.014999999999915,
+      "last_reach_error_m": 0.010378188986754217,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "carton",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.14636480172900435,
+      "final_contact_lift_s": 1.59,
+      "contact_steps": 568,
+      "simulated_seconds": 7.064999999999872,
+      "last_reach_error_m": 0.006857027834534179,
+      "offset_mm": [
+        25,
+        30
+      ]
+    }
+  ],
+  "center": [
+    {
+      "obj": "orange",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.13803800107145725,
+      "final_contact_lift_s": 1.555,
+      "contact_steps": 571,
+      "simulated_seconds": 7.064999999999872,
+      "last_reach_error_m": 0.012103801919742346,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "carton",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.15669571708792573,
+      "final_contact_lift_s": 1.645,
+      "contact_steps": 568,
+      "simulated_seconds": 7.1149999999998705,
+      "last_reach_error_m": 0.012525572167309207,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.13791123851129394,
+      "final_contact_lift_s": 1.56,
+      "contact_steps": 569,
+      "simulated_seconds": 7.014999999999873,
+      "last_reach_error_m": 0.010042324584632627,
+      "offset_mm": [
+        25,
+        30
+      ]
+    },
+    {
+      "obj": "can",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.14290646007860808,
+      "final_contact_lift_s": 1.565,
+      "contact_steps": 576,
+      "simulated_seconds": 7.314999999999866,
+      "last_reach_error_m": 0.010541693929849476,
+      "offset_mm": [
+        25,
+        30
+      ]
+    }
+  ],
+  "center-nominal": [
+    {
+      "obj": "orange",
+      "instruction": "Lift the orange fruit and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.13091885877746934,
+      "final_contact_lift_s": 1.53,
+      "contact_steps": 560,
+      "simulated_seconds": 7.014999999999873,
+      "last_reach_error_m": 0.018113355367898407,
+      "offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.13963776403329975,
+      "final_contact_lift_s": 1.565,
+      "contact_steps": 561,
+      "simulated_seconds": 7.264999999999867,
+      "last_reach_error_m": 0.01482761484060175,
+      "offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "obj": "carton",
+      "instruction": "Lift the green rectangular box and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.015502804938664738,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 173,
+      "simulated_seconds": 5.164999999999912,
+      "last_reach_error_m": 0.018660537775273288,
+      "offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "obj": "can",
+      "instruction": "Lift the blue cylindrical can and keep holding it.",
+      "passed": false,
+      "failure": "lost_contact",
+      "max_lift_m": 0.11802007201059928,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 529,
+      "simulated_seconds": 7.414999999999864,
+      "last_reach_error_m": 0.01570408647001259,
+      "offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "obj": "banana",
+      "instruction": "Lift the yellow banana and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.0,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 50,
+      "simulated_seconds": 5.014999999999915,
+      "last_reach_error_m": 0.02213043703511494,
+      "offset_mm": [
+        0,
+        0
+      ]
+    }
+  ],
+  "brake": [
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.11658911245674652,
+      "final_contact_lift_s": 1.485,
+      "contact_steps": 549,
+      "simulated_seconds": 7.1649999999998695,
+      "last_reach_error_m": 0.020838902360919224,
+      "offset_mm": [
+        -30,
+        -35
+      ]
+    },
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.13683105038751042,
+      "final_contact_lift_s": 1.56,
+      "contact_steps": 549,
+      "simulated_seconds": 7.014999999999873,
+      "last_reach_error_m": 0.01655544074464966,
+      "offset_mm": [
+        -20,
+        40
+      ]
+    },
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": true,
+      "failure": null,
+      "max_lift_m": 0.13766807861586228,
+      "final_contact_lift_s": 1.545,
+      "contact_steps": 565,
+      "simulated_seconds": 7.464999999999863,
+      "last_reach_error_m": 0.00798541647671409,
+      "offset_mm": [
+        20,
+        -40
+      ]
+    },
+    {
+      "obj": "apple",
+      "instruction": "Lift the red apple and keep holding it.",
+      "passed": false,
+      "failure": "lift:encoder_grip_lost",
+      "max_lift_m": 0.048041079817015664,
+      "final_contact_lift_s": 0.0,
+      "contact_steps": 257,
+      "simulated_seconds": 5.6149999999999025,
+      "last_reach_error_m": 0.010139649457542354,
+      "offset_mm": [
+        30,
+        20
+      ]
+    }
+  ]
+}

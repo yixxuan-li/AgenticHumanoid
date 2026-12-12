@@ -1,0 +1,2884 @@
+{
+  "baseline": {
+    "rows": [
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14006061771473377,
+        "final_contact_lift_s": 1.57,
+        "contact_steps": 548,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.019561014048042155,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 186,
+        "simulated_seconds": 5.164999999999912,
+        "last_reach_error_m": 0.01615443106374889,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "color": {
+    "rows": [
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": false,
+        "failure": "reach:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 4.399999999999928,
+        "last_reach_error_m": 2.7755575615628914e-17,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": false,
+        "failure": "reach:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 4.399999999999928,
+        "last_reach_error_m": 3.925231146709438e-17,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": false,
+        "failure": "reach:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 4.449999999999927,
+        "last_reach_error_m": 2.7755575615628914e-17,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:side_surface_unverified",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": false,
+        "failure": "reach:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 4.549999999999925,
+        "last_reach_error_m": 0.05557268835727074,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": false,
+        "failure": "reach:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 4.449999999999927,
+        "last_reach_error_m": 2.7755575615628914e-17,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": false,
+        "failure": "reach:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 4.649999999999923,
+        "last_reach_error_m": 0.04403346977765366,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": false,
+        "failure": "reach:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 4.649999999999923,
+        "last_reach_error_m": 0.04629926155946255,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:side_surface_unverified",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "surface": {
+    "rows": [
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": false,
+        "failure": "reach:side_surface_unverified",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 3.349999999999951,
+        "last_reach_error_m": 0.023986621039364327,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.13225548334765236,
+        "final_contact_lift_s": 1.5350000000000001,
+        "contact_steps": 548,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.016833677383793117,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14006061771473377,
+        "final_contact_lift_s": 1.57,
+        "contact_steps": 548,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.019561014048042155,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:side_surface_unverified",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": false,
+        "failure": "reach:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 4.399999999999928,
+        "last_reach_error_m": 0.03725351684016444,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 186,
+        "simulated_seconds": 5.164999999999912,
+        "last_reach_error_m": 0.016152217155436865,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.006091242085619397,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 195,
+        "simulated_seconds": 5.314999999999909,
+        "last_reach_error_m": 0.016708360049942896,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:side_surface_unverified",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": false,
+        "failure": "reach:side_surface_unverified",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 3.3999999999999497,
+        "last_reach_error_m": 0.01509929356493189,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "pregrasp:side_surface_unverified",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": false,
+        "offset_mm": [
+          25,
+          30
+        ]
+      },
+      {
+        "obj": "apple",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "orange",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "can",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "carton",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      },
+      {
+        "obj": "banana",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null,
+        "scene": "office",
+        "status": "completed",
+        "hidden": true,
+        "offset_mm": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "stage": "development",
+    "successes": 4,
+    "scheduled": 10,
+    "errors": 0,
+    "negative_stops": 5,
+    "controls": 5,
+    "gate_passed": false,
+    "next_stage": null,
+    "identity": "21dbd1389a07cc0710698277849a9d6b9ba1a879ead3a817c6548557f3dd1f8c",
+    "rows": [
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.13912282154553346,
+        "final_contact_lift_s": 1.565,
+        "contact_steps": 548,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.01956046201207523
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.1318434217532014,
+        "final_contact_lift_s": 1.5350000000000001,
+        "contact_steps": 548,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.016958609012982736
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14886055868631176,
+        "final_contact_lift_s": 1.6,
+        "contact_steps": 538,
+        "simulated_seconds": 8.76499999999997,
+        "last_reach_error_m": 0.023462314304354942
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14209893196674828,
+        "final_contact_lift_s": 1.575,
+        "contact_steps": 547,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.019739683591609318
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 37,
+        "simulated_seconds": 5.014999999999915,
+        "last_reach_error_m": 0.023049271694599104
+      },
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 186,
+        "simulated_seconds": 5.164999999999912,
+        "last_reach_error_m": 0.016152217155436865
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.005484689453302605,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 194,
+        "simulated_seconds": 5.314999999999909,
+        "last_reach_error_m": 0.01688091706865889
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.15118921765713556,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 341,
+        "simulated_seconds": 5.964999999999895,
+        "last_reach_error_m": 0.012302086173762848
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.013004808359589504,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 170,
+        "simulated_seconds": 5.014999999999915,
+        "last_reach_error_m": 0.017065798563335215
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 36,
+        "simulated_seconds": 5.364999999999908,
+        "last_reach_error_m": 0.018709680255894468
+      },
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      }
+    ],
+    "freeze": {
+      "variant": "geometry",
+      "identity": "21dbd1389a07cc0710698277849a9d6b9ba1a879ead3a817c6548557f3dd1f8c",
+      "sources": {
+        "scripts/iterate_reconstructed_lift.py": "22393b5614829f2a84d43e161b5ecbeca82fedc1e1daee8f14f91d199ecb6934",
+        "scripts/reconstructed_lift_trial.py": "3e47a732cd6797c74fb5efdfb99ebd75c9ec61ed642bb41b109dde736233f4e8",
+        "scripts/evaluate_reconstructed_manipulation.py": "1013410c453f3046bbfce1663419d85f7c1837c6bc034a6f9350581cc104b48d",
+        "scripts/test_onboard_stationary_pick.py": "c79da261c58afdee4c55cc6472ecdba2ff26449daf07982f86c9631491dde615",
+        "scene_reconstruction/scalebfm.py": "2047156e0e088f6722bbb01e30a4941470c43efc917883cfb3e58a9bca0651a4",
+        "scene_reconstruction/spz.py": "34994a9e5eb274ea52a63e0dacdb7d5314a055b3dfea2dee5c27cc85e2c2c5c7",
+        "checkpoints/scalebfm_m.pt": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+        "checkpoints/scalebfm_m_metadata.json": "3024f18136314fade2676e22d6eafb1a8b2befa388da55b0885a53fcb1368d16",
+        "humanoid_skill_lab/scenes/tabletop.xml": "f8082c65ea38271a1f4d0f742f7ee695ba0af36e69be4d8ddcb604481a56807b",
+        "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/g1_29dof_dex3.xml": "22303ac3f2aaafb97aa233d31ce1c45f83fbd1be8398b46c28ebf1b1a641ccbf",
+        "humanoid_skill_lab/__init__.py": "68a473be0881cd86189f086d6a554e92c8c4ff41068546d0d7d1ff043e984ce1",
+        "humanoid_skill_lab/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+        "humanoid_skill_lab/cli.py": "f424c4771242e904e1ab20dc9c500c184f06955435d8d8a895114cca39b871a1",
+        "humanoid_skill_lab/diagnostics.py": "a2b843b60a2037a328a7d3ac30f4f19a6ce654a4f5cc2aaae74f8a1d4a0cb5f5",
+        "humanoid_skill_lab/evaluation/__init__.py": "82c13214e1928422c892c71c23516544e4cdd8538841e1664be941c4a753dddc",
+        "humanoid_skill_lab/evaluation/control.py": "c7dd1f99d7da59181e2b3b42793efdac0d446cd3648aa88004efb78122ade79b",
+        "humanoid_skill_lab/evaluation/dex3_transfer.py": "a6195f3d8a2acea9e92565e1cf2a8840e542c4d74dde009fd66a34ff2867d074",
+        "humanoid_skill_lab/evaluation/lift_curriculum.py": "3f6fc81faf4f90d7700c4886639e653d3f049ab3fa2ffa968128409e2bbacf21",
+        "humanoid_skill_lab/evaluation/manipulation_v2.py": "2bc1930809765f981fde38042bc06a3ffac79ee670c6fbb7019758942e048674",
+        "humanoid_skill_lab/evaluation/oracle.py": "f500d327aec31dd589f7adbe07df4e9f583846f101a025abde34217f6ec2f7e7",
+        "humanoid_skill_lab/exploration/__init__.py": "a1fed54864fca2c8baa2afb107cd372a3332c7ea187e1d2272ae011c0dfd65b7",
+        "humanoid_skill_lab/exploration/curriculum.py": "cc056b41cbf589e838538d11eb5a9910bade46b94e8f7c1d33c7fc6e50989efd",
+        "humanoid_skill_lab/exploration/demo_harness.py": "8daf7ef838061a0db8d3541f3446b0e6f10db63b47f30a8b0e7a61bee8ae4923",
+        "humanoid_skill_lab/exploration/demonstration.py": "c3b500b74971b0c9498026c14c734873e7cb6c6bd5eb55a82ec61803b0581306",
+        "humanoid_skill_lab/exploration/demonstration_providers.py": "9b475a53941ccdc9477220972d13c27fef8f267a0d7205458dbf86179ad75a20",
+        "humanoid_skill_lab/exploration/experiment.py": "ea62a0bf1458fc906474172d7c895cfca2c0498d92a6000c5566fbdb1475daae",
+        "humanoid_skill_lab/exploration/gpt_client.py": "47e1c0443784ef75b91fa8baa369030160aaa19375a51423c709be23ae31fb18",
+        "humanoid_skill_lab/exploration/llm_worker.py": "dfb74db02fab8c48d3a47813aa75910c4b16865e6807347441a0e355aebf0ba2",
+        "humanoid_skill_lab/exploration/local_vision.py": "39b2a1c91f52d2efad1dba355629ada4c7603572649c8dd0d171ecceb5a51474",
+        "humanoid_skill_lab/exploration/promotion.py": "b9b729522d01015ac9ceb3c6d68f4966686956b8f33eb76fe575287a91fbfdaa",
+        "humanoid_skill_lab/exploration/proposer.py": "eb65d31b55ea163efd4849f8a7bed8aaf2b6454c9733a17582722cd7cbe373ab",
+        "humanoid_skill_lab/instructions.py": "21e91b5d1afb868751b29810ce1e4b336d96e3b7c6963dab2e514fd8adb8a701",
+        "humanoid_skill_lab/integrations/__init__.py": "fbf4439e468096daefc041215a263768667b665f540948d3ab300ba8829d0e94",
+        "humanoid_skill_lab/integrations/dex3_layout.py": "68c133718474939ad44967c5adfcf38d8b8fe99c6ebff3f9237f165c67e4b151",
+        "humanoid_skill_lab/integrations/project_commands.py": "5039e56c79eb4853e1fab102e51f0eba8de97d601ca0c96a71b1189384ebd10c",
+        "humanoid_skill_lab/integrations/reconstructed_scene.py": "423def1d757198db85470b676bd355ca8594c7b24ace66629a58abab3b5c5088",
+        "humanoid_skill_lab/integrations/scalebridge/__init__.py": "61ff6bb0b5ea2c52a238278ad903e5e725d783ddf3cd5feb2b2602f24a977397",
+        "humanoid_skill_lab/integrations/scalebridge/backend.py": "f5c34795255efe1abe4995121a3bdaf95b92db47f816c4dacc89f56eaadb2a21",
+        "humanoid_skill_lab/integrations/scalebridge/reference_provider.py": "7ccfd10aba622f7da1e11a29f6d476c6802fcee3dbd0dc36ce6d7dcd0fb298e7",
+        "humanoid_skill_lab/integrations/screened_workcell.py": "c6ffd35d2d9243320f96728409a08876395ea0f4068349dc581f69fd80327057",
+        "humanoid_skill_lab/integrations/tabletop.py": "69d1e29e0a64897e54a9d31e34a14c47213fce0f9f91c0ac1fb426cd92108abb",
+        "humanoid_skill_lab/integrations/task_scene.py": "71f326ecc479c0409493a4e6826e5619a173e19d1a70acb7c8c16a04a51d1715",
+        "humanoid_skill_lab/perception/__init__.py": "9358a9a68677d52450c1d8823ad67fab8d27df2971d5c5156c9dd9de81343e83",
+        "humanoid_skill_lab/perception/astra_detector.py": "a7f4dbdf497d1c6ff382a27beb9b94c663c3b87e30c1354329be99d8e35070ca",
+        "humanoid_skill_lab/perception/dex3_workcell.py": "d14a3123425bb651549de4c264048d75337f2d06429d76bdfc3d49b5beee6dfd",
+        "humanoid_skill_lab/perception/gaussian_rgb.py": "5ffba6990ab0fa9ee97a11e71e7d10367daf9ad376ac223033f4c3452f8c2a8a",
+        "humanoid_skill_lab/perception/head_mount.py": "e41cfacac821d08342b7f4cf227fce42c8108d0820d0757da2bd996ef676e62c",
+        "humanoid_skill_lab/perception/manipulation_geometry.py": "313ee01384aa5ad2be4ffd1aad95a9ef0602f334670681bb1279018d6d6328be",
+        "humanoid_skill_lab/perception/onboard_camera.py": "4fc802575484654bb1300ab2659005fb506ba10ebfff3f093901e0bad7aaf5c0",
+        "humanoid_skill_lab/perception/realistic_objects.py": "c848e5fc2c080462bc5d7aba05a017499bb7da5256fab91470d92d7554dc1919",
+        "humanoid_skill_lab/perception/relative_target.py": "e412ca1218d8587503b3df9d863afa920bde3a8bc09220010e1ca1ebf66a7766",
+        "humanoid_skill_lab/perception/robot_visuals.py": "f7e18e415a0775043f0fca43827213c3fd1282ccb429b9d7f5b9cc1bcff69813",
+        "humanoid_skill_lab/perception/state_estimator.py": "aa3d2687ead8e5a03e76cd0b90e513edd33cdffe6d8a22a8e65c5ec3f53f5de8",
+        "humanoid_skill_lab/perception/tabletop.py": "6835ebf206cdf2bc3f7cc96cf5c54fcb2c869a3d3b411290a1df8e2e8a06ba67",
+        "humanoid_skill_lab/perception/tabletop_color.py": "198cce9f2f44e2c8de6239f3dfeac67a2b23cdbf109a4bc9767100b23426947b",
+        "humanoid_skill_lab/perception/warp_scene.py": "2d79e6b989d55259d2e4e7e051fa2c84f7d0947e350f1b062f08199a02303d38",
+        "humanoid_skill_lab/provenance.py": "1abcf7a6615369a0e45876d8e3f26abe94895bc3b4c17a8a914651f1543252fd",
+        "humanoid_skill_lab/reporting.py": "2c44a4856770507710c4bc73934618b7d9ff22dadbaf064233c5303d41c57bf0",
+        "humanoid_skill_lab/runner.py": "8f87324abe9c729efd4f5be76c2443c98e1d13cc03df1f0a7e7fbf1861795040",
+        "humanoid_skill_lab/skills/__init__.py": "dcd47a337bc501377b6c05d601209c2a5aab98fb063990f470681d1d944393d3",
+        "humanoid_skill_lab/skills/dex3_transfer.py": "6228a409e1f4229e90b7580c5d9d5c160281cfadff2de08caaaed277c991e380",
+        "humanoid_skill_lab/skills/manipulation_v2.py": "0d2eaf46af43fd8e0803fea00c36fee9aa4775bd78f2c1fcd9d319381d104418",
+        "humanoid_skill_lab/skills/onboard_navigation.py": "658cbdd79ed29dff611db468f122be0649b8e75c73472f2945e4ec4c54459b27",
+        "humanoid_skill_lab/skills/primitives.py": "4abf49106290edb3cfa32d5a69a1bcfc83d0ac083fe9fd09e5669ceee9db9151",
+        "humanoid_skill_lab/skills/protocol.py": "582c6bb2fdc6a6c997d986eb614f339442504619aebdaeba023c10aa59cd84b9",
+        "humanoid_skill_lab/skills/protocol_adapters.py": "5de3ba1caed2d37fa4e515b6e8476d3e1fc80497004a66efca1f9cad083c7898",
+        "humanoid_skill_lab/skills/runtime.py": "94a9a29a93d8b2e33e3af4abe9f277474abf44df2d615cb02590a2205b7939a8",
+        "humanoid_skill_lab/skills/schema.py": "71b418404d17f68ab7d3a14d1d53de4c15a324dd7459863d060cbe3517c0428d",
+        "humanoid_skill_lab/skills/stationary_reach.py": "ad93939c560fd909ba9892e0d6a5b5f5b4f4ca445ee268b58c36dd6100a21fd3",
+        "humanoid_skill_lab/skills/wholebody_mobile.py": "49d06ed456b613a864b7ac935f2d64e99df2537a651ed10cec61cb9d1daeec82",
+        "humanoid_skill_lab/symbolic/__init__.py": "de573fae37ed9a37536fcbb7ca15ad7e9f53df1b58ad43871f9bdb026cd638a9",
+        "humanoid_skill_lab/symbolic/dex3_execution.py": "8bbf1ea9085f71c14f33b64a8b01dc1e9d558663e7aac2d00b77b5bd399d3a87",
+        "humanoid_skill_lab/symbolic/execution.py": "820c32de86cbc4f558fde666bfc2119b42bee79a8d6ff815f2e11a132e908b4e",
+        "humanoid_skill_lab/symbolic/graph.py": "c8301d93b1bfecf357ab2eb1900ecc47814e4668f0355fab468e97c510c6e471",
+        "humanoid_skill_lab/symbolic/knowledge.py": "2ae8556eb765881a0c3f9708dee21212b5c98fa11b55f7c6a69b1e5941f9398c",
+        "humanoid_skill_lab/symbolic/openai_planner.py": "49c5b10d4ae63a5ff3a61979ab3048753c6204e3098a662915baa0a44f8480f2",
+        "humanoid_skill_lab/symbolic/planner.py": "28c128170007f3dbce174169915e196e2dc6a551b2775a8e56ea0f382595c2e2",
+        "humanoid_skill_lab/symbolic/predicates.py": "ea00d362af030b41d7df1ffa0af7d0e713c9d0d0a71815834310f066a5175e44",
+        "humanoid_skill_lab/symbolic/tasks.py": "2255ee324fd648f9a41f9a0acfb8e82adeb517682921851d06a615d0639b472b",
+        "humanoid_skill_lab/types.py": "71a279ae4c14beb217f2e3f153be091618994408555d43c8142909f8edb508ee"
+      },
+      "fixtures": {
+        "outputs/worldlabs_scene/scene.xml": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+        "outputs/worldlabs_viewer/room.spz": "578508d8e7236c4e81fa44602041f9968ec9879e752c20da619b3af6073f153d",
+        "outputs/worldlabs_scene/manifest.json": "e4fa1d0237cdca5abd285430f715c9ac099c43e71e36a0e667f48ad873cc6d87"
+      },
+      "cases": [
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        }
+      ],
+      "mode": 1,
+      "fixed_base": true,
+      "renderer": "warp_gaussian_rgb_mesh_depth",
+      "task": "lift_hold"
+    }
+  },
+  "short_lift": {
+    "stage": "development",
+    "successes": 5,
+    "scheduled": 10,
+    "errors": 0,
+    "negative_stops": 5,
+    "controls": 5,
+    "gate_passed": false,
+    "next_stage": null,
+    "identity": "6cf8d4cbe85b0dd14a99d6ef93676f18379b9e1eaf660a5a8315e6956d675892",
+    "rows": [
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.10114408281042975,
+        "final_contact_lift_s": 1.495,
+        "contact_steps": 551,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.018573145283316644
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.09524435327144665,
+        "final_contact_lift_s": 1.465,
+        "contact_steps": 552,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.01773880505987317
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.11275593554077468,
+        "final_contact_lift_s": 1.55,
+        "contact_steps": 539,
+        "simulated_seconds": 7.1149999999998705,
+        "last_reach_error_m": 0.015576370619093746
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.11676686128171987,
+        "final_contact_lift_s": 1.595,
+        "contact_steps": 559,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.018765042461077255
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "reach:not_settled",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 6.999999999999873,
+        "last_reach_error_m": 0.017122139208365146
+      },
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.09973319481399834,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 378,
+        "simulated_seconds": 6.264999999999889,
+        "last_reach_error_m": 0.013051782334022943
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.09478729854455281,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 364,
+        "simulated_seconds": 6.314999999999888,
+        "last_reach_error_m": 0.015332271723264066
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.1070234726196373,
+        "final_contact_lift_s": 1.5150000000000001,
+        "contact_steps": 547,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.013333918239629953
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.008082536305204613,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 88,
+        "simulated_seconds": 5.114999999999913,
+        "last_reach_error_m": 0.013284235763387718
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "reach:not_settled",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 6.999999999999873,
+        "last_reach_error_m": 0.03132681308953464
+      },
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      }
+    ],
+    "freeze": {
+      "variant": "short_lift",
+      "identity": "6cf8d4cbe85b0dd14a99d6ef93676f18379b9e1eaf660a5a8315e6956d675892",
+      "sources": {
+        "scripts/iterate_reconstructed_lift.py": "8c2683c854413b803fbf6bed7e1d18aa6b07bda2f6db341a4413fd979a867ccb",
+        "scripts/reconstructed_lift_trial.py": "69f5ec7620204ee8df60e3ca06d8cc62270334205b30599e2b39ebab9bee49b7",
+        "scripts/evaluate_reconstructed_manipulation.py": "1013410c453f3046bbfce1663419d85f7c1837c6bc034a6f9350581cc104b48d",
+        "scripts/test_onboard_stationary_pick.py": "03a77990460de2facb5c052872c9232445fff46ba368a81e53f1efe632260ae0",
+        "scene_reconstruction/scalebfm.py": "2047156e0e088f6722bbb01e30a4941470c43efc917883cfb3e58a9bca0651a4",
+        "scene_reconstruction/spz.py": "34994a9e5eb274ea52a63e0dacdb7d5314a055b3dfea2dee5c27cc85e2c2c5c7",
+        "checkpoints/scalebfm_m.pt": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+        "checkpoints/scalebfm_m_metadata.json": "3024f18136314fade2676e22d6eafb1a8b2befa388da55b0885a53fcb1368d16",
+        "humanoid_skill_lab/scenes/tabletop.xml": "f8082c65ea38271a1f4d0f742f7ee695ba0af36e69be4d8ddcb604481a56807b",
+        "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/g1_29dof_dex3.xml": "22303ac3f2aaafb97aa233d31ce1c45f83fbd1be8398b46c28ebf1b1a641ccbf",
+        "humanoid_skill_lab/__init__.py": "68a473be0881cd86189f086d6a554e92c8c4ff41068546d0d7d1ff043e984ce1",
+        "humanoid_skill_lab/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+        "humanoid_skill_lab/cli.py": "f424c4771242e904e1ab20dc9c500c184f06955435d8d8a895114cca39b871a1",
+        "humanoid_skill_lab/diagnostics.py": "a2b843b60a2037a328a7d3ac30f4f19a6ce654a4f5cc2aaae74f8a1d4a0cb5f5",
+        "humanoid_skill_lab/evaluation/__init__.py": "82c13214e1928422c892c71c23516544e4cdd8538841e1664be941c4a753dddc",
+        "humanoid_skill_lab/evaluation/control.py": "c7dd1f99d7da59181e2b3b42793efdac0d446cd3648aa88004efb78122ade79b",
+        "humanoid_skill_lab/evaluation/dex3_transfer.py": "a6195f3d8a2acea9e92565e1cf2a8840e542c4d74dde009fd66a34ff2867d074",
+        "humanoid_skill_lab/evaluation/lift_curriculum.py": "3f6fc81faf4f90d7700c4886639e653d3f049ab3fa2ffa968128409e2bbacf21",
+        "humanoid_skill_lab/evaluation/manipulation_v2.py": "2bc1930809765f981fde38042bc06a3ffac79ee670c6fbb7019758942e048674",
+        "humanoid_skill_lab/evaluation/oracle.py": "f500d327aec31dd589f7adbe07df4e9f583846f101a025abde34217f6ec2f7e7",
+        "humanoid_skill_lab/exploration/__init__.py": "a1fed54864fca2c8baa2afb107cd372a3332c7ea187e1d2272ae011c0dfd65b7",
+        "humanoid_skill_lab/exploration/curriculum.py": "cc056b41cbf589e838538d11eb5a9910bade46b94e8f7c1d33c7fc6e50989efd",
+        "humanoid_skill_lab/exploration/demo_harness.py": "8daf7ef838061a0db8d3541f3446b0e6f10db63b47f30a8b0e7a61bee8ae4923",
+        "humanoid_skill_lab/exploration/demonstration.py": "c3b500b74971b0c9498026c14c734873e7cb6c6bd5eb55a82ec61803b0581306",
+        "humanoid_skill_lab/exploration/demonstration_providers.py": "9b475a53941ccdc9477220972d13c27fef8f267a0d7205458dbf86179ad75a20",
+        "humanoid_skill_lab/exploration/experiment.py": "ea62a0bf1458fc906474172d7c895cfca2c0498d92a6000c5566fbdb1475daae",
+        "humanoid_skill_lab/exploration/gpt_client.py": "47e1c0443784ef75b91fa8baa369030160aaa19375a51423c709be23ae31fb18",
+        "humanoid_skill_lab/exploration/llm_worker.py": "dfb74db02fab8c48d3a47813aa75910c4b16865e6807347441a0e355aebf0ba2",
+        "humanoid_skill_lab/exploration/local_vision.py": "39b2a1c91f52d2efad1dba355629ada4c7603572649c8dd0d171ecceb5a51474",
+        "humanoid_skill_lab/exploration/promotion.py": "b9b729522d01015ac9ceb3c6d68f4966686956b8f33eb76fe575287a91fbfdaa",
+        "humanoid_skill_lab/exploration/proposer.py": "eb65d31b55ea163efd4849f8a7bed8aaf2b6454c9733a17582722cd7cbe373ab",
+        "humanoid_skill_lab/instructions.py": "21e91b5d1afb868751b29810ce1e4b336d96e3b7c6963dab2e514fd8adb8a701",
+        "humanoid_skill_lab/integrations/__init__.py": "fbf4439e468096daefc041215a263768667b665f540948d3ab300ba8829d0e94",
+        "humanoid_skill_lab/integrations/dex3_layout.py": "68c133718474939ad44967c5adfcf38d8b8fe99c6ebff3f9237f165c67e4b151",
+        "humanoid_skill_lab/integrations/project_commands.py": "5039e56c79eb4853e1fab102e51f0eba8de97d601ca0c96a71b1189384ebd10c",
+        "humanoid_skill_lab/integrations/reconstructed_scene.py": "423def1d757198db85470b676bd355ca8594c7b24ace66629a58abab3b5c5088",
+        "humanoid_skill_lab/integrations/scalebridge/__init__.py": "61ff6bb0b5ea2c52a238278ad903e5e725d783ddf3cd5feb2b2602f24a977397",
+        "humanoid_skill_lab/integrations/scalebridge/backend.py": "f5c34795255efe1abe4995121a3bdaf95b92db47f816c4dacc89f56eaadb2a21",
+        "humanoid_skill_lab/integrations/scalebridge/reference_provider.py": "7ccfd10aba622f7da1e11a29f6d476c6802fcee3dbd0dc36ce6d7dcd0fb298e7",
+        "humanoid_skill_lab/integrations/screened_workcell.py": "c6ffd35d2d9243320f96728409a08876395ea0f4068349dc581f69fd80327057",
+        "humanoid_skill_lab/integrations/tabletop.py": "69d1e29e0a64897e54a9d31e34a14c47213fce0f9f91c0ac1fb426cd92108abb",
+        "humanoid_skill_lab/integrations/task_scene.py": "71f326ecc479c0409493a4e6826e5619a173e19d1a70acb7c8c16a04a51d1715",
+        "humanoid_skill_lab/perception/__init__.py": "9358a9a68677d52450c1d8823ad67fab8d27df2971d5c5156c9dd9de81343e83",
+        "humanoid_skill_lab/perception/astra_detector.py": "a7f4dbdf497d1c6ff382a27beb9b94c663c3b87e30c1354329be99d8e35070ca",
+        "humanoid_skill_lab/perception/dex3_workcell.py": "d14a3123425bb651549de4c264048d75337f2d06429d76bdfc3d49b5beee6dfd",
+        "humanoid_skill_lab/perception/gaussian_rgb.py": "5ffba6990ab0fa9ee97a11e71e7d10367daf9ad376ac223033f4c3452f8c2a8a",
+        "humanoid_skill_lab/perception/head_mount.py": "e41cfacac821d08342b7f4cf227fce42c8108d0820d0757da2bd996ef676e62c",
+        "humanoid_skill_lab/perception/manipulation_geometry.py": "313ee01384aa5ad2be4ffd1aad95a9ef0602f334670681bb1279018d6d6328be",
+        "humanoid_skill_lab/perception/onboard_camera.py": "4fc802575484654bb1300ab2659005fb506ba10ebfff3f093901e0bad7aaf5c0",
+        "humanoid_skill_lab/perception/realistic_objects.py": "c848e5fc2c080462bc5d7aba05a017499bb7da5256fab91470d92d7554dc1919",
+        "humanoid_skill_lab/perception/relative_target.py": "e412ca1218d8587503b3df9d863afa920bde3a8bc09220010e1ca1ebf66a7766",
+        "humanoid_skill_lab/perception/robot_visuals.py": "f7e18e415a0775043f0fca43827213c3fd1282ccb429b9d7f5b9cc1bcff69813",
+        "humanoid_skill_lab/perception/state_estimator.py": "aa3d2687ead8e5a03e76cd0b90e513edd33cdffe6d8a22a8e65c5ec3f53f5de8",
+        "humanoid_skill_lab/perception/tabletop.py": "6835ebf206cdf2bc3f7cc96cf5c54fcb2c869a3d3b411290a1df8e2e8a06ba67",
+        "humanoid_skill_lab/perception/tabletop_color.py": "198cce9f2f44e2c8de6239f3dfeac67a2b23cdbf109a4bc9767100b23426947b",
+        "humanoid_skill_lab/perception/warp_scene.py": "2d79e6b989d55259d2e4e7e051fa2c84f7d0947e350f1b062f08199a02303d38",
+        "humanoid_skill_lab/provenance.py": "1abcf7a6615369a0e45876d8e3f26abe94895bc3b4c17a8a914651f1543252fd",
+        "humanoid_skill_lab/reporting.py": "2c44a4856770507710c4bc73934618b7d9ff22dadbaf064233c5303d41c57bf0",
+        "humanoid_skill_lab/runner.py": "8f87324abe9c729efd4f5be76c2443c98e1d13cc03df1f0a7e7fbf1861795040",
+        "humanoid_skill_lab/skills/__init__.py": "dcd47a337bc501377b6c05d601209c2a5aab98fb063990f470681d1d944393d3",
+        "humanoid_skill_lab/skills/dex3_transfer.py": "6228a409e1f4229e90b7580c5d9d5c160281cfadff2de08caaaed277c991e380",
+        "humanoid_skill_lab/skills/manipulation_v2.py": "0d2eaf46af43fd8e0803fea00c36fee9aa4775bd78f2c1fcd9d319381d104418",
+        "humanoid_skill_lab/skills/onboard_navigation.py": "658cbdd79ed29dff611db468f122be0649b8e75c73472f2945e4ec4c54459b27",
+        "humanoid_skill_lab/skills/primitives.py": "4abf49106290edb3cfa32d5a69a1bcfc83d0ac083fe9fd09e5669ceee9db9151",
+        "humanoid_skill_lab/skills/protocol.py": "582c6bb2fdc6a6c997d986eb614f339442504619aebdaeba023c10aa59cd84b9",
+        "humanoid_skill_lab/skills/protocol_adapters.py": "5de3ba1caed2d37fa4e515b6e8476d3e1fc80497004a66efca1f9cad083c7898",
+        "humanoid_skill_lab/skills/runtime.py": "94a9a29a93d8b2e33e3af4abe9f277474abf44df2d615cb02590a2205b7939a8",
+        "humanoid_skill_lab/skills/schema.py": "71b418404d17f68ab7d3a14d1d53de4c15a324dd7459863d060cbe3517c0428d",
+        "humanoid_skill_lab/skills/stationary_reach.py": "27dde9455d699bc70b0e405637f77fe4804445b63bc703bef4ce054bbd1ae452",
+        "humanoid_skill_lab/skills/wholebody_mobile.py": "49d06ed456b613a864b7ac935f2d64e99df2537a651ed10cec61cb9d1daeec82",
+        "humanoid_skill_lab/symbolic/__init__.py": "de573fae37ed9a37536fcbb7ca15ad7e9f53df1b58ad43871f9bdb026cd638a9",
+        "humanoid_skill_lab/symbolic/dex3_execution.py": "8bbf1ea9085f71c14f33b64a8b01dc1e9d558663e7aac2d00b77b5bd399d3a87",
+        "humanoid_skill_lab/symbolic/execution.py": "820c32de86cbc4f558fde666bfc2119b42bee79a8d6ff815f2e11a132e908b4e",
+        "humanoid_skill_lab/symbolic/graph.py": "c8301d93b1bfecf357ab2eb1900ecc47814e4668f0355fab468e97c510c6e471",
+        "humanoid_skill_lab/symbolic/knowledge.py": "2ae8556eb765881a0c3f9708dee21212b5c98fa11b55f7c6a69b1e5941f9398c",
+        "humanoid_skill_lab/symbolic/openai_planner.py": "49c5b10d4ae63a5ff3a61979ab3048753c6204e3098a662915baa0a44f8480f2",
+        "humanoid_skill_lab/symbolic/planner.py": "28c128170007f3dbce174169915e196e2dc6a551b2775a8e56ea0f382595c2e2",
+        "humanoid_skill_lab/symbolic/predicates.py": "ea00d362af030b41d7df1ffa0af7d0e713c9d0d0a71815834310f066a5175e44",
+        "humanoid_skill_lab/symbolic/tasks.py": "2255ee324fd648f9a41f9a0acfb8e82adeb517682921851d06a615d0639b472b",
+        "humanoid_skill_lab/types.py": "71a279ae4c14beb217f2e3f153be091618994408555d43c8142909f8edb508ee"
+      },
+      "fixtures": {
+        "outputs/worldlabs_scene/scene.xml": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+        "outputs/worldlabs_viewer/room.spz": "578508d8e7236c4e81fa44602041f9968ec9879e752c20da619b3af6073f153d",
+        "outputs/worldlabs_scene/manifest.json": "e4fa1d0237cdca5abd285430f715c9ac099c43e71e36a0e667f48ad873cc6d87"
+      },
+      "cases": [
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        }
+      ],
+      "mode": 1,
+      "fixed_base": true,
+      "renderer": "warp_gaussian_rgb_mesh_depth",
+      "task": "lift_hold"
+    }
+  },
+  "level": {
+    "stage": "development",
+    "successes": 6,
+    "scheduled": 10,
+    "errors": 0,
+    "negative_stops": 5,
+    "controls": 5,
+    "gate_passed": false,
+    "next_stage": null,
+    "identity": "56aa37baa15f52fa8acd26ffd1b888334d8637951bc5a6d709ee24a8ea3cc0a9",
+    "rows": [
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.12878737091550763,
+        "final_contact_lift_s": 1.52,
+        "contact_steps": 559,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.014569274356681159
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.12917448075367344,
+        "final_contact_lift_s": 1.5250000000000001,
+        "contact_steps": 555,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.014049260536608118
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": false,
+        "failure": "reach:side_surface_unverified",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 3.5999999999999455,
+        "last_reach_error_m": 0.04912272719527947
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.15134220672646936,
+        "final_contact_lift_s": 1.62,
+        "contact_steps": 565,
+        "simulated_seconds": 6.964999999999874,
+        "last_reach_error_m": 0.015615122558041738
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 83,
+        "simulated_seconds": 5.114999999999913,
+        "last_reach_error_m": 0.01934976916074058
+      },
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": false,
+        "failure": "lost_contact",
+        "max_lift_m": 0.13941665755749855,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 557,
+        "simulated_seconds": 7.014999999999873,
+        "last_reach_error_m": 0.007779089830512464
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.1349035568513519,
+        "final_contact_lift_s": 1.545,
+        "contact_steps": 567,
+        "simulated_seconds": 7.014999999999873,
+        "last_reach_error_m": 0.009040982037441168
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14339155128473413,
+        "final_contact_lift_s": 1.575,
+        "contact_steps": 569,
+        "simulated_seconds": 7.1649999999998695,
+        "last_reach_error_m": 0.008886675896735884
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14636480172900435,
+        "final_contact_lift_s": 1.59,
+        "contact_steps": 568,
+        "simulated_seconds": 7.064999999999872,
+        "last_reach_error_m": 0.006857027834534179
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 70,
+        "simulated_seconds": 5.014999999999915,
+        "last_reach_error_m": 0.010378188986754217
+      },
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      }
+    ],
+    "freeze": {
+      "variant": "level",
+      "identity": "56aa37baa15f52fa8acd26ffd1b888334d8637951bc5a6d709ee24a8ea3cc0a9",
+      "sources": {
+        "scripts/iterate_reconstructed_lift.py": "389ebf033b960c2c437763882298e66a24f13a0ab762cdf6382831430e4384b4",
+        "scripts/reconstructed_lift_trial.py": "7af7fb6dbbe3c3825ccc2e94b52f45f98114a619f04256a153aae35a9470de71",
+        "scripts/evaluate_reconstructed_manipulation.py": "1013410c453f3046bbfce1663419d85f7c1837c6bc034a6f9350581cc104b48d",
+        "scripts/test_onboard_stationary_pick.py": "03a77990460de2facb5c052872c9232445fff46ba368a81e53f1efe632260ae0",
+        "scene_reconstruction/scalebfm.py": "2047156e0e088f6722bbb01e30a4941470c43efc917883cfb3e58a9bca0651a4",
+        "scene_reconstruction/spz.py": "34994a9e5eb274ea52a63e0dacdb7d5314a055b3dfea2dee5c27cc85e2c2c5c7",
+        "checkpoints/scalebfm_m.pt": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+        "checkpoints/scalebfm_m_metadata.json": "3024f18136314fade2676e22d6eafb1a8b2befa388da55b0885a53fcb1368d16",
+        "humanoid_skill_lab/scenes/tabletop.xml": "f8082c65ea38271a1f4d0f742f7ee695ba0af36e69be4d8ddcb604481a56807b",
+        "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/g1_29dof_dex3.xml": "22303ac3f2aaafb97aa233d31ce1c45f83fbd1be8398b46c28ebf1b1a641ccbf",
+        "humanoid_skill_lab/__init__.py": "68a473be0881cd86189f086d6a554e92c8c4ff41068546d0d7d1ff043e984ce1",
+        "humanoid_skill_lab/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+        "humanoid_skill_lab/cli.py": "f424c4771242e904e1ab20dc9c500c184f06955435d8d8a895114cca39b871a1",
+        "humanoid_skill_lab/diagnostics.py": "a2b843b60a2037a328a7d3ac30f4f19a6ce654a4f5cc2aaae74f8a1d4a0cb5f5",
+        "humanoid_skill_lab/evaluation/__init__.py": "82c13214e1928422c892c71c23516544e4cdd8538841e1664be941c4a753dddc",
+        "humanoid_skill_lab/evaluation/control.py": "c7dd1f99d7da59181e2b3b42793efdac0d446cd3648aa88004efb78122ade79b",
+        "humanoid_skill_lab/evaluation/dex3_transfer.py": "a6195f3d8a2acea9e92565e1cf2a8840e542c4d74dde009fd66a34ff2867d074",
+        "humanoid_skill_lab/evaluation/lift_curriculum.py": "2057580fd5503b05e42f6e05a8f0c52dc91edfe25ac0d14a331f54708d47a54f",
+        "humanoid_skill_lab/evaluation/manipulation_v2.py": "2bc1930809765f981fde38042bc06a3ffac79ee670c6fbb7019758942e048674",
+        "humanoid_skill_lab/evaluation/oracle.py": "f500d327aec31dd589f7adbe07df4e9f583846f101a025abde34217f6ec2f7e7",
+        "humanoid_skill_lab/exploration/__init__.py": "a1fed54864fca2c8baa2afb107cd372a3332c7ea187e1d2272ae011c0dfd65b7",
+        "humanoid_skill_lab/exploration/curriculum.py": "cc056b41cbf589e838538d11eb5a9910bade46b94e8f7c1d33c7fc6e50989efd",
+        "humanoid_skill_lab/exploration/demo_harness.py": "8daf7ef838061a0db8d3541f3446b0e6f10db63b47f30a8b0e7a61bee8ae4923",
+        "humanoid_skill_lab/exploration/demonstration.py": "c3b500b74971b0c9498026c14c734873e7cb6c6bd5eb55a82ec61803b0581306",
+        "humanoid_skill_lab/exploration/demonstration_providers.py": "9b475a53941ccdc9477220972d13c27fef8f267a0d7205458dbf86179ad75a20",
+        "humanoid_skill_lab/exploration/experiment.py": "ea62a0bf1458fc906474172d7c895cfca2c0498d92a6000c5566fbdb1475daae",
+        "humanoid_skill_lab/exploration/gpt_client.py": "47e1c0443784ef75b91fa8baa369030160aaa19375a51423c709be23ae31fb18",
+        "humanoid_skill_lab/exploration/llm_worker.py": "dfb74db02fab8c48d3a47813aa75910c4b16865e6807347441a0e355aebf0ba2",
+        "humanoid_skill_lab/exploration/local_vision.py": "39b2a1c91f52d2efad1dba355629ada4c7603572649c8dd0d171ecceb5a51474",
+        "humanoid_skill_lab/exploration/promotion.py": "b9b729522d01015ac9ceb3c6d68f4966686956b8f33eb76fe575287a91fbfdaa",
+        "humanoid_skill_lab/exploration/proposer.py": "eb65d31b55ea163efd4849f8a7bed8aaf2b6454c9733a17582722cd7cbe373ab",
+        "humanoid_skill_lab/instructions.py": "21e91b5d1afb868751b29810ce1e4b336d96e3b7c6963dab2e514fd8adb8a701",
+        "humanoid_skill_lab/integrations/__init__.py": "fbf4439e468096daefc041215a263768667b665f540948d3ab300ba8829d0e94",
+        "humanoid_skill_lab/integrations/dex3_layout.py": "68c133718474939ad44967c5adfcf38d8b8fe99c6ebff3f9237f165c67e4b151",
+        "humanoid_skill_lab/integrations/project_commands.py": "5039e56c79eb4853e1fab102e51f0eba8de97d601ca0c96a71b1189384ebd10c",
+        "humanoid_skill_lab/integrations/reconstructed_scene.py": "423def1d757198db85470b676bd355ca8594c7b24ace66629a58abab3b5c5088",
+        "humanoid_skill_lab/integrations/scalebridge/__init__.py": "61ff6bb0b5ea2c52a238278ad903e5e725d783ddf3cd5feb2b2602f24a977397",
+        "humanoid_skill_lab/integrations/scalebridge/backend.py": "f5c34795255efe1abe4995121a3bdaf95b92db47f816c4dacc89f56eaadb2a21",
+        "humanoid_skill_lab/integrations/scalebridge/reference_provider.py": "7ccfd10aba622f7da1e11a29f6d476c6802fcee3dbd0dc36ce6d7dcd0fb298e7",
+        "humanoid_skill_lab/integrations/screened_workcell.py": "c6ffd35d2d9243320f96728409a08876395ea0f4068349dc581f69fd80327057",
+        "humanoid_skill_lab/integrations/tabletop.py": "69d1e29e0a64897e54a9d31e34a14c47213fce0f9f91c0ac1fb426cd92108abb",
+        "humanoid_skill_lab/integrations/task_scene.py": "71f326ecc479c0409493a4e6826e5619a173e19d1a70acb7c8c16a04a51d1715",
+        "humanoid_skill_lab/perception/__init__.py": "9358a9a68677d52450c1d8823ad67fab8d27df2971d5c5156c9dd9de81343e83",
+        "humanoid_skill_lab/perception/astra_detector.py": "a7f4dbdf497d1c6ff382a27beb9b94c663c3b87e30c1354329be99d8e35070ca",
+        "humanoid_skill_lab/perception/dex3_workcell.py": "d14a3123425bb651549de4c264048d75337f2d06429d76bdfc3d49b5beee6dfd",
+        "humanoid_skill_lab/perception/gaussian_rgb.py": "5ffba6990ab0fa9ee97a11e71e7d10367daf9ad376ac223033f4c3452f8c2a8a",
+        "humanoid_skill_lab/perception/head_mount.py": "e41cfacac821d08342b7f4cf227fce42c8108d0820d0757da2bd996ef676e62c",
+        "humanoid_skill_lab/perception/manipulation_geometry.py": "313ee01384aa5ad2be4ffd1aad95a9ef0602f334670681bb1279018d6d6328be",
+        "humanoid_skill_lab/perception/onboard_camera.py": "4fc802575484654bb1300ab2659005fb506ba10ebfff3f093901e0bad7aaf5c0",
+        "humanoid_skill_lab/perception/realistic_objects.py": "c848e5fc2c080462bc5d7aba05a017499bb7da5256fab91470d92d7554dc1919",
+        "humanoid_skill_lab/perception/relative_target.py": "e412ca1218d8587503b3df9d863afa920bde3a8bc09220010e1ca1ebf66a7766",
+        "humanoid_skill_lab/perception/robot_visuals.py": "f7e18e415a0775043f0fca43827213c3fd1282ccb429b9d7f5b9cc1bcff69813",
+        "humanoid_skill_lab/perception/state_estimator.py": "aa3d2687ead8e5a03e76cd0b90e513edd33cdffe6d8a22a8e65c5ec3f53f5de8",
+        "humanoid_skill_lab/perception/tabletop.py": "6835ebf206cdf2bc3f7cc96cf5c54fcb2c869a3d3b411290a1df8e2e8a06ba67",
+        "humanoid_skill_lab/perception/tabletop_color.py": "198cce9f2f44e2c8de6239f3dfeac67a2b23cdbf109a4bc9767100b23426947b",
+        "humanoid_skill_lab/perception/warp_scene.py": "2d79e6b989d55259d2e4e7e051fa2c84f7d0947e350f1b062f08199a02303d38",
+        "humanoid_skill_lab/provenance.py": "1abcf7a6615369a0e45876d8e3f26abe94895bc3b4c17a8a914651f1543252fd",
+        "humanoid_skill_lab/reporting.py": "2c44a4856770507710c4bc73934618b7d9ff22dadbaf064233c5303d41c57bf0",
+        "humanoid_skill_lab/runner.py": "8f87324abe9c729efd4f5be76c2443c98e1d13cc03df1f0a7e7fbf1861795040",
+        "humanoid_skill_lab/skills/__init__.py": "dcd47a337bc501377b6c05d601209c2a5aab98fb063990f470681d1d944393d3",
+        "humanoid_skill_lab/skills/dex3_transfer.py": "6228a409e1f4229e90b7580c5d9d5c160281cfadff2de08caaaed277c991e380",
+        "humanoid_skill_lab/skills/manipulation_v2.py": "0d2eaf46af43fd8e0803fea00c36fee9aa4775bd78f2c1fcd9d319381d104418",
+        "humanoid_skill_lab/skills/onboard_navigation.py": "658cbdd79ed29dff611db468f122be0649b8e75c73472f2945e4ec4c54459b27",
+        "humanoid_skill_lab/skills/primitives.py": "4abf49106290edb3cfa32d5a69a1bcfc83d0ac083fe9fd09e5669ceee9db9151",
+        "humanoid_skill_lab/skills/protocol.py": "582c6bb2fdc6a6c997d986eb614f339442504619aebdaeba023c10aa59cd84b9",
+        "humanoid_skill_lab/skills/protocol_adapters.py": "5de3ba1caed2d37fa4e515b6e8476d3e1fc80497004a66efca1f9cad083c7898",
+        "humanoid_skill_lab/skills/runtime.py": "94a9a29a93d8b2e33e3af4abe9f277474abf44df2d615cb02590a2205b7939a8",
+        "humanoid_skill_lab/skills/schema.py": "71b418404d17f68ab7d3a14d1d53de4c15a324dd7459863d060cbe3517c0428d",
+        "humanoid_skill_lab/skills/stationary_reach.py": "216a57189c73105243a87f9901fbb14f31b21d48dc4751f894d0b8299b8814c0",
+        "humanoid_skill_lab/skills/wholebody_mobile.py": "49d06ed456b613a864b7ac935f2d64e99df2537a651ed10cec61cb9d1daeec82",
+        "humanoid_skill_lab/symbolic/__init__.py": "de573fae37ed9a37536fcbb7ca15ad7e9f53df1b58ad43871f9bdb026cd638a9",
+        "humanoid_skill_lab/symbolic/dex3_execution.py": "8bbf1ea9085f71c14f33b64a8b01dc1e9d558663e7aac2d00b77b5bd399d3a87",
+        "humanoid_skill_lab/symbolic/execution.py": "820c32de86cbc4f558fde666bfc2119b42bee79a8d6ff815f2e11a132e908b4e",
+        "humanoid_skill_lab/symbolic/graph.py": "c8301d93b1bfecf357ab2eb1900ecc47814e4668f0355fab468e97c510c6e471",
+        "humanoid_skill_lab/symbolic/knowledge.py": "2ae8556eb765881a0c3f9708dee21212b5c98fa11b55f7c6a69b1e5941f9398c",
+        "humanoid_skill_lab/symbolic/openai_planner.py": "49c5b10d4ae63a5ff3a61979ab3048753c6204e3098a662915baa0a44f8480f2",
+        "humanoid_skill_lab/symbolic/planner.py": "28c128170007f3dbce174169915e196e2dc6a551b2775a8e56ea0f382595c2e2",
+        "humanoid_skill_lab/symbolic/predicates.py": "ea00d362af030b41d7df1ffa0af7d0e713c9d0d0a71815834310f066a5175e44",
+        "humanoid_skill_lab/symbolic/tasks.py": "2255ee324fd648f9a41f9a0acfb8e82adeb517682921851d06a615d0639b472b",
+        "humanoid_skill_lab/types.py": "71a279ae4c14beb217f2e3f153be091618994408555d43c8142909f8edb508ee"
+      },
+      "fixtures": {
+        "outputs/worldlabs_scene/scene.xml": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+        "outputs/worldlabs_viewer/room.spz": "578508d8e7236c4e81fa44602041f9968ec9879e752c20da619b3af6073f153d",
+        "outputs/worldlabs_scene/manifest.json": "e4fa1d0237cdca5abd285430f715c9ac099c43e71e36a0e667f48ad873cc6d87"
+      },
+      "cases": [
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        }
+      ],
+      "mode": 1,
+      "fixed_base": true,
+      "renderer": "warp_gaussian_rgb_mesh_depth",
+      "task": "lift_hold"
+    }
+  },
+  "adaptive": {
+    "stage": "development",
+    "successes": 8,
+    "scheduled": 10,
+    "errors": 0,
+    "negative_stops": 5,
+    "controls": 5,
+    "gate_passed": false,
+    "next_stage": null,
+    "identity": "4fb1e2dab0c11774a25fee9e4832dd71b1d8a966e1837c872bd5cad3ade0542d",
+    "rows": [
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.13912282154553346,
+        "final_contact_lift_s": 1.565,
+        "contact_steps": 548,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.01956046201207523
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.1318434217532014,
+        "final_contact_lift_s": 1.5350000000000001,
+        "contact_steps": 548,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.016958609012982736
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14886055868631176,
+        "final_contact_lift_s": 1.6,
+        "contact_steps": 538,
+        "simulated_seconds": 8.76499999999997,
+        "last_reach_error_m": 0.023462314304354942
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14209893196674828,
+        "final_contact_lift_s": 1.575,
+        "contact_steps": 547,
+        "simulated_seconds": 6.914999999999875,
+        "last_reach_error_m": 0.019739683591609318
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 37,
+        "simulated_seconds": 5.014999999999915,
+        "last_reach_error_m": 0.023049271694599104
+      },
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.13791123851129394,
+        "final_contact_lift_s": 1.56,
+        "contact_steps": 569,
+        "simulated_seconds": 7.014999999999873,
+        "last_reach_error_m": 0.010042324584632627
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.13803800107145725,
+        "final_contact_lift_s": 1.555,
+        "contact_steps": 571,
+        "simulated_seconds": 7.064999999999872,
+        "last_reach_error_m": 0.012103801919742346
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.14290646007860808,
+        "final_contact_lift_s": 1.565,
+        "contact_steps": 576,
+        "simulated_seconds": 7.314999999999866,
+        "last_reach_error_m": 0.010541693929849476
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": null,
+        "max_lift_m": 0.15669571708792573,
+        "final_contact_lift_s": 1.645,
+        "contact_steps": 568,
+        "simulated_seconds": 7.1149999999998705,
+        "last_reach_error_m": 0.012525572167309207
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          25,
+          30
+        ],
+        "hidden": false,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": false,
+        "failure": "lift:encoder_grip_lost",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 36,
+        "simulated_seconds": 5.114999999999913,
+        "last_reach_error_m": 0.018483518153402746
+      },
+      {
+        "scene": "office",
+        "obj": "apple",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the red apple and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "orange",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the orange fruit and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "can",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the blue cylindrical can and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "carton",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the green rectangular box and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      },
+      {
+        "scene": "office",
+        "obj": "banana",
+        "offset_mm": [
+          0,
+          0
+        ],
+        "hidden": true,
+        "status": "completed",
+        "instruction": "Lift the yellow banana and keep holding it.",
+        "passed": true,
+        "failure": "pregrasp:missing_object",
+        "max_lift_m": 0.0,
+        "final_contact_lift_s": 0.0,
+        "contact_steps": 0,
+        "simulated_seconds": 0.0,
+        "last_reach_error_m": null
+      }
+    ],
+    "freeze": {
+      "variant": "adaptive",
+      "identity": "4fb1e2dab0c11774a25fee9e4832dd71b1d8a966e1837c872bd5cad3ade0542d",
+      "sources": {
+        "scripts/iterate_reconstructed_lift.py": "6844abbf0e85ced07f275365e247baf3260ba6e6acc6eb428c8faa72cf8a65e3",
+        "scripts/reconstructed_lift_trial.py": "eb1bef40ee03461d0765f1352fc6582791bb2d935bf9588c8f575cb96a3fdae2",
+        "scripts/evaluate_reconstructed_manipulation.py": "1013410c453f3046bbfce1663419d85f7c1837c6bc034a6f9350581cc104b48d",
+        "scripts/test_onboard_stationary_pick.py": "8dda957f9217203611b3da2a3705131b7665ef1e4d833d8b5ebeab94c64e9bb1",
+        "scene_reconstruction/scalebfm.py": "2047156e0e088f6722bbb01e30a4941470c43efc917883cfb3e58a9bca0651a4",
+        "scene_reconstruction/spz.py": "34994a9e5eb274ea52a63e0dacdb7d5314a055b3dfea2dee5c27cc85e2c2c5c7",
+        "checkpoints/scalebfm_m.pt": "88d5a79946c03ed25503f48b2af71d16290844ef066ca9b6c8fa8dc3837422e3",
+        "checkpoints/scalebfm_m_metadata.json": "3024f18136314fade2676e22d6eafb1a8b2befa388da55b0885a53fcb1368d16",
+        "humanoid_skill_lab/scenes/tabletop.xml": "f8082c65ea38271a1f4d0f742f7ee695ba0af36e69be4d8ddcb604481a56807b",
+        "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/g1_29dof_dex3.xml": "22303ac3f2aaafb97aa233d31ce1c45f83fbd1be8398b46c28ebf1b1a641ccbf",
+        "humanoid_skill_lab/__init__.py": "68a473be0881cd86189f086d6a554e92c8c4ff41068546d0d7d1ff043e984ce1",
+        "humanoid_skill_lab/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+        "humanoid_skill_lab/cli.py": "f424c4771242e904e1ab20dc9c500c184f06955435d8d8a895114cca39b871a1",
+        "humanoid_skill_lab/diagnostics.py": "a2b843b60a2037a328a7d3ac30f4f19a6ce654a4f5cc2aaae74f8a1d4a0cb5f5",
+        "humanoid_skill_lab/evaluation/__init__.py": "82c13214e1928422c892c71c23516544e4cdd8538841e1664be941c4a753dddc",
+        "humanoid_skill_lab/evaluation/control.py": "c7dd1f99d7da59181e2b3b42793efdac0d446cd3648aa88004efb78122ade79b",
+        "humanoid_skill_lab/evaluation/dex3_transfer.py": "a6195f3d8a2acea9e92565e1cf2a8840e542c4d74dde009fd66a34ff2867d074",
+        "humanoid_skill_lab/evaluation/lift_curriculum.py": "2057580fd5503b05e42f6e05a8f0c52dc91edfe25ac0d14a331f54708d47a54f",
+        "humanoid_skill_lab/evaluation/manipulation_v2.py": "2bc1930809765f981fde38042bc06a3ffac79ee670c6fbb7019758942e048674",
+        "humanoid_skill_lab/evaluation/oracle.py": "f500d327aec31dd589f7adbe07df4e9f583846f101a025abde34217f6ec2f7e7",
+        "humanoid_skill_lab/exploration/__init__.py": "a1fed54864fca2c8baa2afb107cd372a3332c7ea187e1d2272ae011c0dfd65b7",
+        "humanoid_skill_lab/exploration/curriculum.py": "cc056b41cbf589e838538d11eb5a9910bade46b94e8f7c1d33c7fc6e50989efd",
+        "humanoid_skill_lab/exploration/demo_harness.py": "8daf7ef838061a0db8d3541f3446b0e6f10db63b47f30a8b0e7a61bee8ae4923",
+        "humanoid_skill_lab/exploration/demonstration.py": "c3b500b74971b0c9498026c14c734873e7cb6c6bd5eb55a82ec61803b0581306",
+        "humanoid_skill_lab/exploration/demonstration_providers.py": "9b475a53941ccdc9477220972d13c27fef8f267a0d7205458dbf86179ad75a20",
+        "humanoid_skill_lab/exploration/experiment.py": "ea62a0bf1458fc906474172d7c895cfca2c0498d92a6000c5566fbdb1475daae",
+        "humanoid_skill_lab/exploration/gpt_client.py": "47e1c0443784ef75b91fa8baa369030160aaa19375a51423c709be23ae31fb18",
+        "humanoid_skill_lab/exploration/llm_worker.py": "dfb74db02fab8c48d3a47813aa75910c4b16865e6807347441a0e355aebf0ba2",
+        "humanoid_skill_lab/exploration/local_vision.py": "39b2a1c91f52d2efad1dba355629ada4c7603572649c8dd0d171ecceb5a51474",
+        "humanoid_skill_lab/exploration/promotion.py": "b9b729522d01015ac9ceb3c6d68f4966686956b8f33eb76fe575287a91fbfdaa",
+        "humanoid_skill_lab/exploration/proposer.py": "eb65d31b55ea163efd4849f8a7bed8aaf2b6454c9733a17582722cd7cbe373ab",
+        "humanoid_skill_lab/instructions.py": "21e91b5d1afb868751b29810ce1e4b336d96e3b7c6963dab2e514fd8adb8a701",
+        "humanoid_skill_lab/integrations/__init__.py": "fbf4439e468096daefc041215a263768667b665f540948d3ab300ba8829d0e94",
+        "humanoid_skill_lab/integrations/dex3_layout.py": "68c133718474939ad44967c5adfcf38d8b8fe99c6ebff3f9237f165c67e4b151",
+        "humanoid_skill_lab/integrations/project_commands.py": "5039e56c79eb4853e1fab102e51f0eba8de97d601ca0c96a71b1189384ebd10c",
+        "humanoid_skill_lab/integrations/reconstructed_scene.py": "423def1d757198db85470b676bd355ca8594c7b24ace66629a58abab3b5c5088",
+        "humanoid_skill_lab/integrations/scalebridge/__init__.py": "61ff6bb0b5ea2c52a238278ad903e5e725d783ddf3cd5feb2b2602f24a977397",
+        "humanoid_skill_lab/integrations/scalebridge/backend.py": "f5c34795255efe1abe4995121a3bdaf95b92db47f816c4dacc89f56eaadb2a21",
+        "humanoid_skill_lab/integrations/scalebridge/reference_provider.py": "7ccfd10aba622f7da1e11a29f6d476c6802fcee3dbd0dc36ce6d7dcd0fb298e7",
+        "humanoid_skill_lab/integrations/screened_workcell.py": "c6ffd35d2d9243320f96728409a08876395ea0f4068349dc581f69fd80327057",
+        "humanoid_skill_lab/integrations/tabletop.py": "69d1e29e0a64897e54a9d31e34a14c47213fce0f9f91c0ac1fb426cd92108abb",
+        "humanoid_skill_lab/integrations/task_scene.py": "71f326ecc479c0409493a4e6826e5619a173e19d1a70acb7c8c16a04a51d1715",
+        "humanoid_skill_lab/perception/__init__.py": "9358a9a68677d52450c1d8823ad67fab8d27df2971d5c5156c9dd9de81343e83",
+        "humanoid_skill_lab/perception/astra_detector.py": "a7f4dbdf497d1c6ff382a27beb9b94c663c3b87e30c1354329be99d8e35070ca",
+        "humanoid_skill_lab/perception/dex3_workcell.py": "d14a3123425bb651549de4c264048d75337f2d06429d76bdfc3d49b5beee6dfd",
+        "humanoid_skill_lab/perception/gaussian_rgb.py": "5ffba6990ab0fa9ee97a11e71e7d10367daf9ad376ac223033f4c3452f8c2a8a",
+        "humanoid_skill_lab/perception/head_mount.py": "e41cfacac821d08342b7f4cf227fce42c8108d0820d0757da2bd996ef676e62c",
+        "humanoid_skill_lab/perception/manipulation_geometry.py": "313ee01384aa5ad2be4ffd1aad95a9ef0602f334670681bb1279018d6d6328be",
+        "humanoid_skill_lab/perception/onboard_camera.py": "4fc802575484654bb1300ab2659005fb506ba10ebfff3f093901e0bad7aaf5c0",
+        "humanoid_skill_lab/perception/realistic_objects.py": "c848e5fc2c080462bc5d7aba05a017499bb7da5256fab91470d92d7554dc1919",
+        "humanoid_skill_lab/perception/relative_target.py": "e412ca1218d8587503b3df9d863afa920bde3a8bc09220010e1ca1ebf66a7766",
+        "humanoid_skill_lab/perception/robot_visuals.py": "f7e18e415a0775043f0fca43827213c3fd1282ccb429b9d7f5b9cc1bcff69813",
+        "humanoid_skill_lab/perception/state_estimator.py": "aa3d2687ead8e5a03e76cd0b90e513edd33cdffe6d8a22a8e65c5ec3f53f5de8",
+        "humanoid_skill_lab/perception/tabletop.py": "6835ebf206cdf2bc3f7cc96cf5c54fcb2c869a3d3b411290a1df8e2e8a06ba67",
+        "humanoid_skill_lab/perception/tabletop_color.py": "198cce9f2f44e2c8de6239f3dfeac67a2b23cdbf109a4bc9767100b23426947b",
+        "humanoid_skill_lab/perception/warp_scene.py": "2d79e6b989d55259d2e4e7e051fa2c84f7d0947e350f1b062f08199a02303d38",
+        "humanoid_skill_lab/provenance.py": "1abcf7a6615369a0e45876d8e3f26abe94895bc3b4c17a8a914651f1543252fd",
+        "humanoid_skill_lab/reporting.py": "2c44a4856770507710c4bc73934618b7d9ff22dadbaf064233c5303d41c57bf0",
+        "humanoid_skill_lab/runner.py": "8f87324abe9c729efd4f5be76c2443c98e1d13cc03df1f0a7e7fbf1861795040",
+        "humanoid_skill_lab/skills/__init__.py": "dcd47a337bc501377b6c05d601209c2a5aab98fb063990f470681d1d944393d3",
+        "humanoid_skill_lab/skills/dex3_transfer.py": "6228a409e1f4229e90b7580c5d9d5c160281cfadff2de08caaaed277c991e380",
+        "humanoid_skill_lab/skills/manipulation_v2.py": "0d2eaf46af43fd8e0803fea00c36fee9aa4775bd78f2c1fcd9d319381d104418",
+        "humanoid_skill_lab/skills/onboard_navigation.py": "658cbdd79ed29dff611db468f122be0649b8e75c73472f2945e4ec4c54459b27",
+        "humanoid_skill_lab/skills/primitives.py": "4abf49106290edb3cfa32d5a69a1bcfc83d0ac083fe9fd09e5669ceee9db9151",
+        "humanoid_skill_lab/skills/protocol.py": "582c6bb2fdc6a6c997d986eb614f339442504619aebdaeba023c10aa59cd84b9",
+        "humanoid_skill_lab/skills/protocol_adapters.py": "5de3ba1caed2d37fa4e515b6e8476d3e1fc80497004a66efca1f9cad083c7898",
+        "humanoid_skill_lab/skills/runtime.py": "94a9a29a93d8b2e33e3af4abe9f277474abf44df2d615cb02590a2205b7939a8",
+        "humanoid_skill_lab/skills/schema.py": "71b418404d17f68ab7d3a14d1d53de4c15a324dd7459863d060cbe3517c0428d",
+        "humanoid_skill_lab/skills/stationary_reach.py": "216a57189c73105243a87f9901fbb14f31b21d48dc4751f894d0b8299b8814c0",
+        "humanoid_skill_lab/skills/wholebody_mobile.py": "49d06ed456b613a864b7ac935f2d64e99df2537a651ed10cec61cb9d1daeec82",
+        "humanoid_skill_lab/symbolic/__init__.py": "de573fae37ed9a37536fcbb7ca15ad7e9f53df1b58ad43871f9bdb026cd638a9",
+        "humanoid_skill_lab/symbolic/dex3_execution.py": "8bbf1ea9085f71c14f33b64a8b01dc1e9d558663e7aac2d00b77b5bd399d3a87",
+        "humanoid_skill_lab/symbolic/execution.py": "820c32de86cbc4f558fde666bfc2119b42bee79a8d6ff815f2e11a132e908b4e",
+        "humanoid_skill_lab/symbolic/graph.py": "c8301d93b1bfecf357ab2eb1900ecc47814e4668f0355fab468e97c510c6e471",
+        "humanoid_skill_lab/symbolic/knowledge.py": "2ae8556eb765881a0c3f9708dee21212b5c98fa11b55f7c6a69b1e5941f9398c",
+        "humanoid_skill_lab/symbolic/openai_planner.py": "49c5b10d4ae63a5ff3a61979ab3048753c6204e3098a662915baa0a44f8480f2",
+        "humanoid_skill_lab/symbolic/planner.py": "28c128170007f3dbce174169915e196e2dc6a551b2775a8e56ea0f382595c2e2",
+        "humanoid_skill_lab/symbolic/predicates.py": "ea00d362af030b41d7df1ffa0af7d0e713c9d0d0a71815834310f066a5175e44",
+        "humanoid_skill_lab/symbolic/tasks.py": "2255ee324fd648f9a41f9a0acfb8e82adeb517682921851d06a615d0639b472b",
+        "humanoid_skill_lab/types.py": "71a279ae4c14beb217f2e3f153be091618994408555d43c8142909f8edb508ee"
+      },
+      "fixtures": {
+        "outputs/worldlabs_scene/scene.xml": "1f91c00f286e67fa5cf11180be66ec2b6f6ed5d36325e0d683f6bea0b00959f3",
+        "outputs/worldlabs_viewer/room.spz": "578508d8e7236c4e81fa44602041f9968ec9879e752c20da619b3af6073f153d",
+        "outputs/worldlabs_scene/manifest.json": "e4fa1d0237cdca5abd285430f715c9ac099c43e71e36a0e667f48ad873cc6d87"
+      },
+      "cases": [
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            25,
+            30
+          ],
+          "hidden": false
+        },
+        {
+          "scene": "office",
+          "obj": "apple",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "orange",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "can",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "carton",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        },
+        {
+          "scene": "office",
+          "obj": "banana",
+          "offset_mm": [
+            0,
+            0
+          ],
+          "hidden": true
+        }
+      ],
+      "mode": 1,
+      "fixed_base": true,
+      "renderer": "warp_gaussian_rgb_mesh_depth",
+      "task": "lift_hold"
+    }
+  }
+}

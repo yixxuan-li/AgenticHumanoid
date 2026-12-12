@@ -1,5 +1,9 @@
 # Humanoid manipulation V2 validation
 
+The [V2.2 follow-up](v22-mobile.md) passed pelvis-only walking in three open scenes. All nine manipulation attempts stopped before contact.
+
+## Earlier revisions
+
 **Do not promote either revision.** The independent evaluator recorded 0/58 physical successes on the initial free-standing panel, 0/32 on the revised mobile panel and 0/8 in fixed-base lift diagnostics. The historical **13/24** physical baseline remains separate because the fixtures and task mix differ.
 
 ## Initial free-standing panel

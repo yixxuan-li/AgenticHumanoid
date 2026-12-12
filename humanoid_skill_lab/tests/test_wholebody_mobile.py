@@ -1,4 +1,5 @@
 """Unit tests for whole-body mobile manipulation skills (>=5 m) and Protocol v2.0 adapter."""
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -44,9 +45,11 @@ class _MockMobileHost:
 
 
 @pytest.mark.parametrize("task_kind", ["ground_pick_5m", "bimanual_carry_5m", "bimanual_handoff_5m"])
-@pytest.mark.parametrize("scene_name", ["coastal", "urban"])
-def test_default_spec_does_not_supply_corridors(task_kind, scene_name):
+@pytest.mark.parametrize("scene_name", ["coastal", "urban", "office"])
+def test_only_fixture_directory_varies_across_scenes(task_kind, scene_name):
     spec = default_spec(task_kind, scene_name)
+    baseline = default_spec(task_kind, "coastal")
+    assert spec == replace(baseline, scene_dir=spec.scene_dir)
     assert spec.task_kind == task_kind
     assert spec.start_xy is None
     assert spec.end_xy is None
