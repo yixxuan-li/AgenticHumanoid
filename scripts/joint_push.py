@@ -14,12 +14,12 @@ def segment(a, b, steps):
 
 def forward_clear(obs, origin, axes, handle):
     """Require positive depth evidence across the cart width at two heights."""
-    for low, high in ((-0.09, 0.0), (-0.37, -0.29)):
+    for low, high, samples in ((-0.24, 0.0, 25), (-0.37, -0.29, 10)):
         points = handle + np.array(
             [
                 [0.41, y, dz]
                 for y in np.linspace(-0.19, 0.19, 13)
-                for dz in np.linspace(low, high, 10)
+                for dz in np.linspace(low, high, samples)
             ]
         )
         optical = (points - origin) @ axes
@@ -34,7 +34,7 @@ def forward_clear(obs, origin, axes, handle):
         valid = np.isfinite(depth) & (depth > 0.05)
         margin = depth - optical[:, 2]
         if np.any(valid & (margin < 0.02)) or not np.all(
-            valid.reshape(13, 10).sum(axis=1) >= 2
+            valid.reshape(13, samples).sum(axis=1) >= 2
         ):
             return False
     return True

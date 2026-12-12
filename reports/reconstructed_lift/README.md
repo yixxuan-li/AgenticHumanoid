@@ -11,8 +11,8 @@ positions. The transfer worktables were 5 cm lower than the Office desk.
 | Coastal lift | 19/20 | 5/5 | [Transfer results](joint-transfer-summary.json) |
 | Urban lift | 19/20 | 5/5 | [Transfer results](joint-transfer-summary.json) |
 | Japanese Modern lift | 19/20 | 5/5 | [Transfer freeze](joint-transfer-freeze.json) |
-| Three-scene cart push | 11/12 | 6/6 | [Results](cart-summary.json) and [freeze](cart-freeze.json) |
-| Three-scene handoff | 52/60 | 15/15 | [Results](handoff-summary.json) and [freeze](handoff-freeze.json) |
+| Three-scene cart push | 12/12 | 6/6 | [Results](cart-confirmation-summary.json) and [freeze](cart-confirmation-freeze.json) |
+| Three-scene handoff | 57/60 | 15/15 | [Results](handoff-confirmation-summary.json) and [freeze](handoff-confirmation-freeze.json) |
 
 Every lift required continuous hand contact and at least 5 cm elevation
 through the final second. All three transfer failures involved the banana
@@ -28,24 +28,45 @@ panel. The results above come from a full rerun after removing the worker
 recycling limit. The joint controller uses calibrated gravity compensation
 and an encoder servo. Its simulator weld anchors at the pelvis. The earlier
 ScaleBFM tests used a default world anchor that permitted several centimeters
-of drift, so differences between those controllers include a fixture change.
+of drift. The new mount drifted less than 0.54 mm in the lift panels,
+so differences between those controllers include a fixture change.
 
 The [first cart panel](cart-first.json) passed 4/12. A distant red patch
 could be chosen as the handle, and farther targets exceeded the reach.
-The next revision used a near-depth handle mask and tilted the wrist.
+The [second revision](cart-summary.json) used a near-depth handle mask and tilted the wrist.
 It passed 3/4 in Coastal, 4/4 in Urban and 4/4 in Japanese Modern. One
 Coastal placement lacked sufficient depth coverage for the requested push.
 Every hidden handle and blocked path caused a stop before movement.
+On the confirmation panel the detector sampled a taller depth band
+while retaining the full-width coverage and obstruction checks. All carts
+advanced between 92.8 and 97.4 mm on fresh positions. The
+[previous cart freeze](cart-freeze.json) records the earlier revision.
 This task is a short stationary push with physical wheels and a free cart.
 The robot does not walk behind it.
 
 The receiving hand initially arrived late and fell short of the object.
 Coordinating both arms against a shared trunk pose and starting the left
 arm during lift improved the nominal development cases from 0/5 to 5/5.
-The frozen handoff panel then passed 16/20 in Coastal and 18/20 each in
+The [earlier handoff panel](handoff-summary.json) then passed 16/20 in Coastal and 18/20 each in
 Urban and Japanese Modern. Four can, three banana and one carton trials
 failed. The receiver needed continuous contact without donor hand contact
 at least 5 cm above the starting height for the final second.
+
+The [earlier handoff freeze](handoff-freeze.json) was retained before
+changing receiver poses for cylindrical and rectangular objects. On fresh
+placements each scene passed 19/20. The three failures were bananas. The
+shortest passing receiver-only hold was 1.70 seconds. Of those 57 successes,
+45 had simultaneous hand contact at least 5 cm above the starting height.
+All 12 cartons transferred without measured overlap at that elevation.
+The score accepts release into the other hand. With an extra simultaneous
+contact requirement the rate would be 45/60 (75%).
+
+The final panels used the same frozen version of each skill across scenes.
+The task inputs include the requested object category and color. The
+fixtures use one workcell per room. The earlier expanded panels can be
+reproduced at commit `22cef8a`. The current runner uses the confirmation
+positions. The two panel scores use different positions and cannot isolate
+the effect of each code change.
 
 See the [curriculum and reproduction commands](../../docs/RECONSTRUCTED_LIFT_CURRICULUM.md).
 

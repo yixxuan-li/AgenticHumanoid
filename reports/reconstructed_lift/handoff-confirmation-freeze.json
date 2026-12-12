@@ -1,0 +1,762 @@
+{
+  "lift": "f966949b8f6520f9b921b85baf1e8c549849d36d7072947f835bc233bb2aca43",
+  "files": {
+    "iterate_reconstructed_transfer.py": "a27d49173c310d3863d112db3b9c037c759ded9d52ccdd15f1f77747022268ee",
+    "joint_transfer.py": "0fdfe7200cda8d6dd3cef2ab490cbd8b7359ead7e846440d109d84bf2c99be1d",
+    "reconstructed_transfer_trial.py": "a2638bed6131f3d1f091f14af4f8daf7660a92d586a834351c5c81b70691bdfd",
+    "evaluate_onboard_cart_push.py": "c7f779b972e6bff57dbc8beec3315393ef1c3bf8f5a8fd79f0497c01bc972c32"
+  },
+  "cases": [
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "coastal",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "urban",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -33,
+        -34
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        -27,
+        35
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        25,
+        -37
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        33,
+        31
+      ],
+      "control": null
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "apple",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "orange",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "can",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "carton",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    },
+    {
+      "scene": "japanese_modern",
+      "task": "handoff",
+      "obj": "banana",
+      "offset": [
+        0,
+        0
+      ],
+      "control": "hidden"
+    }
+  ],
+  "development": false
+}

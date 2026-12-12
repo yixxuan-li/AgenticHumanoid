@@ -117,8 +117,10 @@ done
 Each task uses one frozen skill in Coastal, Urban and Japanese Modern.
 The initial development panel uses the nominal position in Coastal. For
 development only, add `--development` and choose a separate output folder.
-The qualification offsets in millimeters are (−29, −35), (−24, +31),
-(+23, −34) and (+31, +32). All controls must stop before motion.
+The current qualification offsets in millimeters are (−33, −34), (−27, +35),
+(+25, −37) and (+33, +31). The previous panel at commit `22cef8a` used
+(−29, −35), (−24, +31), (+23, −34) and (+31, +32). Its failures informed
+the new receiving postures and depth sampling. All controls must stop before motion.
 The visible threshold is 85% pooled within each task.
 
 * Cart push requires 11 of 12 passes. The simulated hand must touch the
@@ -140,3 +142,16 @@ explicit object descriptions and joint encoder feedback. They measure
 stationary manipulation with known object categories. They leave free-standing
 balance, navigation, moving objects, unseen shape categories and hardware
 transfer untested.
+
+
+## Checking the recorded trials
+
+Run `python scripts/verify_reconstructed_panels.py` with Python 3.11 or
+later to compare the saved qualification rows to the schedules, source
+hashes, physical metrics and promotion thresholds. Add `--assets` in the
+hybrid runtime to check the local checkpoint, robot and scene files too.
+The verifier reads the saved evidence. Reproducing the physics requires
+the original local simulator dependencies and registered scene bundles.
+The joint controller uses the robot and initial joint metadata from the
+ScaleBFM installation. The freeze includes the medium checkpoint shared
+by the evaluation harness even though joint mode does not run the network.

@@ -35,7 +35,7 @@ def cases(task, dev):
     scenes = TRANSFER[:1] if dev else TRANSFER
     objects = ("cart",) if task == "cart" else OBJECTS
     controls = ("hidden", "blocked") if task == "cart" else ("hidden",)
-    offsets = ((0, 0),) if dev else ((-29, -35), (-24, 31), (23, -34), (31, 32))
+    offsets = ((0, 0),) if dev else ((-33, -34), (-27, 35), (25, -37), (33, 31))
     return [
         dict(scene=s, task=task, obj=obj, offset=list(xy), control=c)
         for s in scenes

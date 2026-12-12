@@ -214,3 +214,22 @@ def test_expanded_panels_share_positions_and_never_count_controls(monkeypatch):
         assert len({r["scene"] for r in positives}) == 3
         assert all((0, 0) != xy for _, xy in matrix)
         assert all(r["offset"] == [0, 0] for r in cases(task, True))
+
+
+def test_expanded_verifier_rejects_inconsistent_contact_and_control(monkeypatch):
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    monkeypatch.syspath_prepend(str(root / "scripts"))
+    from verify_reconstructed_panels import read, verify_task
+
+    lock, report = read(root / "reports/reconstructed_lift", "cart-confirmation")
+    row = next(r for r in report["rows"] if r["passed"] and not r["control"])
+    steps = row["right_steps"]
+    row["right_steps"] = 0
+    with pytest.raises(ValueError, match="Physical evidence"):
+        verify_task("cart", lock, report, lock["lift"])
+    row["right_steps"] = steps
+    control = next(r for r in report["rows"] if r["control"])
+    control["simulated_seconds"] = .005
+    with pytest.raises(ValueError, match="Failed control"):
+        verify_task("cart", lock, report, lock["lift"])
