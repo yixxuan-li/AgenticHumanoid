@@ -13,9 +13,9 @@ from scipy.spatial.transform import Rotation
 from test_onboard_stationary_pick import ROOT, run
 from humanoid_skill_lab.exploration.llm_worker import GPTError, invoke_worker
 from humanoid_skill_lab.integrations import tabletop
+from humanoid_skill_lab.perception.astra_detector import AstraObjectDetector, MODEL, preflight, write_astra_config
 from humanoid_skill_lab.perception.warp_scene import WarpSceneCamera, registered_splats
 
-MODEL = "gpt-6.2-astra"
 RGB_GROUPS = (0, 1, 2)
 DEPTH_GROUPS = (0, 1, 2, 5)
 TRIALS = (
@@ -163,6 +163,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bashrc", action="store_true", help="Load the API key from interactive bash")
     parser.add_argument("--controller-only", action="store_true", help="Run physics diagnostics without the API")
+    parser.add_argument("--detector", choices=("astra", "local"),
+                        help="Select Astra vision or the frozen local detector")
     parser.add_argument("--video", action="store_true", help="Save synchronized third-person and onboard MP4s")
     parser.add_argument("--control", choices=("mode-1", "joint-pd"), default="mode-1",
                         help="ScaleBFM UMI-2 wrist control or the joint-PD baseline")
@@ -184,6 +186,10 @@ def main():
                         help="Target and monitor the thumb–index pinch")
     parser.add_argument("--level-pinch", action="store_true",
                         help="Align the calibrated thumb and index contact patches horizontally")
+    parser.add_argument("--stabilize-low-reach", action="store_true",
+                        help="Stabilize the waist when the onboard wrist reference is low")
+    parser.add_argument("--gentle-transfer", action="store_true",
+                        help="Reduce wrist and torso reference slew during transfer")
     parser.add_argument("--level-place", action="store_true",
                         help="Use the nearby flat RGB-D marker and retain the grasp orientation during placement")
     parser.add_argument("--thumb-delay", type=float, default=.25)
@@ -202,6 +208,10 @@ def main():
         parser.error("--thumb-delay must be between 0 and 0.60 seconds")
     if args.latch_index_pinch and not args.index_pinch:
         parser.error("--latch-index-pinch requires --index-pinch")
+    if args.gentle_transfer and not (args.level_place and args.cartesian_wrist_reference):
+        parser.error("--gentle-transfer requires level placement and Cartesian wrist references")
+    if args.stabilize_low_reach and not (args.side_grasp and args.cartesian_wrist_reference):
+        parser.error("--stabilize-low-reach requires side grasp and Cartesian wrist references")
     if args.level_pinch and not args.index_pinch:
         parser.error("--level-pinch requires --index-pinch")
     scene = tabletop.SCENE
@@ -221,14 +231,14 @@ def main():
 
     args.output.mkdir(parents=True, exist_ok=False)
     config = args.output / "astra.json"
-    config.write_text(json.dumps({
-        "model": MODEL, "base_url": "https://api.openai.com/v1",
-        "allow_env_endpoint_override": False,
-        "timeout_seconds": 20, "retries": 0, "max_output_tokens": 1000,
-    }, indent=2) + "\n")
+    write_astra_config(config)
+    detector = args.detector or ("local" if args.controller_only else "astra")
+    if not args.controller_only or detector == "astra":
+        preflight(config, args.output / "preflight", args.bashrc)
     results = []
     for task, case, instruction in TRIALS:
-        instruction = instruction.replace("red apple", tabletop.ASSETS[args.object].label)
+        target_description = tabletop.ASSETS[args.object].label
+        instruction = instruction.replace("red apple", target_description)
         output = args.output / f"{task}_{case}"
         planner = None
         if not args.controller_only:
@@ -236,6 +246,8 @@ def main():
                 return plan(output, config, instruction, task, args.bashrc, rgb)
         trial = {"task": task, "case": case, "instruction": instruction}
         video = TrialVideo(output / "synchronized.mp4", make_camera) if args.video else None
+        object_detector = (AstraObjectDetector(target_description, config, output, bashrc=args.bashrc)
+                           if detector == "astra" else None)
         try:
             metrics = run(
                 output, scene=scene, task=task,
@@ -244,7 +256,7 @@ def main():
                 ),
                 object_body=f"env_pick_{args.object}", object_vertices=tabletop.vertices(args.object),
                 hybrid_camera_factory=make_camera,
-                plan_task=planner, record_frame=video.record if video else None, shaded_robot=True,
+                plan_task=planner, object_detector=object_detector, record_frame=video.record if video else None, shaded_robot=True,
                 case=case, palm_yaw_deg=25., fingertip_target=True,
                 tabletop_clearance=True, encoder_lift=True, keep_target_visible=True,
                 scalebfm_mode=1 if args.control == "mode-1" else None,
@@ -256,7 +268,8 @@ def main():
                 depth_detour=args.depth_detour,
                 side_grasp={None: 0, "left": 1, "right": -1}[args.side_grasp],
                 index_pinch=args.index_pinch,
-                level_pinch=args.level_pinch,
+                level_pinch=args.level_pinch, gentle_transfer=args.gentle_transfer,
+                reach_lean=args.stabilize_low_reach,
                 level_place=args.level_place,
                 thumb_delay=args.thumb_delay, latch_pinch=args.latch_index_pinch,
                 pinch_preload=.07 if args.latch_index_pinch else 0.,
@@ -288,6 +301,7 @@ def main():
         (args.output / "summary.json").write_text(json.dumps({
             "model": None if args.controller_only else MODEL,
             "scene": str(scene), "object": args.object,
+            "detector": detector, "detector_model": MODEL if detector == "astra" else None,
             "renderer": "warp_gaussian_rgb_mesh_depth",
             "control": args.control,
             "cartesian_wrist_reference": args.cartesian_wrist_reference,
@@ -298,7 +312,8 @@ def main():
             "depth_detour": args.depth_detour,
             "side_grasp": args.side_grasp,
             "index_pinch": args.index_pinch,
-            "level_pinch": args.level_pinch,
+            "level_pinch": args.level_pinch, "gentle_transfer": args.gentle_transfer,
+            "reach_lean": args.stabilize_low_reach,
             "level_place": args.level_place,
             "thumb_delay_s": args.thumb_delay,
             "latch_index_pinch": args.latch_index_pinch,

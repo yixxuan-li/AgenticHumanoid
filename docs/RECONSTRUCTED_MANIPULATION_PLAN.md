@@ -1,5 +1,7 @@
 # Reconstructed office manipulation test plan
 
+This page describes the historical green-square benchmark. See [Manipulation V2](MANIPULATION_V2.md) for the general language and fixed-mode experiments.
+
 Run two stationary Dex3 tasks at the reconstructed office desk. The simulator sets up the apple, square and fixed-base robot. The agent receives the operator's instruction and the initial head-camera RGB image and selects a supported task. The controller uses current head RGB-D, robot and camera calibration, joint encoders and timing. The simulator evaluates contact, lift and placement independently. All cases use the same controller parameters.
 
 | Trial | Instruction | Pass condition |
@@ -21,7 +23,11 @@ PYTHONPATH=/tmp/reconstructed-hybrid-runtime .venv-skill-lab/bin/python \
   --output /tmp/reconstructed-manipulation-astra
 ```
 
-The benchmark requests `gpt-6.2-astra` from the OpenAI API and stops each trial before motion if planning fails. Omit `--bashrc` when the API key is already exported. Use `--controller-only` with a fresh output directory to diagnose the physics using the prescribed task intent. Each run writes a summary, and each physical rollout writes independent metrics.
+The benchmark requests `gpt-6.3-astra` from the OpenAI API and stops each trial before motion if planning fails. Omit `--bashrc` when the API key is already exported. Use `--controller-only` with a fresh output directory to diagnose the physics using the prescribed task intent. Each run writes a summary, and each physical rollout writes independent metrics.
+
+The API-driven benchmark uses GPT-6.3 Astra to ground the requested object in the full current head image. The local controller segments the returned foreground points using depth continuity inside the box, verifies the grasp surface and controls the robot. Each query uses the current frame. Missing, ambiguous and occluded detections leave the target absent, and an API error ends the trial as an agent error. The simulation waits for each synchronous query, so these runs measure simulation-time behavior.
+
+Use `--controller-only --detector astra` to evaluate detection without API task planning. The original controller-only baseline defaults to the local detector. Use `--detector local` to compare the original detector with API task planning enabled.
 
 The hybrid renderer requires CUDA and the registered `outputs/worldlabs_viewer/room.spz` asset. The `--video` flag saves a synchronized MP4 for each rollout, with the third-person view on the left and the onboard head-camera view on the right.
 
@@ -68,6 +74,10 @@ The transfer matrix measures the fixed-base controller and its current red-targe
 
 The [transfer report](../reports/office_apple_skill_transfer.json) records all 24 trial outcomes. The office apple passed all three visible tasks. The Coastal apple lost its grip at the start of lift. Urban stopped before motion because the side surface could not be verified, including in the hidden controls. Those controls failed the original reason-code criterion.
 
+## Height-conditioned reach and transfer candidates
+
+Use `--stabilize-low-reach` with the side-grasp and Cartesian wrist settings to test waist stabilization when the wrist reference computed from current RGB-D falls below a fixed base-frame height. The controller maintains the waist reference through closure and lift. Use `--gentle-transfer` independently to test a slower wrist reference and torso slew during placement. Both candidates use shared parameters across scenes and retain the physical acceptance criteria.
+
 ## Stationary cart push
 
 ```bash
@@ -75,4 +85,4 @@ PYTHONPATH=/tmp/reconstructed-hybrid-runtime .venv-skill-lab/bin/python \
   scripts/evaluate_onboard_cart_push.py --output /tmp/reconstructed-cart-push
 ```
 
-The cart task requests an 80 mm forward push by default. It uses a generated wheeled cart, current head RGB-D to identify its handle, and ScaleBFM mode 1 to move the wrists. The evaluator measures actual cart displacement and hand contact independently. Hidden-handle and blocked-route controls must stop before motion. Use `--bimanual` to test paired wrist references motivated by [ForPC](https://www.alphaxiv.org/abs/2611.08664). This trial uses stationary wrist commands and does not reproduce ForPC's force-policy training or walking controller.
+The cart task requests an 80 mm forward push by default. It uses a generated wheeled cart, current head RGB-D to identify its handle, and ScaleBFM mode 1 to move the wrists. The evaluator measures actual cart displacement and hand contact independently. Hidden-handle and blocked-route controls must stop before motion. Use `--detector astra` to enable the same semantic candidate selection for the handle. Use `--bimanual` to test paired wrist references motivated by [ForPC](https://www.alphaxiv.org/abs/2611.08664). This trial uses stationary wrist commands and does not reproduce ForPC's force-policy training or walking controller.

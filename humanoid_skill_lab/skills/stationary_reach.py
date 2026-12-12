@@ -137,14 +137,16 @@ def check_occluded_finish(robot, camera_name, joint_names, obs, estimate):
 
 def command_stationary_reach(
     base_reference, robot_model, camera_name, joint_names, observation,
-    *, target_name="object", hand="right", duration=2.0,
+    *, target_name="object", hand="right", duration=2.0, object_detector=None,
 ):
     """Send a wrist target to a reference provider initialized in the robot base frame."""
     if hand not in {"left", "right"}:
         raise ValueError("Expected a left or right hand")
     if not observation.has_calibrated_depth():
         raise ValueError("Reach planning needs calibrated, RGB-aligned depth")
-    detection = StateEstimator("onboard_vision").update(observation).poses.get(target_name)
+    mask = object_detector(observation) if object_detector is not None else None
+    belief = StateEstimator("onboard_vision").update(observation, object_mask=mask)
+    detection = belief.poses.get(target_name)
     if detection is None:
         raise ValueError("Reach target is absent from the current RGB-D frame")
     target = camera_target_in_base(robot_model, camera_name, joint_names, observation, detection)

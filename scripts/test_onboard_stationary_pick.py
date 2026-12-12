@@ -28,9 +28,9 @@ from scene_reconstruction.scalebfm import ScaleBFM, build_robot_scene
 
 
 class TwoPointControl:
-    """ScaleBFM UMI-2 for the level, fixed-base fixture."""
+    """Fixed ScaleBFM mode with optional wrist and pelvis references."""
 
-    def __init__(self, robot, calibration, joint_names, initial, arm, output, *, cartesian_reference):
+    def __init__(self, robot, calibration, joint_names, initial, arm, output, *, cartesian_reference, mode=1):
         import torch
 
         torch.set_num_threads(2)
@@ -38,8 +38,9 @@ class TwoPointControl:
         self.policy = ScaleBFM(source, ROOT / "checkpoints/scalebfm_m.pt",
                                ROOT / "checkpoints/scalebfm_m_metadata.json",
                                robot.with_name("g1_29dof.xml"), output, device="cpu")
-        if self.policy.mode_names[1] != "UMI-2":
-            raise RuntimeError("ScaleBFM mode 1 must be UMI-2")
+        if mode not in (0, 1, 2) or self.policy.mode_names[mode] != ("Pelvis-1", "UMI-2", "VR-3")[mode]:
+            raise RuntimeError("Unexpected ScaleBFM mode mapping")
+        self._mode = mode
         metadata = self.policy.metadata
         self.indices = np.array([joint_names.index(name) for name in metadata["joint_names"]])
         self.addresses = np.array([calibration.joint(name).qposadr[0] for name in joint_names])
@@ -66,7 +67,8 @@ class TwoPointControl:
         self.target = initial[self.indices].copy()
         self.updates = 0
 
-    def update(self, encoders, rates, arm_reference):
+    def update(self, encoders, rates, arm_reference, *, pelvis=None, attitude=(1., 0., 0., 0.),
+               angular=(0., 0., 0.)):
         self.state.qpos[self.addresses] = encoders
         if not self.cartesian_reference:
             self.state.qpos[self.arm_addresses] = arm_reference
@@ -78,19 +80,23 @@ class TwoPointControl:
         if self.cartesian_reference:
             positions[self.right] = self.right_position
             rotations[self.right] = self.right_rotation.as_quat(scalar_first=True)
+        if pelvis is not None:
+            if self._mode == 1:
+                raise ValueError("Wrist mode cannot receive a pelvis command")
+            positions[self.policy.metadata["selected_body_names"].index("pelvis")] = pelvis
         self.target, _ = self.policy.act(
-            [1., 0., 0., 0.], [0., 0., 0.], encoders[self.indices], rates[self.indices],
+            attitude, angular, encoders[self.indices], rates[self.indices],
             np.repeat(positions[None], self.horizon, axis=0),
-            np.repeat(rotations[None], self.horizon, axis=0), mode=1,
+            np.repeat(rotations[None], self.horizon, axis=0), mode=self._mode,
         )
         if not np.isfinite(self.target).all():
-            raise RuntimeError("ScaleBFM mode 1 produced a nonfinite target")
+            raise RuntimeError("ScaleBFM produced a nonfinite target")
         self.updates += 1
 
-    def command(self, position, orientation):
+    def command(self, position, orientation, *, max_step=.025):
         """Rate-limit the moving wrist reference in the calibrated base frame."""
         self.right_position, self.right_rotation = self._limit_pose(
-            self.right_position, self.right_rotation, position, orientation)
+            self.right_position, self.right_rotation, position, orientation, max_step=max_step)
 
     def command_left(self, position, orientation):
         rotation = Rotation.from_quat(self.left_rotation, scalar_first=True)
@@ -98,10 +104,10 @@ class TwoPointControl:
         self.left_rotation = rotation.as_quat(scalar_first=True)
 
     @staticmethod
-    def _limit_pose(current, rotation, goal, orientation):
+    def _limit_pose(current, rotation, goal, orientation, *, max_step=.025):
         delta = goal - current
         turn = (orientation * rotation.inv()).as_rotvec()
-        return (current + delta * min(1., .025 / max(np.linalg.norm(delta), 1e-8)),
+        return (current + delta * min(1., max_step / max(np.linalg.norm(delta), 1e-8)),
                 Rotation.from_rotvec(turn * min(1., .12 / max(np.linalg.norm(turn), 1e-8))) * rotation)
 
     def torque(self, encoders, rates):
@@ -109,10 +115,11 @@ class TwoPointControl:
         return np.clip(torque, -self.limit, self.limit)
 
 
-def fit_round_rgbd(obs, origin, axes, surface, optical_depth):
+def fit_round_rgbd(obs, origin, axes, surface, optical_depth, object_mask=None):
     hue, sat, value = np.moveaxis(cv2.cvtColor(obs.rgb, cv2.COLOR_RGB2HSV), -1, 0)
     red = ((hue < 12) | (hue > 170)) & (sat > 150) & (value > 60)
-    y, x = np.nonzero(red & np.isfinite(obs.depth) & (abs(obs.depth - optical_depth) < .042))
+    foreground = red if object_mask is None else object_mask
+    y, x = np.nonzero(foreground & np.isfinite(obs.depth) & (abs(obs.depth - optical_depth) < .042))
     z = obs.depth[y, x]
     k = obs.intrinsics
     local = np.column_stack(((x - k[0, 2]) * z / k[0, 0], (y - k[1, 2]) * z / k[1, 1], z))
@@ -120,12 +127,14 @@ def fit_round_rgbd(obs, origin, axes, surface, optical_depth):
     return fit_round_target(points[np.linalg.norm(points - surface, axis=1) < .065], origin)
 
 
-def locate_flat_marker(obs, origin, axes, held_surface):
+def locate_flat_marker(obs, origin, axes, held_surface, object_mask=None):
     """Fit the requested square, allowing only depth-explained missing pixels."""
     hue, saturation, value = np.moveaxis(cv2.cvtColor(obs.rgb, cv2.COLOR_RGB2HSV), -1, 0)
     green = ((hue > 35) & (hue < 85) & (saturation > 120) & (value > 40)
              & np.isfinite(obs.depth) & (obs.depth > .05) & (obs.depth < 3.))
     red = ((hue < 12) | (hue > 170)) & (saturation > 150) & (value > 60)
+    if object_mask is not None:
+        red = object_mask
     count, labels, stats, _ = cv2.connectedComponentsWithStats(green.astype(np.uint8))
     candidates = []
     k = obs.intrinsics
@@ -439,7 +448,8 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
         shaded_robot=False, object_body="env_cube", object_vertices=None, hybrid_camera_factory=None,
         keep_target_visible=False, scalebfm_mode=None, cartesian_wrist_reference=False, occluded_finish=False,
         active_view_retry=False, depth_trajectory=False, side_grasp=0, depth_prefix=False,
-        depth_detour=False, index_pinch=False, level_pinch=False, level_place=False):
+        depth_detour=False, index_pinch=False, level_pinch=False, level_place=False, object_detector=None,
+        gentle_transfer=False, reach_lean=False):
     output.mkdir(parents=True, exist_ok=True)
     if scalebfm_mode is not None and (scalebfm_mode != 1 or free_standing):
         raise ValueError("ScaleBFM mode 1 requires the level, fixed-base fixture")
@@ -621,8 +631,9 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
     yaw_samples = np.linspace(-.25, .25, 21)
     yaw_rotations = tuple(Rotation.from_euler("z", angle) for angle in yaw_samples)
     place_servo_updates = 0
+    reach_waist_active = False
     place_waist_pitch = 0.
-    place_waist_index = names.index("waist_pitch_joint") if level_place else None
+    place_waist_index = names.index("waist_pitch_joint") if level_place or reach_lean else None
     held_fit_updates = 0
     pinch_updates = 0
     marker_fit_updates = 0
@@ -1037,7 +1048,8 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                         if not observe_floor:
                             obs = camera.observe(data, "onboard_vision")
                         label = "target" if phase == "place" else "object"
-                        poses = estimator.update(obs).poses
+                        object_mask = object_detector(obs) if object_detector is not None else None
+                        poses = estimator.update(obs, object_mask=object_mask).poses
                         detection = poses.get(label)
                         if depth_trajectory and phase == "pregrasp" and step == 0 and detection is not None:
                             # Export a single live frame for the optional SAM 3D
@@ -1045,7 +1057,8 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                             hue, saturation, value = np.moveaxis(
                                 cv2.cvtColor(obs.rgb, cv2.COLOR_RGB2HSV), -1, 0)
                             valid = np.isfinite(obs.depth) & (obs.depth > .05) & (obs.depth < 3.)
-                            red = ((hue < 12) | (hue > 170)) & (saturation > 150) & (value > 60) & valid
+                            red = ((hue < 12) | (hue > 170)) & (saturation > 150) & (value > 60)
+                            red = valid & (red if object_mask is None else object_mask)
                             _, components, stats, _ = cv2.connectedComponentsWithStats(red.astype(np.uint8))
                             mask = components == int(np.argmax(stats[1:, cv2.CC_STAT_AREA]) + 1)
                             y, x = np.indices(obs.depth.shape)
@@ -1124,7 +1137,7 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                                 target_rays = vectors / lengths[:, None]
                                 if side_grasp:
                                     fit = fit_round_rgbd(obs, ray_origin, optical_rotation,
-                                                         target, detection.position[2])
+                                                         target, detection.position[2], object_mask)
                                     side_fit_checks["accepted" if fit is not None else "rejected"] += 1
                                     if fit is None:
                                         first_failure = f"{phase}:side_surface_unverified"
@@ -1134,12 +1147,12 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                                 held_surface = camera_target_in_base(calibration, "head_rgbd", names, obs, held)
                                 if level_place:
                                     origin, axes = camera_optical_in_base(calibration, "head_rgbd", names, obs)
-                                    fit = fit_round_rgbd(obs, origin, axes, held_surface, held.position[2])
+                                    fit = fit_round_rgbd(obs, origin, axes, held_surface, held.position[2], object_mask)
                                     if fit is None:
                                         first_failure = "place:held_surface_unverified"
                                         break
                                     held_surface, held_radius = fit
-                                    target = locate_flat_marker(obs, origin, axes, held_surface)
+                                    target = locate_flat_marker(obs, origin, axes, held_surface, object_mask)
                                     if target is None:
                                         np.savez_compressed(output / "placement_failure_rgbd.npz",
                                                             rgb=obs.rgb, depth=obs.depth, intrinsics=obs.intrinsics,
@@ -1450,7 +1463,8 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                                     correction[2] = np.clip(delta[2], -.015, .020)
                                     desired_wrist_x = kinematics.xpos[calibrated_wrist, 0] + delta[0]
                                     lean_goal = np.clip(2.8 * (desired_wrist_x - .39), 0., .28)
-                                    place_waist_pitch += np.clip(lean_goal - place_waist_pitch, -.012, .012)
+                                    lean_step = .006 if gentle_transfer else .012
+                                    place_waist_pitch += np.clip(lean_goal - place_waist_pitch, -lean_step, lean_step)
                                 if staged_place:
                                     staged_delta = .60 * place_gain * delta
                                     downward_limit = .010
@@ -1875,6 +1889,10 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                             closure_ready = opposing_contacts(
                                 closure_faces(encoders, Rotation.from_euler("z", -cube_yaw)))
                         settled_frames = settled_frames + 1 if settled and reverse_arm_command is None else 0
+                        if reach_lean and side_center is not None:
+                            # Stabilize the waist during low reaches so the wrist
+                            # does not have to track a moving shoulder frame.
+                            reach_waist_active = target[2] < .105
                         reach_solution_error = error
                         at_limit = np.isclose(solution, lower, atol=.002) | np.isclose(solution, upper, atol=.002)
                         reach_limits = [names[i] for i in arm[at_limit]]
@@ -2030,7 +2048,8 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                                 Rotation.from_matrix(kinematics.xmat[calibrated_wrist].reshape(3, 3)),
                             )
                         else:
-                            two_point.command(target, reference_rotation)
+                            max_step = .008 if gentle_transfer and phase == "place" else .025
+                            two_point.command(target, reference_rotation, max_step=max_step)
                     if phase == "place" and placement_estimate_trace and (
                             placement_estimate_trace[-1]["time_s"] == float(data.time)):
                         placement_estimate_trace[-1].update(
@@ -2133,7 +2152,8 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
                         two_point.update(encoders, encoder_velocity, desired[arm])
                         next_policy_update += policy_ticks * model.opt.timestep
                     torque[two_point.indices] = two_point.torque(encoders, encoder_velocity)
-                if level_place and phase in {"place", "release"}:
+                if ((level_place and phase in {"place", "release"})
+                        or (reach_waist_active and phase in {"reach", "close", "lift"})):
                     torque[place_waist_index] = (
                         110. * (place_waist_pitch - encoders[place_waist_index])
                         - 4. * encoder_velocity[place_waist_index])
@@ -2289,6 +2309,8 @@ def run(output, palm_yaw_deg=0., wrist_standoff_m=.10, fingertip_target=False,
               "side_surface_checks": dict(side_fit_checks),
               "index_pinch": index_pinch,
               "level_pinch": level_pinch,
+              "reach_lean": reach_lean,
+              "gentle_transfer": gentle_transfer,
               "level_place": level_place,
               "simulated_seconds": float(data.time),
               "hidden_object_control_passed": case == "hidden_object"

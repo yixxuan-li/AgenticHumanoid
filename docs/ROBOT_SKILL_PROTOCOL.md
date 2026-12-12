@@ -44,6 +44,23 @@ the same 240-second worst-case bound. Unsupported payload versions are rejected
 before execution. This separation lets the implementation evolve while callers
 keep the same protocol interface.
 
+## Scene independence
+
+A skill version must use the same executable behavior, parameters, recovery,
+and success criteria across scenes. Skill inputs may express intent, target
+identity, and user-specified goals. Perception, planning, and control must resolve
+geometry, clearance, and motion from permitted onboard observations and calibration.
+Scene identifiers, reconstructed geometry, authored routes, and simulator state
+belong to fixture setup and independent evaluation. They must never enter inference,
+directly or through derived features or configurations.
+
+Freeze the code and parameters before transfer testing. Run the same version
+on multiple reconstructed scenes, object instances and layout variations, and
+include hidden-target or blocked-route controls as applicable. Record the exact
+version, evaluated scope, and first failed phase. Promote only the scope that
+passes the independent physical criteria. Follow [AGENTS.md](../AGENTS.md)
+for onboard observation lifetime and the bounded final-grasp exception.
+
 ## Execution interface
 
 The executable adapter and typed host interface are in

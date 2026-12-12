@@ -11,6 +11,8 @@ from scipy.spatial.transform import Rotation
 
 from evaluate_reconstructed_manipulation import DEPTH_GROUPS, RGB_GROUPS, tabletop
 from test_onboard_stationary_pick import ROOT, TwoPointControl
+from humanoid_skill_lab.perception.astra_detector import AstraObjectDetector, MODEL, preflight, write_astra_config
+from humanoid_skill_lab.exploration.llm_worker import GPTError
 from humanoid_skill_lab.perception.head_mount import add_dex3_head_camera
 from humanoid_skill_lab.perception.onboard_camera import OnboardCamera
 from humanoid_skill_lab.perception.relative_target import camera_kinematic_state
@@ -29,9 +31,13 @@ def fixture(spec, hidden, blocked):
     pelvis.quat = FIXTURE_YAW.as_quat(scalar_first=True)
     spec.add_equality(name="base_fixture", type=mujoco.mjtEq.mjEQ_WELD,
                       objtype=mujoco.mjtObj.mjOBJ_BODY, name1="pelvis")
+    add_cart(spec, hidden, blocked, FIXTURE_START, FIXTURE_YAW)
+
+
+def add_cart(spec, hidden, blocked, start, orientation):
     cart = spec.worldbody.add_body(name="env_cart",
-                                  pos=FIXTURE_START + FIXTURE_YAW.apply([.59, -.15, .075]),
-                                  quat=FIXTURE_YAW.as_quat(scalar_first=True))
+                                  pos=start + orientation.apply([.59, -.15, .075]),
+                                  quat=orientation.as_quat(scalar_first=True))
     cart.add_freejoint()
     box = mujoco.mjtGeom.mjGEOM_BOX
     cart.add_geom(type=box, size=[.16, .15, .025], pos=[0., 0., .065],
@@ -44,8 +50,8 @@ def fixture(spec, hidden, blocked):
                   mass=.12, group=4 if hidden else 2)
     if blocked:
         spec.worldbody.add_geom(name="env_cart_blocker", type=box, size=[.035, .40, .45],
-                                pos=FIXTURE_START + FIXTURE_YAW.apply([.84, -.15, .45]),
-                                quat=FIXTURE_YAW.as_quat(scalar_first=True),
+                                pos=start + orientation.apply([.84, -.15, .45]),
+                                quat=orientation.as_quat(scalar_first=True),
                                 rgba=[.35, .35, .35, 1.], group=2)
     for index, (x, y) in enumerate(((-.12, -.16), (-.12, .16), (.12, -.16), (.12, .16))):
         wheel = cart.add_body(name=f"env_cart_wheel_{index}", pos=[x, y, -.024])
@@ -73,15 +79,16 @@ def forward_clear(observation, origin, axes, handle):
     return bool(np.all(np.isfinite(depth) & (depth >= optical[:, 2] + .02)))
 
 
-def detect_handle(observation, origin, axes):
+def detect_handle(observation, origin, axes, object_mask=None):
     """Find a red horizontal handle with a coherent metric footprint."""
     hue, saturation, value = np.moveaxis(cv2.cvtColor(observation.rgb, cv2.COLOR_RGB2HSV), -1, 0)
     depth = observation.depth
-    red = (((hue < 12) | (hue > 170)) & (saturation > 150) & (value > 60)
-           & np.isfinite(depth) & (depth > .05) & (depth < 2.))
-    _, labels, stats, _ = cv2.connectedComponentsWithStats(red.astype(np.uint8))
+    red = ((hue < 12) | (hue > 170)) & (saturation > 150) & (value > 60)
+    foreground = red if object_mask is None else object_mask
+    foreground = foreground & np.isfinite(depth) & (depth > .05) & (depth < 2.)
+    _, labels, stats, _ = cv2.connectedComponentsWithStats(foreground.astype(np.uint8))
     intrinsics = observation.intrinsics
-    rows, cols = np.nonzero(red)
+    rows, cols = np.nonzero(foreground)
     z = depth[rows, cols]
     optical = np.column_stack(((cols - intrinsics[0, 2]) * z / intrinsics[0, 0],
                                (rows - intrinsics[1, 2]) * z / intrinsics[1, 1], z))
@@ -114,7 +121,7 @@ def detect_handle(observation, origin, axes):
     return None
 
 
-def run(output, splats, hidden, blocked, distance, bimanual=False):
+def run(output, splats, hidden, blocked, distance, bimanual=False, object_detector=None):
     output.mkdir(parents=True)
     robot = ROOT / "vendor/ScaleBFM/ScaleBridge/scalebridge/data/robot/g1_29dof/g1_29dof_dex3.xml"
     model = build_robot_scene(robot, tabletop.SCENE, output / "fixture.xml",
@@ -170,7 +177,8 @@ def run(output, splats, hidden, blocked, distance, bimanual=False):
                     Image.fromarray(obs.rgb).save(output / "initial_head.png")
                     np.save(output / "initial_depth_m.npy", obs.depth)
                 state, origin, axes = camera_kinematic_state(calibration, "head_rgbd", names, obs)
-                handle = detect_handle(obs, origin, axes)
+                mask = object_detector(obs) if object_detector is not None else None
+                handle = detect_handle(obs, origin, axes, mask)
                 if handle is None:
                     Image.fromarray(obs.rgb).save(output / "stop_head.png")
                     np.savez_compressed(output / "stop_rgbd.npz", depth=obs.depth,
@@ -227,15 +235,31 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--distance", type=float, default=.08)
     parser.add_argument("--bimanual", action="store_true", help="Test opposed lateral two-wrist references")
+    parser.add_argument("--detector", choices=("local", "astra"), default="local")
+    parser.add_argument("--bashrc", action="store_true", help="Load the API key from interactive bash")
     args = parser.parse_args()
     if not .02 <= args.distance <= .10:
         parser.error("Stationary push distance must be between 0.02 and 0.10 metres")
     registration = json.loads(tabletop.SCENE.with_name("manifest.json").read_text())
     splats = registered_splats(tabletop.SPLATS, registration["worldlabs_native_to_sim"])
     args.output.mkdir(parents=True, exist_ok=False)
-    rows = {name: run(args.output / name, splats, hidden, blocked, args.distance, args.bimanual)
-            for name, hidden, blocked in (("visible", False, False), ("hidden_handle", True, False),
-                                          ("blocked", False, True))}
+    config = args.output / "astra.json"
+    if args.detector == "astra":
+        write_astra_config(config)
+        preflight(config, args.output / "preflight", args.bashrc)
+    rows = {}
+    for name, hidden, blocked in (("visible", False, False), ("hidden_handle", True, False),
+                                  ("blocked", False, True)):
+        output = args.output / name
+        detector = (AstraObjectDetector("red horizontal cart handle", config, output, bashrc=args.bashrc)
+                    if args.detector == "astra" else None)
+        try:
+            rows[name] = run(output, splats, hidden, blocked, args.distance, args.bimanual, detector)
+        except GPTError as error:
+            rows[name] = {"success": False, "hidden_control_passed": False,
+                          "blocked_control_passed": False, "agent_error": str(error)}
+        if detector is not None:
+            rows[name]["detector_model"] = MODEL
     (args.output / "summary.json").write_text(json.dumps(rows, indent=2) + "\n")
     print(json.dumps(rows, indent=2), flush=True)
     return int(not (rows["visible"]["success"] and rows["hidden_handle"]["hidden_control_passed"]

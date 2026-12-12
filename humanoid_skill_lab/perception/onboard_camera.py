@@ -31,6 +31,10 @@ class OnboardCamera:
         f = height / (2*np.tan(np.deg2rad(model.cam_fovy[self.cid])/2))
         self.intrinsics = np.array([[f, 0, (width-1)/2], [0, f, (height-1)/2], [0, 0, 1.]])
 
+    def joint_positions(self, data):
+        """Sample the same encoder bindings between full camera observations."""
+        return data.qpos[self.encoder_addresses].copy()
+
     def observe(self, data, mode):
         if mode != "onboard_vision":
             raise ValueError("Camera observations require onboard_vision")
@@ -47,7 +51,7 @@ class OnboardCamera:
             self.renderer.enable_depth_rendering()
             depth = self.renderer.render().copy()
             self.renderer.disable_depth_rendering()
-        proprioception = {"joint_position": data.qpos[self.encoder_addresses].tolist()}
+        proprioception = {"joint_position": self.joint_positions(data).tolist()}
         return Observation(float(data.time), rgb, self.intrinsics.copy(), None,
                            proprioception, "camera", depth, encoder_joint_names=self.encoder_joint_names,
                            camera_name=self.camera_name)

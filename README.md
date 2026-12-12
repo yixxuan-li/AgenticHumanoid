@@ -12,6 +12,10 @@ See [the merged system and version comparison](docs/MERGED_SYSTEM.md),
 [the development record](docs/DEVELOPMENT_RECORD.md). `agentic-humanoid` is the
 combined command; `humanoid-lab` remains a compatible alias.
 
+The [manipulation V2 experiments](docs/MANIPULATION_V2.md) use GPT-6.3 Astra
+for direct image grounding and stage supervision. The [validation report](reports/manipulation_v2/README.md)
+compares the three fixed ScaleBFM modes and documents the failed physical acceptance tests.
+
 Robot behavior packages live in [`skill_library/`](skill_library/), with
 `skill.contract.json`, executable stage programs and measured evidence. Agent
 workflow instructions live separately in [`skills/`](skills/). See the

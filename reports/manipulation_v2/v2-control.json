@@ -1,0 +1,30 @@
+[
+  {
+    "scene": "office",
+    "task": "lift_hold",
+    "object": "apple",
+    "instruction": "Lift the red apple and keep holding it.",
+    "relation": "on",
+    "mode": 1,
+    "control": "UMI-2",
+    "fixed": true,
+    "hidden": true,
+    "status": "completed",
+    "directory": "trial_0000",
+    "simulated_s": 0.0,
+    "semantic": "unknown",
+    "failure": "observe:reacquire",
+    "physical_success": false,
+    "fell": false,
+    "contact": false,
+    "max_hold_s": 0.0,
+    "final_hold_s": 0.0,
+    "settled_s": 0.0,
+    "placement_center_distance_m": null,
+    "object_forward_m": 0.0,
+    "lateral_m": 0.0,
+    "base_forward_m": 0.0,
+    "wall_s": 28.505624229001114,
+    "api_s": 17.381317259998468
+  }
+]

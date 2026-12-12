@@ -20,6 +20,16 @@ def observed_region_membership(obj, target, geometry):
                 and abs(obj.position[2]-target.position[2]-extent(object_rotation)[2]) < .03)
 
 
+def validate_onboard_observation(obs):
+    if obs.oracle_poses:
+        raise ValueError("Oracle poses must never enter onboard perception")
+    if (obs.source != "camera" or obs.world_from_camera is not None
+            or not obs.proprioception.keys() <= {"joint_position"}):
+        raise ValueError("Perception accepts only onboard RGB-D and joint encoders")
+    if obs.camera_name not in HEAD_CAMERA_MOUNTS:
+        raise ValueError("Perception requires an identified onboard head camera")
+
+
 class StateEstimator:
     def __init__(self, mode, enabled_objects=True, workspace=None, object_geometry=None, waypoints=0,
                  *, connected_regions=False):
@@ -29,19 +39,15 @@ class StateEstimator:
         self.waypoints = waypoints
         self.connected_regions = connected_regions
 
-    def update(self, obs):
-        if obs.oracle_poses:
-            raise ValueError("Oracle poses must never enter onboard perception")
-        if (obs.source != "camera" or obs.world_from_camera is not None
-                or not obs.proprioception.keys() <= {"joint_position"}):
-            raise ValueError("Perception accepts only onboard RGB-D and joint encoders")
-        if obs.camera_name not in HEAD_CAMERA_MOUNTS:
-            raise ValueError("Perception requires an identified onboard head camera")
+    def update(self, obs, *, object_mask=None):
+        validate_onboard_observation(obs)
         if not self.enabled_objects:
             return BeliefState(obs.timestamp, {}, {})
         masks = {}
         hsv = cv2.cvtColor(obs.rgb, cv2.COLOR_RGB2HSV)
         masks["object"] = (((hsv[:,:,0] < 12) | (hsv[:,:,0] > 170)) & (hsv[:,:,1] > 150) & (hsv[:,:,2] > 60))
+        if object_mask is not None:
+            masks["object"] = object_mask
         masks["target"] = ((hsv[:,:,0] > 35) & (hsv[:,:,0] < 85) & (hsv[:,:,1] > 120) & (hsv[:,:,2] > 40))
         for index, (low, high) in enumerate([(85,100),(140,165)][:self.waypoints]):
             masks[f"waypoint_{index+1}"] = ((hsv[:,:,0] >= low) & (hsv[:,:,0] < high)
